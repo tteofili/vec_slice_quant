@@ -1,0 +1,420 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import List, Optional, Sequence
+
+import pandas as pd
+
+from analysis.plots import (
+    plot_iso_recall_curves,
+    plot_isotropy_retention,
+    plot_metric_retention,
+    plot_recall_mean_vs_retention,
+    plot_tradeoff_errorbar,
+    plot_variance_profile,
+)
+
+
+PHASE_TO_OUTPUT = {
+    "phase1": "phase1_replication.json",
+    "phase2a": "phase2a_k_sweep.json",
+    "phase2b": "phase2b_isotropy.json",
+    "phase2c": "phase2c_equivalence.json",
+    "phase2d": "phase2d_principled.json",
+}
+
+DEFAULT_KS = (10, 50, 100)
+BASELINE_METHOD = "none"
+BASELINE_RETENTION = 100.0
+
+
+def _load_json(path: Path):
+    if not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _safe_records(payload) -> List[Dict]:
+    if payload is None:
+        return []
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict) and "records" in payload:
+        return payload["records"]
+    return []
+
+
+def _to_dataframe(payload) -> pd.DataFrame:
+    records = _safe_records(payload)
+    if not records:
+        return pd.DataFrame()
+    return pd.DataFrame.from_records(records)
+
+
+def _aggregate_with_uncertainty(
+    df: pd.DataFrame,
+    group_cols: Sequence[str],
+    metric_cols: Sequence[str],
+) -> pd.DataFrame:
+    if df.empty:
+        return pd.DataFrame()
+    existing_group = [c for c in group_cols if c in df.columns]
+    existing_metrics = [c for c in metric_cols if c in df.columns]
+    if not existing_group or not existing_metrics:
+        return pd.DataFrame()
+
+    grouped = (
+        df.groupby(existing_group, dropna=False)[existing_metrics]
+        .agg(["mean", "std", "count"])
+        .reset_index()
+    )
+    grouped.columns = [
+        "_".join(col).strip("_") if isinstance(col, tuple) else str(col) for col in grouped.columns
+    ]
+    rename = {}
+    for metric in existing_metrics:
+        rename[f"{metric}_mean"] = f"{metric}_mean"
+        rename[f"{metric}_std"] = f"{metric}_std"
+        rename[f"{metric}_count"] = "n_runs" if metric == existing_metrics[0] else f"{metric}_n"
+    grouped = grouped.rename(columns=rename)
+    for metric in existing_metrics:
+        std_col = f"{metric}_std"
+        if std_col in grouped.columns:
+            grouped[std_col] = grouped[std_col].fillna(0.0)
+    if "n_runs" in grouped.columns:
+        grouped["n_runs"] = grouped["n_runs"].fillna(1).astype(int)
+    return grouped
+
+
+def _phase_tradeoff_group_cols(df: pd.DataFrame) -> List[str]:
+    preferred = [
+        "dataset",
+        "slicing_method",
+        "retention_pct",
+        "quantization_bits",
+        "k",
+        "memory_bits_per_vec",
+    ]
+    return [c for c in preferred if c in df.columns]
+
+
+def _phase2b_group_cols(df: pd.DataFrame) -> List[str]:
+    preferred = ["dataset", "slicing_method", "retention_pct"]
+    return [c for c in preferred if c in df.columns]
+
+
+def _phase2a_recall_retention_group_cols(df: pd.DataFrame) -> List[str]:
+    """Averages across runs (and a single `memory_bits_per_vec` if duplicated) for recall-vs-retention sweeps."""
+    preferred = [
+        "dataset",
+        "slicing_method",
+        "retention_pct",
+        "quantization_bits",
+        "k",
+    ]
+    return [c for c in preferred if c in df.columns]
+
+
+def _filter_k(df: pd.DataFrame, k: int) -> pd.DataFrame:
+    if "k" not in df.columns:
+        return df
+    return df[df["k"] == k].copy()
+
+
+def _mask_baseline_full_dim(
+    df: pd.DataFrame,
+) -> Optional[pd.Series]:
+    if df.empty or "slicing_method" not in df.columns or "retention_pct" not in df.columns:
+        return None
+    rp = pd.to_numeric(df["retention_pct"], errors="coerce")
+    m = (df["slicing_method"].astype(str) == BASELINE_METHOD) & (rp == float(BASELINE_RETENTION))
+    if not m.any():
+        return None
+    return m
+
+
+def _row_baseline(
+    df: pd.DataFrame,
+    *,
+    dataset: Optional[str] = None,
+    k: Optional[int] = None,
+    quantization_bits: Optional[int] = None,
+) -> Optional[pd.Series]:
+    m = _mask_baseline_full_dim(df)
+    if m is None or not m.any():
+        return None
+    m = m.copy()
+    if dataset is not None and "dataset" in df.columns:
+        m &= df["dataset"].astype(str) == str(dataset)
+    if k is not None and "k" in df.columns:
+        m &= df["k"] == k
+    if quantization_bits is not None and "quantization_bits" in df.columns:
+        m &= df["quantization_bits"] == int(quantization_bits)
+    if not m.any():
+        return None
+    return df.loc[m].iloc[0]
+
+
+def _recall_baseline(
+    df: pd.DataFrame,
+    *,
+    dataset: Optional[str],
+    k: int,
+    qb: int,
+) -> tuple[Optional[float], Optional[float]]:
+    r = _row_baseline(df, dataset=dataset, k=k, quantization_bits=qb)
+    if r is None:
+        return None, None
+    rm, rs = r.get("recall_mean"), r.get("recall_std")
+    if rs is not None and pd.isna(rs):
+        rs = 0.0
+    return (float(rm) if rm is not None else None, float(rs) if rs is not None else 0.0)
+
+
+def _phase2b_corpus_baseline(
+    df: pd.DataFrame,
+    *,
+    dataset: str,
+    y_mean: str,
+    y_std: str,
+) -> tuple[Optional[float], Optional[float]]:
+    m = (df["dataset"].astype(str) == str(dataset)) if "dataset" in df.columns else pd.Series([True] * len(df), index=df.index)
+    if "slicing_method" in df.columns:
+        m &= df["slicing_method"].astype(str) == BASELINE_METHOD
+    if "retention_pct" in df.columns:
+        m &= pd.to_numeric(df["retention_pct"], errors="coerce") == float(BASELINE_RETENTION)
+    sub = df.loc[m]
+    if sub.empty or y_mean not in sub.columns:
+        return None, None
+    row0 = sub.iloc[0]
+    s = row0.get(y_std)
+    if s is not None and pd.isna(s):
+        s = 0.0
+    return (float(row0[y_mean]) if row0.get(y_mean) is not None else None, float(s) if s is not None else 0.0)
+
+
+def _dataset_splits(df: pd.DataFrame) -> List[tuple[str, pd.DataFrame]]:
+    if df.empty:
+        return []
+    if "dataset" not in df.columns:
+        return [("all", df)]
+    names = sorted(df["dataset"].dropna().astype(str).unique().tolist())
+    splits = []
+    for name in names:
+        subset = df[df["dataset"].astype(str) == name].copy()
+        if not subset.empty:
+            splits.append((name, subset))
+    return splits
+
+
+def generate_figures(
+    results_dir: str = "results",
+    output_dir: str = "paper/figures",
+    phases: Sequence[str] = ("phase1", "phase2a", "phase2b", "phase2c", "phase2d"),
+    ks: Sequence[int] = DEFAULT_KS,
+    max_plots_per_phase: int = 64,
+) -> None:
+    results_path = Path(results_dir)
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if "phase1" in phases:
+        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase1"])
+        df = _to_dataframe(payload)
+        agg = _aggregate_with_uncertainty(
+            df=df,
+            group_cols=_phase_tradeoff_group_cols(df),
+            metric_cols=["recall", "qps"],
+        )
+        k = 10
+        subset = _filter_k(agg, k=k)
+        if not subset.empty:
+            for dataset, ds in _dataset_splits(subset):
+                plot_tradeoff_errorbar(
+                    ds,
+                    out_path=str(out_dir / f"phase1_recall_vs_memory_errorbar_k10_{dataset}.png"),
+                    title=f"Phase 1 Recall@10 vs Memory ({dataset}, mean +/- std)",
+                    x_col="memory_bits_per_vec",
+                    y_col="recall_mean",
+                    yerr_col="recall_std",
+                    hue_col="slicing_method",
+                    style_col=None,
+                    y_label="Recall@10",
+                    baseline_hue=BASELINE_METHOD,
+                )
+                plot_tradeoff_errorbar(
+                    ds,
+                    out_path=str(out_dir / f"phase1_qps_vs_memory_errorbar_k10_{dataset}.png"),
+                    title=f"Phase 1 QPS vs Memory ({dataset}, mean +/- std)",
+                    x_col="memory_bits_per_vec",
+                    y_col="qps_mean",
+                    yerr_col="qps_std",
+                    hue_col="slicing_method",
+                    style_col=None,
+                    y_label="QPS",
+                    baseline_hue=BASELINE_METHOD,
+                )
+    if "phase2a" in phases:
+        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2a"])
+        df = _to_dataframe(payload)
+        agg = _aggregate_with_uncertainty(
+            df=df,
+            group_cols=_phase_tradeoff_group_cols(df),
+            metric_cols=["recall", "qps"],
+        )
+        # Recall-vs-retention: aggregate only over (dataset, method, retention, qb, k) so
+        # each line is a single time series across retention_pct for that method.
+        sweep_df = _aggregate_with_uncertainty(
+            df=df,
+            group_cols=_phase2a_recall_retention_group_cols(df),
+            metric_cols=["recall", "qps"],
+        )
+        for k in ks:
+            subset = _filter_k(agg, k=k)
+            if subset.empty:
+                continue
+            for dataset, ds in _dataset_splits(subset):
+                plot_tradeoff_errorbar(
+                    ds,
+                    out_path=str(out_dir / f"phase2a_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                    title=f"Phase 2A Recall@{k} vs Memory ({dataset}, mean +/- std)",
+                    x_col="memory_bits_per_vec",
+                    y_col="recall_mean",
+                    yerr_col="recall_std",
+                    hue_col="slicing_method",
+                    style_col=None,
+                    y_label=f"Recall@{k}",
+                    baseline_hue=BASELINE_METHOD,
+                )
+        sweep_count = 0
+        if not sweep_df.empty and all(c in sweep_df.columns for c in ["dataset", "quantization_bits", "k"]):
+            datasets = sorted(sweep_df["dataset"].dropna().unique().tolist())
+            qbits = sorted(sweep_df["quantization_bits"].dropna().astype(int).unique().tolist())
+            for dataset in datasets:
+                ds = sweep_df[sweep_df["dataset"] == dataset]
+                for qb in qbits:
+                    for k in ks:
+                        if sweep_count >= max_plots_per_phase:
+                            break
+                        subset = ds[(ds["quantization_bits"] == qb) & (ds["k"] == k)]
+                        if subset.empty:
+                            continue
+                        b_y, b_e = _recall_baseline(sweep_df, dataset=dataset, k=int(k), qb=int(qb))
+                        line_sub = subset[subset["slicing_method"].astype(str) != BASELINE_METHOD]
+                        if line_sub.empty:
+                            line_sub = subset
+                        plot_recall_mean_vs_retention(
+                            line_sub,
+                            out_path=str(out_dir / f"phase2a_recall_vs_retention_{dataset}_qb{qb}_k{k}.png"),
+                            title=f"Phase 2A Mean Recall vs Retention ({dataset}, qb={qb}, k={k}, mean±std over runs)",
+                            hue_col="slicing_method",
+                            baseline_y=b_y,
+                            baseline_yerr=(b_e if b_e and b_e > 0 else None) if b_y is not None else None,
+                        )
+                        sweep_count += 1
+    if "phase2c" in phases:
+        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2c"])
+        df = _to_dataframe(payload)
+        agg = _aggregate_with_uncertainty(
+            df=df,
+            group_cols=_phase_tradeoff_group_cols(df),
+            metric_cols=["recall", "qps"],
+        )
+        for k in ks:
+            subset = _filter_k(agg, k=k)
+            if subset.empty:
+                continue
+            for dataset, ds in _dataset_splits(subset):
+                plot_tradeoff_errorbar(
+                    ds,
+                    out_path=str(out_dir / f"phase2c_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                    title=f"Phase 2C Recall@{k} vs Memory ({dataset}, mean +/- std)",
+                    x_col="memory_bits_per_vec",
+                    y_col="recall_mean",
+                    yerr_col="recall_std",
+                    hue_col="slicing_method",
+                    style_col=None,
+                    y_label=f"Recall@{k}",
+                    baseline_hue=BASELINE_METHOD,
+                )
+        if isinstance(payload, dict) and isinstance(payload.get("iso_recall_curves"), dict):
+            plot_iso_recall_curves(
+                payload["iso_recall_curves"],
+                out_path=str(out_dir / "phase2c_iso_recall_curves.png"),
+            )
+    if "phase2d" in phases:
+        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2d"])
+        df = _to_dataframe(payload)
+        agg = _aggregate_with_uncertainty(
+            df=df,
+            group_cols=_phase_tradeoff_group_cols(df),
+            metric_cols=["recall", "qps"],
+        )
+        for k in ks:
+            subset = _filter_k(agg, k=k)
+            if subset.empty:
+                continue
+            for dataset, ds in _dataset_splits(subset):
+                plot_tradeoff_errorbar(
+                    ds,
+                    out_path=str(out_dir / f"phase2d_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                    title=f"Phase 2D Recall@{k} vs Memory ({dataset}, mean +/- std)",
+                    x_col="memory_bits_per_vec",
+                    y_col="recall_mean",
+                    yerr_col="recall_std",
+                    hue_col="slicing_method",
+                    style_col=None,
+                    y_label=f"Recall@{k}",
+                    baseline_hue=BASELINE_METHOD,
+                )
+    if "phase2b" in phases:
+        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2b"])
+        records = _safe_records(payload)
+        df = _to_dataframe(payload)
+        agg = _aggregate_with_uncertainty(
+            df=df,
+            group_cols=_phase2b_group_cols(df),
+            metric_cols=["isotropy_index", "dot_product_variance"],
+        )
+        for row in records:
+            var_profile = row.get("variance_profile")
+            dataset = row.get("dataset")
+            if dataset and isinstance(var_profile, list) and var_profile:
+                plot_variance_profile(
+                    var_profile,
+                    str(out_dir / f"phase2b_variance_profile_{dataset}.png"),
+                    f"Phase 2B Variance Profile ({dataset})",
+                )
+        if not agg.empty and "dataset" in agg.columns:
+            for dataset in sorted(agg["dataset"].dropna().unique().tolist()):
+                ds = agg[agg["dataset"] == dataset]
+                if ds.empty:
+                    continue
+                iso_y, iso_ey = _phase2b_corpus_baseline(
+                    ds, dataset=dataset, y_mean="isotropy_index_mean", y_std="isotropy_index_std"
+                )
+                dot_y, dot_ey = _phase2b_corpus_baseline(
+                    ds, dataset=dataset, y_mean="dot_product_variance_mean", y_std="dot_product_variance_std"
+                )
+                ds_line = ds[ds["slicing_method"].astype(str) != BASELINE_METHOD]
+                if ds_line.empty:
+                    ds_line = ds
+                plot_isotropy_retention(
+                    ds_line,
+                    out_path=str(out_dir / f"phase2b_isotropy_vs_retention_{dataset}.png"),
+                    title=f"Phase 2B Isotropy vs Retention ({dataset})",
+                    baseline_y=iso_y,
+                    baseline_yerr=(iso_ey if iso_ey and iso_ey > 0 else None) if iso_y is not None else None,
+                )
+                plot_metric_retention(
+                    ds_line,
+                    out_path=str(out_dir / f"phase2b_dotvar_vs_retention_{dataset}.png"),
+                    title=f"Phase 2B Dot Variance vs Retention ({dataset})",
+                    y_col="dot_product_variance_mean",
+                    yerr_col="dot_product_variance_std",
+                    y_label="Dot-product variance",
+                    baseline_y=dot_y,
+                    baseline_yerr=(dot_ey if dot_ey and dot_ey > 0 else None) if dot_y is not None else None,
+                )
