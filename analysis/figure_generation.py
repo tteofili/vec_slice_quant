@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
-from typing import List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 import pandas as pd
 
 from analysis.plots import (
+    plot_all_configs_recall_vs_memory,
     plot_iso_recall_curves,
     plot_isotropy_retention,
     plot_metric_retention,
@@ -16,17 +18,41 @@ from analysis.plots import (
 )
 
 
-PHASE_TO_OUTPUT = {
-    "phase1": "phase1_replication.json",
-    "phase2a": "phase2a_k_sweep.json",
-    "phase2b": "phase2b_isotropy.json",
-    "phase2c": "phase2c_equivalence.json",
-    "phase2d": "phase2d_principled.json",
+EXPERIMENT_TO_OUTPUT = {
+    "replication_baselines": "phase1_replication.json",
+    "method_sweep_multi_k": "phase2a_k_sweep.json",
+    "isotropy_diagnostics": "phase2b_isotropy.json",
+    "equivalence_curves": "phase2c_equivalence.json",
+    "principled_method_comparison": "phase2d_principled.json",
+}
+EXPERIMENT_ALIASES = {
+    "phase1": "replication_baselines",
+    "phase2a": "method_sweep_multi_k",
+    "phase2b": "isotropy_diagnostics",
+    "phase2c": "equivalence_curves",
+    "phase2d": "principled_method_comparison",
 }
 
 DEFAULT_KS = (10, 50, 100)
 BASELINE_METHOD = "none"
 BASELINE_RETENTION = 100.0
+
+
+def _model_slug(model: str) -> str:
+    s = re.sub(r"[^A-Za-z0-9._-]+", "_", model.strip())
+    s = s.replace("/", "__")
+    return s or "model"
+
+
+def _phase_result_filename(phase: str, model: str | None = None) -> str:
+    base = EXPERIMENT_TO_OUTPUT[phase]
+    if model is None:
+        return base
+    p = Path(base)
+    slug = _model_slug(model)
+    if f"_{slug}" in p.stem:
+        return str(p)
+    return str(p.with_name(f"{p.stem}_{slug}{p.suffix}"))
 
 
 def _load_json(path: Path):
@@ -96,6 +122,8 @@ def _phase_tradeoff_group_cols(df: pd.DataFrame) -> List[str]:
         "quantization_bits",
         "k",
         "memory_bits_per_vec",
+        "quantization_mode",
+        "qb_query",
     ]
     return [c for c in preferred if c in df.columns]
 
@@ -113,6 +141,8 @@ def _phase2a_recall_retention_group_cols(df: pd.DataFrame) -> List[str]:
         "retention_pct",
         "quantization_bits",
         "k",
+        "quantization_mode",
+        "qb_query",
     ]
     return [c for c in preferred if c in df.columns]
 
@@ -195,6 +225,33 @@ def _phase2b_corpus_baseline(
     return (float(row0[y_mean]) if row0.get(y_mean) is not None else None, float(s) if s is not None else 0.0)
 
 
+def _tradeoff_plot_kwargs(tradeoff_layout: str, ds: pd.DataFrame) -> Dict[str, Any]:
+    """Extra plot_tradeoff_errorbar args: faceting, dodge, retention marker sizes (not a giant per-config legend)."""
+    if tradeoff_layout == "legacy":
+        return {}
+    if ds.empty:
+        return {}
+    kw: Dict[str, Any] = {"dodge_by_hue": True}
+    if "retention_pct" in ds.columns:
+        kw["size_col"] = "retention_pct"
+        kw["size_legend_ticks"] = (50.0, 75.0, 100.0)
+    if "quantization_bits" in ds.columns:
+        kw["facet_col"] = "quantization_bits"
+    if "quantization_mode" in ds.columns and ds["quantization_mode"].dropna().astype(str).nunique() > 1:
+        kw["style_col"] = "quantization_mode"
+    elif "qb_query" in ds.columns and ds["qb_query"].dropna().nunique() > 1:
+        kw["style_col"] = "qb_query"
+    return kw
+
+
+def _tradeoff_metric_columns(df: pd.DataFrame) -> List[str]:
+    """Metrics to aggregate for tradeoff plots (ANN + optional BEIR + QPS)."""
+    cols = ["recall", "qps"]
+    if "recall_beir_qrels" in df.columns:
+        cols.append("recall_beir_qrels")
+    return [c for c in cols if c in df.columns]
+
+
 def _dataset_splits(df: pd.DataFrame) -> List[tuple[str, pd.DataFrame]]:
     if df.empty:
         return []
@@ -212,38 +269,80 @@ def _dataset_splits(df: pd.DataFrame) -> List[tuple[str, pd.DataFrame]]:
 def generate_figures(
     results_dir: str = "results",
     output_dir: str = "paper/figures",
-    phases: Sequence[str] = ("phase1", "phase2a", "phase2b", "phase2c", "phase2d"),
+    phases: Sequence[str] = (
+        "replication_baselines",
+        "method_sweep_multi_k",
+        "isotropy_diagnostics",
+        "equivalence_curves",
+        "principled_method_comparison",
+    ),
+    model: str | None = None,
     ks: Sequence[int] = DEFAULT_KS,
     max_plots_per_phase: int = 64,
+    tradeoff_layout: str = "faceted",
 ) -> None:
     results_path = Path(results_dir)
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    normalized_phases = []
+    for p in phases:
+        canonical = EXPERIMENT_ALIASES.get(str(p), str(p))
+        if canonical not in normalized_phases:
+            normalized_phases.append(canonical)
 
-    if "phase1" in phases:
-        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase1"])
+    if "replication_baselines" in normalized_phases:
+        payload = _load_json(results_path / _phase_result_filename("replication_baselines", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
             group_cols=_phase_tradeoff_group_cols(df),
-            metric_cols=["recall", "qps"],
+            metric_cols=_tradeoff_metric_columns(df),
         )
         k = 10
         subset = _filter_k(agg, k=k)
         if not subset.empty:
             for dataset, ds in _dataset_splits(subset):
+                tkw = _tradeoff_plot_kwargs(tradeoff_layout, ds).copy()
+                sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
                     out_path=str(out_dir / f"phase1_recall_vs_memory_errorbar_k10_{dataset}.png"),
-                    title=f"Phase 1 Recall@10 vs Memory ({dataset}, mean +/- std)",
+                    title=(
+                        f"Phase 1 ANN recall@10 (vs exact IP) vs Memory "
+                        f"({dataset}, mean +/- std)"
+                    ),
                     x_col="memory_bits_per_vec",
                     y_col="recall_mean",
                     yerr_col="recall_std",
                     hue_col="slicing_method",
-                    style_col=None,
-                    y_label="Recall@10",
+                    style_col=sty,
+                    y_label="ANN recall@10",
                     baseline_hue=BASELINE_METHOD,
+                    **tkw,
                 )
+                if (
+                    "recall_beir_qrels_mean" in ds.columns
+                    and ds["recall_beir_qrels_mean"].notna().any()
+                ):
+                    plot_tradeoff_errorbar(
+                        ds,
+                        out_path=str(
+                            out_dir
+                            / f"phase1_beir_recall_vs_memory_errorbar_k10_{dataset}.png"
+                        ),
+                        title=(
+                            f"Phase 1 BEIR relevance recall@10 vs Memory "
+                            f"({dataset}, mean +/- std)"
+                        ),
+                        x_col="memory_bits_per_vec",
+                        y_col="recall_beir_qrels_mean",
+                        yerr_col="recall_beir_qrels_std",
+                        hue_col="slicing_method",
+                        style_col=sty,
+                        y_label="BEIR relevance recall@10",
+                        baseline_hue=BASELINE_METHOD,
+                        **tkw,
+                    )
                 plot_tradeoff_errorbar(
                     ds,
                     out_path=str(out_dir / f"phase1_qps_vs_memory_errorbar_k10_{dataset}.png"),
@@ -252,41 +351,81 @@ def generate_figures(
                     y_col="qps_mean",
                     yerr_col="qps_std",
                     hue_col="slicing_method",
-                    style_col=None,
+                    style_col=sty,
                     y_label="QPS",
                     baseline_hue=BASELINE_METHOD,
+                    **tkw,
                 )
-    if "phase2a" in phases:
-        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2a"])
+    if "method_sweep_multi_k" in normalized_phases:
+        payload = _load_json(results_path / _phase_result_filename("method_sweep_multi_k", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
             group_cols=_phase_tradeoff_group_cols(df),
-            metric_cols=["recall", "qps"],
+            metric_cols=_tradeoff_metric_columns(df),
         )
         # Recall-vs-retention: aggregate only over (dataset, method, retention, qb, k) so
         # each line is a single time series across retention_pct for that method.
         sweep_df = _aggregate_with_uncertainty(
             df=df,
             group_cols=_phase2a_recall_retention_group_cols(df),
-            metric_cols=["recall", "qps"],
+            metric_cols=_tradeoff_metric_columns(df),
         )
         for k in ks:
             subset = _filter_k(agg, k=k)
             if subset.empty:
                 continue
             for dataset, ds in _dataset_splits(subset):
+                tkw = _tradeoff_plot_kwargs(tradeoff_layout, ds).copy()
+                sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
                     out_path=str(out_dir / f"phase2a_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
-                    title=f"Phase 2A Recall@{k} vs Memory ({dataset}, mean +/- std)",
+                    title=(
+                        f"Phase 2A ANN recall@{k} (vs exact IP) vs Memory "
+                        f"({dataset}, mean +/- std)"
+                    ),
                     x_col="memory_bits_per_vec",
                     y_col="recall_mean",
                     yerr_col="recall_std",
                     hue_col="slicing_method",
-                    style_col=None,
-                    y_label=f"Recall@{k}",
+                    style_col=sty,
+                    y_label=f"ANN recall@{k}",
                     baseline_hue=BASELINE_METHOD,
+                    **tkw,
+                )
+                if (
+                    "recall_beir_qrels_mean" in ds.columns
+                    and ds["recall_beir_qrels_mean"].notna().any()
+                ):
+                    plot_tradeoff_errorbar(
+                        ds,
+                        out_path=str(
+                            out_dir / f"phase2a_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"
+                        ),
+                        title=(
+                            f"Phase 2A BEIR relevance recall@{k} vs Memory "
+                            f"({dataset}, mean +/- std)"
+                        ),
+                        x_col="memory_bits_per_vec",
+                        y_col="recall_beir_qrels_mean",
+                        yerr_col="recall_beir_qrels_std",
+                        hue_col="slicing_method",
+                        style_col=sty,
+                        y_label=f"BEIR relevance recall@{k}",
+                        baseline_hue=BASELINE_METHOD,
+                        **tkw,
+                    )
+        # Single-panel "all configurations" (k=10): method color + qb marker + retention size.
+        all_cfg_k = 10
+        all_cfg = _filter_k(agg, k=all_cfg_k)
+        if not all_cfg.empty:
+            for dataset, ds in _dataset_splits(all_cfg):
+                plot_all_configs_recall_vs_memory(
+                    ds,
+                    out_path=str(out_dir / f"all_configs_recall_vs_memory_k{all_cfg_k}_{dataset}.png"),
+                    title=f"Memory vs Recall@{all_cfg_k} — Pareto frontier ({dataset})",
+                    y_label=f"Recall@{all_cfg_k}",
                 )
         sweep_count = 0
         if not sweep_df.empty and all(c in sweep_df.columns for c in ["dataset", "quantization_bits", "k"]):
@@ -314,63 +453,119 @@ def generate_figures(
                             baseline_yerr=(b_e if b_e and b_e > 0 else None) if b_y is not None else None,
                         )
                         sweep_count += 1
-    if "phase2c" in phases:
-        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2c"])
+    if "equivalence_curves" in normalized_phases:
+        payload = _load_json(results_path / _phase_result_filename("equivalence_curves", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
             group_cols=_phase_tradeoff_group_cols(df),
-            metric_cols=["recall", "qps"],
+            metric_cols=_tradeoff_metric_columns(df),
         )
         for k in ks:
             subset = _filter_k(agg, k=k)
             if subset.empty:
                 continue
             for dataset, ds in _dataset_splits(subset):
+                tkw = _tradeoff_plot_kwargs(tradeoff_layout, ds).copy()
+                sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
                     out_path=str(out_dir / f"phase2c_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
-                    title=f"Phase 2C Recall@{k} vs Memory ({dataset}, mean +/- std)",
+                    title=(
+                        f"Phase 2C ANN recall@{k} (vs exact IP) vs Memory "
+                        f"({dataset}, mean +/- std)"
+                    ),
                     x_col="memory_bits_per_vec",
                     y_col="recall_mean",
                     yerr_col="recall_std",
                     hue_col="slicing_method",
-                    style_col=None,
-                    y_label=f"Recall@{k}",
+                    style_col=sty,
+                    y_label=f"ANN recall@{k}",
                     baseline_hue=BASELINE_METHOD,
+                    **tkw,
                 )
+                if (
+                    "recall_beir_qrels_mean" in ds.columns
+                    and ds["recall_beir_qrels_mean"].notna().any()
+                ):
+                    plot_tradeoff_errorbar(
+                        ds,
+                        out_path=str(
+                            out_dir / f"phase2c_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"
+                        ),
+                        title=(
+                            f"Phase 2C BEIR relevance recall@{k} vs Memory "
+                            f"({dataset}, mean +/- std)"
+                        ),
+                        x_col="memory_bits_per_vec",
+                        y_col="recall_beir_qrels_mean",
+                        yerr_col="recall_beir_qrels_std",
+                        hue_col="slicing_method",
+                        style_col=sty,
+                        y_label=f"BEIR relevance recall@{k}",
+                        baseline_hue=BASELINE_METHOD,
+                        **tkw,
+                    )
         if isinstance(payload, dict) and isinstance(payload.get("iso_recall_curves"), dict):
             plot_iso_recall_curves(
                 payload["iso_recall_curves"],
                 out_path=str(out_dir / "phase2c_iso_recall_curves.png"),
             )
-    if "phase2d" in phases:
-        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2d"])
+    if "principled_method_comparison" in normalized_phases:
+        payload = _load_json(results_path / _phase_result_filename("principled_method_comparison", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
             group_cols=_phase_tradeoff_group_cols(df),
-            metric_cols=["recall", "qps"],
+            metric_cols=_tradeoff_metric_columns(df),
         )
         for k in ks:
             subset = _filter_k(agg, k=k)
             if subset.empty:
                 continue
             for dataset, ds in _dataset_splits(subset):
+                tkw = _tradeoff_plot_kwargs(tradeoff_layout, ds).copy()
+                sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
                     out_path=str(out_dir / f"phase2d_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
-                    title=f"Phase 2D Recall@{k} vs Memory ({dataset}, mean +/- std)",
+                    title=(
+                        f"Phase 2D ANN recall@{k} (vs exact IP) vs Memory "
+                        f"({dataset}, mean +/- std)"
+                    ),
                     x_col="memory_bits_per_vec",
                     y_col="recall_mean",
                     yerr_col="recall_std",
                     hue_col="slicing_method",
-                    style_col=None,
-                    y_label=f"Recall@{k}",
+                    style_col=sty,
+                    y_label=f"ANN recall@{k}",
                     baseline_hue=BASELINE_METHOD,
+                    **tkw,
                 )
-    if "phase2b" in phases:
-        payload = _load_json(results_path / PHASE_TO_OUTPUT["phase2b"])
+                if (
+                    "recall_beir_qrels_mean" in ds.columns
+                    and ds["recall_beir_qrels_mean"].notna().any()
+                ):
+                    plot_tradeoff_errorbar(
+                        ds,
+                        out_path=str(
+                            out_dir / f"phase2d_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"
+                        ),
+                        title=(
+                            f"Phase 2D BEIR relevance recall@{k} vs Memory "
+                            f"({dataset}, mean +/- std)"
+                        ),
+                        x_col="memory_bits_per_vec",
+                        y_col="recall_beir_qrels_mean",
+                        yerr_col="recall_beir_qrels_std",
+                        hue_col="slicing_method",
+                        style_col=sty,
+                        y_label=f"BEIR relevance recall@{k}",
+                        baseline_hue=BASELINE_METHOD,
+                        **tkw,
+                    )
+    if "isotropy_diagnostics" in normalized_phases:
+        payload = _load_json(results_path / _phase_result_filename("isotropy_diagnostics", model=model))
         records = _safe_records(payload)
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(

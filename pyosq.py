@@ -449,6 +449,9 @@ def reconstruct_dot_product(
     doc_result:          QuantizationResult,
     centroid:            np.ndarray,   # float, shape (d,)
     similarity:          Similarity    = Similarity.DOT_PRODUCT,
+    query_bits:          Optional[int] = None,
+    doc_bits:            Optional[int] = None,
+    centroid_sq_norm:    Optional[float] = None,
 ) -> float:
     """
     reconstruct the approximate original dot product from two OSQ-quantized
@@ -469,8 +472,10 @@ def reconstruct_dot_product(
     qa, qb = query_result.lower_interval, query_result.upper_interval
     da, db = doc_result.lower_interval,   doc_result.upper_interval
 
-    q_nsteps = float((1 << _infer_bits(query_quantized)) - 1)
-    d_nsteps = float((1 << _infer_bits(doc_quantized))   - 1)
+    q_bits = _infer_bits(query_quantized) if query_bits is None else int(query_bits)
+    d_bits = _infer_bits(doc_quantized) if doc_bits is None else int(doc_bits)
+    q_nsteps = float((1 << q_bits) - 1)
+    d_nsteps = float((1 << d_bits) - 1)
 
     q_step = (qb - qa) / q_nsteps
     d_step = (db - da) / d_nsteps
@@ -488,7 +493,7 @@ def reconstruct_dot_product(
     if similarity == Similarity.EUCLIDEAN:
         return centered_approx
     else:
-        m_dot_m = float(np.dot(centroid, centroid))
+        m_dot_m = float(np.dot(centroid, centroid)) if centroid_sq_norm is None else float(centroid_sq_norm)
         return centered_approx + query_result.additional_correction + doc_result.additional_correction - m_dot_m
 
 

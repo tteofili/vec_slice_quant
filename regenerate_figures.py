@@ -4,20 +4,40 @@ import argparse
 import os
 from pathlib import Path
 
-PHASES = ["phase1", "phase2a", "phase2b", "phase2c", "phase2d"]
+EXPERIMENTS = [
+    "replication_baselines",
+    "method_sweep_multi_k",
+    "isotropy_diagnostics",
+    "equivalence_curves",
+    "principled_method_comparison",
+]
+EXPERIMENT_ALIASES = {
+    "phase1": "replication_baselines",
+    "phase2a": "method_sweep_multi_k",
+    "phase2b": "isotropy_diagnostics",
+    "phase2c": "equivalence_curves",
+    "phase2d": "principled_method_comparison",
+}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Regenerate Matplotlib figures from results JSON files.")
+    supported = list(EXPERIMENTS)
+    alias_supported = list(EXPERIMENT_ALIASES)
     parser.add_argument(
         "--phases",
         nargs="+",
-        default=list(PHASES),
-        choices=list(PHASES),
-        help="Subset of phases to regenerate figures for.",
+        default=list(EXPERIMENTS),
+        choices=[*supported, *alias_supported],
+        help="Subset of experiments to regenerate figures for (descriptive names preferred; phase* aliases are accepted).",
     )
     parser.add_argument("--results-dir", default="results", help="Directory containing experiment JSON outputs.")
     parser.add_argument("--output-dir", default="paper/figures", help="Directory for generated figures.")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Optional embedding model id. When set, loads model-specific result filenames.",
+    )
     parser.add_argument(
         "--ks",
         nargs="+",
@@ -31,7 +51,26 @@ def parse_args() -> argparse.Namespace:
         default=64,
         help="Safety cap for plots emitted in each phase branch (Phase 2A may emit one recall-vs-retention per dataset×qb×k).",
     )
+    parser.add_argument(
+        "--tradeoff-layout",
+        choices=["faceted", "legacy"],
+        default="faceted",
+        help="Memory–metric tradeoff figures: faceted by quantization bits, hue dodge, and retention marker sizes, or original single-panel style.",
+    )
     return parser.parse_args()
+
+
+def _normalize_experiment_name(name: str) -> str:
+    return EXPERIMENT_ALIASES.get(name, name)
+
+
+def _normalize_experiments(names: list[str]) -> list[str]:
+    out: list[str] = []
+    for n in names:
+        normalized = _normalize_experiment_name(n)
+        if normalized not in out:
+            out.append(normalized)
+    return out
 
 
 def _configure_matplotlib_cache() -> None:
@@ -51,9 +90,11 @@ def main() -> None:
     generate_figures(
         results_dir=args.results_dir,
         output_dir=args.output_dir,
-        phases=args.phases,
+        phases=_normalize_experiments(args.phases),
+        model=args.model,
         ks=args.ks,
         max_plots_per_phase=args.max_plots_per_phase,
+        tradeoff_layout=args.tradeoff_layout,
     )
     print(f"Figures regenerated in {args.output_dir}")
 

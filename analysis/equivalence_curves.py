@@ -48,6 +48,33 @@ def fit_isorecall_curves(records: List[Dict], targets: List[float], k: int = 10)
     return curves
 
 
+def pareto_frontier_mask(
+    df: pd.DataFrame,
+    x_col: str,
+    y_col: str,
+    maximize_y: bool = True,
+) -> "pd.Series":
+    """Boolean mask: True for points on the lower-left envelope (min x / max y Pareto frontier)."""
+    if df.empty or x_col not in df.columns or y_col not in df.columns:
+        return pd.Series([False] * len(df), index=df.index, dtype=bool)
+    x = df[x_col].to_numpy(dtype=float, copy=False)
+    y = df[y_col].to_numpy(dtype=float, copy=False)
+    # np.lexsort: last key is primary → sort by x asc, then y desc (maximize recall at equal memory)
+    if maximize_y:
+        order = np.lexsort((-y, x))
+    else:
+        order = np.lexsort((y, x))
+    best = -np.inf if maximize_y else np.inf
+    is_front = np.zeros(len(df), dtype=bool)
+    for j in order:
+        yj = float(y[j])
+        improves = (yj > best) if maximize_y else (yj < best)
+        if improves:
+            best = yj
+            is_front[j] = True
+    return pd.Series(is_front, index=df.index, dtype=bool)
+
+
 def pareto_frontier(
     records: List[Dict],
     x_col: str,
@@ -57,13 +84,12 @@ def pareto_frontier(
     df = _to_df(records)
     if df.empty:
         return []
-    df = df.sort_values(x_col, ascending=True).reset_index(drop=True)
-    best_y = -np.inf if maximize_y else np.inf
-    frontier_idx = []
-    for idx, row in df.iterrows():
-        y = float(row[y_col])
-        improves = y > best_y if maximize_y else y < best_y
-        if improves:
-            frontier_idx.append(idx)
-            best_y = y
-    return df.loc[frontier_idx].to_dict(orient="records")
+    m = pareto_frontier_mask(df, x_col, y_col, maximize_y=maximize_y)
+    front = df.loc[m].copy()
+    if front.empty:
+        return []
+    # Stable presentation order: sort by x, then y (desc if maximizing)
+    x = front[x_col].to_numpy(dtype=float, copy=False)
+    yf = front[y_col].to_numpy(dtype=float, copy=False)
+    order = np.lexsort((-yf, x) if maximize_y else (yf, x))
+    return front.iloc[order].to_dict(orient="records")

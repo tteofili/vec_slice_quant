@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional, Sequence, Tuple, Set
 
+import numpy as np
 import matplotlib
 
 # Non-interactive backend for CLI/script environments.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.lines import Line2D
+
+from analysis.equivalence_curves import pareto_frontier_mask
 
 
 def _ensure_parent(out_path: str) -> Path:
@@ -53,6 +57,231 @@ def plot_recall_vs_memory(records: List[Dict], out_path: str, title: str) -> Non
     plt.close(fig)
 
 
+def _dodge_map(hue_order: List[str], x_span: float) -> Dict[str, float]:
+    n = max(len(hue_order), 1)
+    unit = 0.012 * x_span if x_span > 0 else 1.0
+    return {h: (i - (n - 1) / 2.0) * unit for i, h in enumerate(hue_order)}
+
+
+def _retention_size_points(
+    r: "pd.Series",
+    s_min: float = 22.0,
+    s_max: float = 90.0,
+) -> "pd.Series":
+    s = pd.to_numeric(r, errors="coerce")
+    lo, hi = float(s.min()), float(s.max())
+    if not (hi > lo) or s.isna().all():
+        return pd.Series([44.0] * len(s), index=s.index, dtype=float)
+    t = (s - lo) / (hi - lo)
+    return s_min + t * (s_max - s_min)
+
+
+def _plot_tradeoff_single_axis(
+    ax: plt.Axes,
+    main_df: pd.DataFrame,
+    base_df: pd.DataFrame,
+    *,
+    x_col: str,
+    y_col: str,
+    yerr_col: str | None,
+    xerr_col: str | None,
+    hue_col: str,
+    style_col: str | None,
+    facet_subtitle: str | None,
+    dodge_by_hue: bool,
+    size_col: str | None,
+    hue_offset_map: Dict[str, float],
+    color_map: Dict[str, object],
+) -> None:
+    """Draw tradeoff on one axes (baseline stars have no label; legend is built separately)."""
+    markers = _marker_cycle()
+    style_values = [None]
+    if style_col and style_col in main_df.columns:
+        style_values = sorted(main_df[style_col].dropna().astype(str).unique().tolist()) or [None]
+
+    hue_values = (
+        sorted(main_df[hue_col].dropna().astype(str).unique().tolist()) if hue_col in main_df.columns else ["all"]
+    )
+    if not main_df.empty and (x_col in main_df.columns):
+        sub_x = pd.to_numeric(main_df[x_col], errors="coerce")
+        x_lo, x_hi = float(sub_x.min()), float(sub_x.max())
+        x_span = max(x_hi - x_lo, 1.0)
+        dodge: Dict[str, float] = hue_offset_map
+        if dodge_by_hue and hue_col in main_df.columns and not main_df.empty:
+            dodge = _dodge_map(sorted(main_df[hue_col].dropna().astype(str).unique().tolist()), x_span)
+        has_sizes = size_col and size_col in main_df.columns
+        legended: Set[Tuple[str, str]] = set()
+        for _hi, hue in enumerate(hue_values):
+            sub_h = main_df[main_df[hue_col].astype(str) == hue] if hue_col in main_df.columns else main_df
+            for si, style in enumerate(style_values):
+                if style is None:
+                    sub = sub_h
+                    label = hue
+                else:
+                    sub = sub_h[sub_h[style_col].astype(str) == style]
+                    label = f"{hue} | {style}"
+                if sub.empty:
+                    continue
+                sk = (str(hue), str(style) if style is not None else "")
+                marker = markers[si % len(markers)]
+                color = color_map.get(str(hue), None)
+                x_raw = sub[x_col].to_numpy(dtype=float)
+                dh = float(dodge.get(str(hue), 0.0)) if dodge_by_hue else 0.0
+                x_pl = x_raw + dh
+                y_pl = sub[y_col].to_numpy(dtype=float)
+                yerr = sub[yerr_col].to_numpy() if yerr_col and yerr_col in sub.columns else None
+                xerr = sub[xerr_col].to_numpy() if xerr_col and xerr_col in sub.columns else None
+                if has_sizes:
+                    s_pts = _retention_size_points(sub[size_col]).to_numpy()
+                    for j in range(len(x_pl)):
+                        do_label: str | None
+                        if sk not in legended:
+                            do_label = label
+                            legended.add(sk)
+                        else:
+                            do_label = None
+                        y_e = yerr[j] if yerr is not None and len(yerr) > j else None
+                        x_e = xerr[j] if xerr is not None and len(xerr) > j else None
+                        # Marker size in points; scale down large values for errorbar
+                        msize = min(10.0, max(2.5, s_pts[j] * 0.12))
+                        ax.errorbar(
+                            [x_pl[j]],
+                            [y_pl[j]],
+                            yerr=y_e,
+                            xerr=x_e,
+                            fmt=marker,
+                            ms=msize,
+                            capsize=2.0,
+                            alpha=0.88,
+                            linestyle="none",
+                            label=do_label,
+                            color=color,
+                            mfc=color,
+                            ecolor="0.35" if color is None else color,
+                            mec="0.25" if color is None else color,
+                        )
+                else:
+                    do_label: str | None
+                    if sk not in legended:
+                        do_label = label
+                        legended.add(sk)
+                    else:
+                        do_label = None
+                    ax.errorbar(
+                        x_pl,
+                        y_pl,
+                        yerr=yerr,
+                        xerr=xerr,
+                        fmt=marker,
+                        ms=5,
+                        capsize=2.5,
+                        alpha=0.85,
+                        linestyle="none",
+                        label=do_label,
+                        color=color,
+                        mfc=color,
+                        ecolor="0.35" if color is None else color,
+                        mec="0.25" if color is None else color,
+                    )
+    if facet_subtitle:
+        ax.set_title(facet_subtitle, fontsize=10)
+
+    if not base_df.empty and x_col in base_df.columns:
+        yerr_b = base_df[yerr_col].to_numpy() if yerr_col and yerr_col in base_df.columns else None
+        xerr_b = base_df[xerr_col].to_numpy() if xerr_col and xerr_col in base_df.columns else None
+        ax.errorbar(
+            base_df[x_col].to_numpy(),
+            base_df[y_col].to_numpy(),
+            yerr=yerr_b,
+            xerr=xerr_b,
+            fmt="*",
+            color="0.1",
+            ecolor="0.35",
+            mfc="black",
+            mec="0.1",
+            ms=10,
+            capsize=2.5,
+            zorder=10,
+            alpha=0.95,
+            linestyle="none",
+            label=None,
+        )
+
+
+def _add_tradeoff_legends(
+    _fig: plt.Figure,
+    ax: plt.Axes,
+    main_df: pd.DataFrame,
+    color_map: Dict[str, object],
+    hue_col: str,
+    size_col: Optional[str],
+    size_legend_ticks: Optional[Sequence[float]],
+    baseline_label: str,
+    show_baseline: bool,
+) -> None:
+    """Replace auto legend with method colors, optional retention size scale, and baseline star."""
+    if ax.get_legend() is not None:
+        ax.get_legend().remove()
+    handles: List[Line2D] = []
+    labels: List[str] = []
+    for h in sorted(color_map.keys()):
+        c = color_map[h]
+        handles.append(
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color=c,
+                linestyle="None",
+                markerfacecolor=c,
+                markeredgecolor="0.25",
+                markersize=6,
+            )
+        )
+        labels.append(h)
+    if size_col and size_col in main_df.columns and not main_df.empty:
+        r_data = pd.to_numeric(main_df[size_col], errors="coerce").dropna()
+        if not r_data.empty:
+            lo, hi = float(r_data.min()), float(r_data.max())
+            ticks = list(size_legend_ticks) if size_legend_ticks is not None else [50.0, 75.0, 100.0]
+            for t in ticks:
+                te = min(max(float(t), lo), hi) if hi > lo else lo
+                srs = pd.Series([te] * 2)
+                full = pd.concat([r_data, srs], ignore_index=True)
+                ms_pt = float(_retention_size_points(full).iloc[-1]) * 0.12
+                ms_pt = min(10.0, max(2.5, ms_pt))
+                handles.append(
+                    Line2D(
+                        [0],
+                        [0],
+                        marker="o",
+                        color="0.45",
+                        linestyle="None",
+                        markerfacecolor="0.75",
+                        markeredgecolor="0.35",
+                        markersize=ms_pt,
+                    )
+                )
+                rlab = f"{int(round(te))}%" if abs(te - round(te)) < 0.25 else f"{te:.1f}%"
+                labels.append(f"retention {rlab}")
+    if show_baseline:
+        handles.append(
+            Line2D(
+                [0],
+                [0],
+                marker="*",
+                color="0.1",
+                linestyle="None",
+                markerfacecolor="black",
+                markeredgecolor="0.1",
+                markersize=11,
+            )
+        )
+        labels.append(baseline_label)
+    if handles:
+        ax.legend(handles, labels, fontsize=8, ncols=2, loc="best", framealpha=0.95)
+
+
 def plot_tradeoff_errorbar(
     records_or_df,
     out_path: str,
@@ -67,13 +296,15 @@ def plot_tradeoff_errorbar(
     x_label: str | None = None,
     baseline_hue: str | None = "none",
     baseline_hue_label: str = "Full dimensions (none)",
+    facet_col: str | None = None,
+    dodge_by_hue: bool = False,
+    size_col: str | None = None,
+    size_legend_ticks: Optional[Sequence[float]] = None,
 ) -> None:
     df = _coerce_df(records_or_df)
     if df.empty or x_col not in df.columns or y_col not in df.columns:
         return
     out = _ensure_parent(out_path)
-    fig, ax = plt.subplots(figsize=(9, 5.5))
-    markers = _marker_cycle()
 
     if (
         baseline_hue is not None
@@ -90,66 +321,372 @@ def plot_tradeoff_errorbar(
         main_df = base_df
         base_df, plot_baseline_star = pd.DataFrame(), False
 
-    style_values = [None]
-    if style_col and style_col in main_df.columns:
-        style_values = sorted(main_df[style_col].dropna().astype(str).unique().tolist()) or [None]
-
-    hue_values = (
-        sorted(main_df[hue_col].dropna().astype(str).unique().tolist()) if hue_col in main_df.columns else ["all"]
-    )
-    for _hi, hue in enumerate(hue_values):
-        sub_h = main_df[main_df[hue_col].astype(str) == hue] if hue_col in main_df.columns else main_df
-        for si, style in enumerate(style_values):
-            if style is None:
-                sub = sub_h
-                label = hue
-            else:
-                sub = sub_h[sub_h[style_col].astype(str) == style]
-                label = f"{hue} | {style}"
-            if sub.empty:
-                continue
-            marker = markers[si % len(markers)]
-            yerr = sub[yerr_col].to_numpy() if yerr_col and yerr_col in sub.columns else None
-            xerr = sub[xerr_col].to_numpy() if xerr_col and xerr_col in sub.columns else None
-            ax.errorbar(
-                sub[x_col].to_numpy(),
-                sub[y_col].to_numpy(),
-                yerr=yerr,
-                xerr=xerr,
-                fmt=marker,
-                ms=5,
-                capsize=2.5,
-                alpha=0.85,
-                linestyle="none",
-                label=label,
-            )
-
-    if plot_baseline_star and not base_df.empty:
-        yerr_b = base_df[yerr_col].to_numpy() if yerr_col and yerr_col in base_df.columns else None
-        xerr_b = base_df[xerr_col].to_numpy() if xerr_col and xerr_col in base_df.columns else None
-        ax.errorbar(
-            base_df[x_col].to_numpy(),
-            base_df[y_col].to_numpy(),
-            yerr=yerr_b,
-            xerr=xerr_b,
-            fmt="*",
-            color="0.1",
-            ecolor="0.35",
-            mfc="black",
-            mec="0.1",
-            ms=11,
-            capsize=2.5,
-            zorder=10,
-            alpha=0.95,
-            linestyle="none",
-            label=baseline_hue_label,
+    all_hue_labels = sorted(
+        set(
+            main_df[hue_col].dropna().astype(str).unique().tolist()
+            if (hue_col in main_df.columns and not main_df.empty)
+            else []
         )
+    )
+    color_map = _distinct_colors_for_values(all_hue_labels, cmap_name="tab10")
 
+    if facet_col and facet_col in df.columns and not df[facet_col].isna().all():
+        fvals: List[object] = []
+        s_main = main_df[facet_col].dropna() if not main_df.empty else pd.Series([], dtype=object)
+        s_base = base_df[facet_col].dropna() if not base_df.empty else pd.Series([], dtype=object)
+        for v in list(s_main.unique()) + list(s_base.unique()):
+            if v is not None and v not in fvals and not (isinstance(v, float) and pd.isna(v)):
+                fvals.append(v)
+        fvals = sorted(fvals, key=lambda x: (str(type(x)), x))
+        n = len(fvals)
+        if n == 0:
+            facet_col = None
+        else:
+            ncols = 2
+            nrows = (n + ncols - 1) // ncols
+            fig, axes = plt.subplots(nrows, ncols, figsize=(10.5, 2.6 + 2.2 * nrows), sharey=True)
+            ax_flat: List[plt.Axes] = [axes] if nrows * ncols == 1 else np.ravel(axes).tolist()
+            for fi, fv in enumerate(fvals):
+                ax = ax_flat[fi]
+                m_part = main_df[main_df[facet_col] == fv] if not main_df.empty else pd.DataFrame()
+                b_part = base_df[base_df[facet_col] == fv] if not base_df.empty else pd.DataFrame()
+                subt = f"{facet_col.replace('_', ' ')} = {fv}"
+                _plot_tradeoff_single_axis(
+                    ax,
+                    m_part,
+                    b_part,
+                    x_col=x_col,
+                    y_col=y_col,
+                    yerr_col=yerr_col,
+                    xerr_col=xerr_col,
+                    hue_col=hue_col,
+                    style_col=style_col,
+                    facet_subtitle=subt,
+                    dodge_by_hue=dodge_by_hue,
+                    size_col=size_col,
+                    hue_offset_map={},
+                    color_map=color_map,
+                )
+                ax.grid(alpha=0.25)
+            for j in range(n, len(ax_flat)):
+                ax_flat[j].set_visible(False)
+            first_ax = ax_flat[0]
+            yfull = f"{y_label or y_col.replace('_', ' ').title()}"
+            first_ax.set_ylabel(yfull)
+            for r in range(nrows):
+                for c in range(ncols):
+                    idx = r * ncols + c
+                    if idx < n and n > 0:
+                        ax_flat[idx].set_xlabel(x_label or x_col.replace("_", " ").title())
+            fig.suptitle(title, fontsize=11, y=1.02)
+            _add_tradeoff_legends(
+                fig,
+                first_ax,
+                main_df,
+                color_map,
+                hue_col,
+                size_col,
+                size_legend_ticks,
+                baseline_hue_label,
+                bool(plot_baseline_star) and not base_df.empty,
+            )
+            fig.tight_layout()
+            fig.savefig(out, dpi=180, bbox_inches="tight")
+            plt.close(fig)
+            return
+
+    # Single panel (no facet or empty facet)
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    if not main_df.empty or not base_df.empty:
+        _plot_tradeoff_single_axis(
+            ax,
+            main_df,
+            base_df,
+            x_col=x_col,
+            y_col=y_col,
+            yerr_col=yerr_col,
+            xerr_col=xerr_col,
+            hue_col=hue_col,
+            style_col=style_col,
+            facet_subtitle=None,
+            dodge_by_hue=dodge_by_hue,
+            size_col=size_col,
+            hue_offset_map={},
+            color_map=color_map,
+        )
     ax.set_xlabel(x_label or x_col.replace("_", " ").title())
     ax.set_ylabel(y_label or y_col.replace("_", " ").title())
     ax.set_title(title)
     ax.grid(alpha=0.25)
-    ax.legend(fontsize=8, ncols=2)
+    _add_tradeoff_legends(
+        fig,
+        ax,
+        main_df,
+        color_map,
+        hue_col,
+        size_col,
+        size_legend_ticks,
+        baseline_hue_label,
+        plot_baseline_star and not base_df.empty,
+    )
+    fig.tight_layout()
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+
+
+def plot_all_configs_recall_vs_memory(
+    records_or_df,
+    out_path: str,
+    title: str,
+    *,
+    x_col: str = "memory_bits_per_vec",
+    y_col: str = "recall_mean",
+    yerr_col: str | None = "recall_std",
+    y_label: str | None = None,
+    method_col: str = "slicing_method",
+    retention_col: str = "retention_pct",
+    qb_col: str = "quantization_bits",
+    baseline_method: str = "none",
+    baseline_label: str = "Full dimensions (none)",
+) -> None:
+    """Single-panel recall vs memory: dominated points faded; Pareto frontier line + emphasis.
+
+    Pareto rule: minimize memory (x), maximize recall (y). Same memory → keep highest recall.
+    """
+    df = _coerce_df(records_or_df)
+    need = {x_col, y_col, method_col}
+    if df.empty or not need.issubset(set(df.columns)):
+        return
+    out = _ensure_parent(out_path)
+
+    df = df.copy()
+    df["_is_pareto"] = pareto_frontier_mask(df, x_col, y_col, maximize_y=True)
+
+    if baseline_method is not None and method_col in df.columns:
+        is_base = df[method_col].astype(str) == str(baseline_method)
+        main_df = df.loc[~is_base].copy()
+        base_df = df.loc[is_base].copy()
+    else:
+        main_df = df.copy()
+        base_df = pd.DataFrame()
+
+    fig, ax = plt.subplots(figsize=(9.2, 6.0))
+
+    # Upper envelope in (memory, recall): connect Pareto-optimal points by increasing memory.
+    frontier_df = df.loc[df["_is_pareto"]].copy()
+    if not frontier_df.empty:
+        fx = frontier_df[x_col].to_numpy(dtype=float)
+        fy = frontier_df[y_col].to_numpy(dtype=float)
+        o = np.argsort(fx)
+        ax.plot(
+            fx[o],
+            fy[o],
+            color="0.2",
+            lw=1.5,
+            alpha=0.65,
+            zorder=1,
+            label="Pareto frontier (connect)",
+        )
+    method_values = sorted(main_df[method_col].dropna().astype(str).unique().tolist()) if not main_df.empty else []
+    colors = _distinct_colors_for_values(method_values, cmap_name="tab10")
+
+    qb_values: List[int] = []
+    if qb_col in main_df.columns:
+        qb_values = sorted(main_df[qb_col].dropna().astype(int).unique().tolist())
+    qb_markers = {1: "o", 2: "s", 4: "^", 8: "D"}
+    default_markers = _marker_cycle()
+    for i, qb in enumerate(qb_values):
+        qb_markers.setdefault(int(qb), default_markers[i % len(default_markers)])
+
+    # Small deterministic horizontal dodge by method to avoid vertical piling at same memory.
+    x_span = 1.0
+    if not main_df.empty:
+        x_num = pd.to_numeric(main_df[x_col], errors="coerce").dropna()
+        if not x_num.empty:
+            x_span = max(float(x_num.max() - x_num.min()), 1.0)
+    dodge = _dodge_map(method_values, x_span) if method_values else {}
+
+    has_retention = retention_col in main_df.columns
+    for method in method_values:
+        sub_m = main_df[main_df[method_col].astype(str) == method]
+        color = colors.get(method)
+        if qb_col in sub_m.columns:
+            qb_iter = sorted(sub_m[qb_col].dropna().astype(int).unique().tolist())
+        else:
+            qb_iter = [-1]
+        for qb in qb_iter:
+            sub = sub_m[sub_m[qb_col].astype(int) == int(qb)] if qb_col in sub_m.columns else sub_m
+            if sub.empty:
+                continue
+            marker = qb_markers.get(int(qb), "o") if qb_col in sub.columns else "o"
+            x_vals = sub[x_col].to_numpy(dtype=float) + float(dodge.get(method, 0.0))
+            y_vals = sub[y_col].to_numpy(dtype=float)
+            yerr = sub[yerr_col].to_numpy() if yerr_col and yerr_col in sub.columns else None
+            if has_retention:
+                sz = _retention_size_points(sub[retention_col]).to_numpy()
+                ms_vals = np.clip(sz * 0.11, 2.5, 10.0)
+            else:
+                ms_vals = np.array([5.0] * len(sub), dtype=float)
+            for i in range(len(sub)):
+                on = bool(sub["_is_pareto"].iloc[i])
+                alpha = 0.9 if on else 0.22
+                zdraw = 7 if on else 2
+                mline = 1.0 if on else 0.6
+                ax.errorbar(
+                    [x_vals[i]],
+                    [y_vals[i]],
+                    yerr=(yerr[i] if yerr is not None and len(yerr) > i else None),
+                    fmt=marker,
+                    ms=float(ms_vals[i]) * (1.1 if on else 0.85),
+                    capsize=2.0,
+                    alpha=alpha,
+                    linestyle="none",
+                    color=color,
+                    mfc=color,
+                    ecolor=color,
+                    mec="0.15" if on else "0.35",
+                    markeredgewidth=mline,
+                    zorder=zdraw,
+                )
+
+    if not base_df.empty:
+        yerr_b = base_df[yerr_col].to_numpy() if yerr_col and yerr_col in base_df.columns else None
+        bx = base_df[x_col].to_numpy(dtype=float)
+        by = base_df[y_col].to_numpy(dtype=float)
+        for i in range(len(base_df)):
+            on = bool(base_df["_is_pareto"].iloc[i])
+            ax.errorbar(
+                [bx[i]],
+                [by[i]],
+                yerr=(yerr_b[i] if yerr_b is not None and len(yerr_b) > i else None),
+                fmt="*",
+                color="0.1",
+                ecolor="0.35",
+                mfc="black",
+                mec="0.1" if on else "0.4",
+                ms=12 if on else 8,
+                capsize=2.5,
+                zorder=9 if on else 3,
+                alpha=0.95 if on else 0.25,
+                linestyle="none",
+            )
+
+    ax.set_xlabel("Memory (bits per vector)")
+    ax.set_ylabel(y_label or "Recall")
+    ax.set_title(title)
+    ax.grid(alpha=0.25)
+
+    # Method colors + baseline star; first entry = Pareto polyline
+    method_handles = [
+        Line2D(
+            [0],
+            [0],
+            color="0.2",
+            linewidth=1.5,
+            linestyle="-",
+            alpha=0.75,
+            label="Pareto frontier (min mem, max recall)",
+        ),
+    ] + [
+        Line2D(
+            [0],
+            [0],
+            marker="o",
+            linestyle="None",
+            color=colors[m],
+            markerfacecolor=colors[m],
+            markeredgecolor="0.25",
+            markersize=6,
+            label=m,
+        )
+        for m in method_values
+    ]
+    if not base_df.empty:
+        method_handles.append(
+            Line2D(
+                [0],
+                [0],
+                marker="*",
+                linestyle="None",
+                color="0.1",
+                markerfacecolor="black",
+                markeredgecolor="0.1",
+                markersize=10,
+                label=baseline_label,
+            )
+        )
+    if method_handles:
+        leg_methods = ax.legend(
+            handles=method_handles,
+            title="Method & frontier",
+            fontsize=8,
+            title_fontsize=9,
+            loc="lower right",
+            bbox_to_anchor=(1.0, 0.02),
+            framealpha=0.95,
+        )
+        ax.add_artist(leg_methods)
+
+    if qb_values:
+        qb_handles = [
+            Line2D(
+                [0],
+                [0],
+                marker=qb_markers[int(qb)],
+                linestyle="None",
+                color="0.35",
+                markerfacecolor="0.75",
+                markeredgecolor="0.35",
+                markersize=6,
+                label=f"qb={int(qb)}",
+            )
+            for qb in qb_values
+        ]
+        leg_qb = ax.legend(
+            handles=qb_handles,
+            title="Quantization bits",
+            fontsize=8,
+            title_fontsize=9,
+            loc="lower right",
+            bbox_to_anchor=(1.0, 0.42),
+            framealpha=0.95,
+        )
+        ax.add_artist(leg_qb)
+
+    if has_retention:
+        r_data = pd.to_numeric(main_df[retention_col], errors="coerce").dropna()
+        if not r_data.empty:
+            rmin, rmax = float(r_data.min()), float(r_data.max())
+            ticks = [50.0, 75.0, 100.0]
+            r_handles: List[Line2D] = []
+            for t in ticks:
+                te = min(max(float(t), rmin), rmax) if rmax > rmin else rmin
+                full = pd.concat([r_data, pd.Series([te])], ignore_index=True)
+                ms = float(np.clip(_retention_size_points(full).iloc[-1] * 0.11, 2.5, 10.0))
+                r_handles.append(
+                    Line2D(
+                        [0],
+                        [0],
+                        marker="o",
+                        linestyle="None",
+                        color="0.45",
+                        markerfacecolor="0.8",
+                        markeredgecolor="0.35",
+                        markersize=ms,
+                        label=f"{int(round(te))}%",
+                    )
+                )
+            leg_ret = ax.legend(
+                handles=r_handles,
+                title="Retention",
+                fontsize=8,
+                title_fontsize=9,
+                loc="lower right",
+                bbox_to_anchor=(1.0, 0.62),
+                framealpha=0.95,
+            )
+            ax.add_artist(leg_ret)
+
     fig.tight_layout()
     fig.savefig(out, dpi=180)
     plt.close(fig)
