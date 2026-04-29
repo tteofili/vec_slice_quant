@@ -83,6 +83,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--index-sample",
+        default=None,
+        help=(
+            "Corpus (index) sampling control: float in (0,1] keeps that fraction of corpus rows; "
+            "integer > 1 keeps exactly that many corpus rows."
+        ),
+    )
+    parser.add_argument(
         "--gcp-bucket",
         default=None,
         help="Optional GCS bucket (name or gs://bucket) to fetch missing embeddings before synthetic fallback.",
@@ -192,7 +200,11 @@ def main() -> None:
             default_out=DEFAULT_SHARED_EVAL_PATH,
         )
         if eval_phases and not args.no_shared_eval:
-            from experiments.common import parse_query_sample_spec, run_shared_eval_build
+            from experiments.common import (
+                parse_index_sample_spec,
+                parse_query_sample_spec,
+                run_shared_eval_build,
+            )
 
             print(
                 "[run_all] shared eval build "
@@ -209,6 +221,7 @@ def main() -> None:
                 out_path=shared_eval_out,
                 force_refresh=args.force_shared_refresh,
                 query_sample=parse_query_sample_spec(args.query_sample),
+                index_sample=parse_index_sample_spec(args.index_sample),
             )
             print(f"[run_all] shared eval ready: {shared_eval_out}")
 
@@ -242,7 +255,16 @@ def main() -> None:
                     *(["--gcp-prefix", args.gcp_prefix] if args.gcp_prefix else []),
                     "--out",
                     out_path,
-                    *(["--query-sample", str(args.query_sample)] if args.query_sample and args.no_shared_eval else []),
+                    *(
+                        ["--query-sample", str(args.query_sample)]
+                        if args.query_sample and args.no_shared_eval
+                        else []
+                    ),
+                    *(
+                        ["--index-sample", str(args.index_sample)]
+                        if args.index_sample and args.no_shared_eval
+                        else []
+                    ),
                     *shared_args,
                 ],
             )
@@ -250,7 +272,7 @@ def main() -> None:
 
     generate_figures(
         results_dir="results",
-        output_dir="paper/figures",
+        output_dir="paper/figures_e5",
         phases=phases,
         model=args.model,
         ks=args.ks,

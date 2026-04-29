@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from experiments.common import (
-    apply_query_sample,
     QUANTIZATION_BITS,
+    apply_index_sample,
+    apply_query_sample,
     RETENTION_P_VALUES,
     TOP_KS,
     get_slice,
@@ -24,9 +25,10 @@ def main() -> None:
     ks = TOP_KS
 
     if args.shared_eval_in:
-        if args.query_sample is not None:
+        if args.query_sample is not None or args.index_sample is not None:
             raise ValueError(
-                "--query-sample cannot be combined with --shared-eval-in; shared records are already materialized."
+                "--query-sample / --index-sample cannot be combined with --shared-eval-in; "
+                "shared records are already materialized."
             )
         all_recs = load_shared_eval_records_file(args.shared_eval_in)
         records = order_records_for_phase(
@@ -57,6 +59,7 @@ def main() -> None:
             gcp_bucket=args.gcp_bucket,
             gcp_prefix=args.gcp_prefix,
         )
+        sampled_corpus = apply_index_sample(corpus, args.index_sample, seed=args.seed)
         sampled_queries = apply_query_sample(queries, args.query_sample, seed=args.seed)
         for run in range(args.runs):
             seed = args.seed + run
@@ -64,12 +67,12 @@ def main() -> None:
                 p_loop = [100] if method == "none" else p_values
                 for p in p_loop:
                     corpus_slice, query_slice = get_slice(
-                        method, corpus, sampled_queries, p=p, seed=seed
+                        method, sampled_corpus, sampled_queries, p=p, seed=seed
                     )
                     for qb in qbits:
                         rows = run_eval_multi_k(
                             dataset=dataset,
-                            corpus=corpus,
+                            corpus=sampled_corpus,
                             corpus_slice=corpus_slice,
                             query_slice=query_slice,
                             retention_pct=p,

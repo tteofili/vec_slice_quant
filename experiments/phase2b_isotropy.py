@@ -6,6 +6,7 @@ from pathlib import Path
 from analysis.isotropy import isotropy_index, per_dim_variance, random_dot_variance
 from experiments.common import (
     RETENTION_P_VALUES,
+    apply_index_sample,
     apply_query_sample,
     get_slice,
     load_or_generate_embeddings,
@@ -28,10 +29,13 @@ def main() -> None:
             gcp_bucket=args.gcp_bucket,
             gcp_prefix=args.gcp_prefix,
         )
+        sampled_corpus = apply_index_sample(corpus, args.index_sample, seed=args.seed)
         sampled_queries = apply_query_sample(queries, args.query_sample, seed=args.seed)
-        full_iso = isotropy_index(corpus)
-        full_dot_var = random_dot_variance(corpus, n_pairs=50_000, seed=args.seed)
-        variance_profile = per_dim_variance(corpus).tolist()
+        full_iso = isotropy_index(sampled_corpus)
+        full_dot_var = random_dot_variance(
+            sampled_corpus, n_pairs=50_000, seed=args.seed
+        )
+        variance_profile = per_dim_variance(sampled_corpus).tolist()
 
         records.append(
             {
@@ -53,7 +57,7 @@ def main() -> None:
                     if p == 100 and method != "none":
                         continue
                     c_slice, _ = get_slice(
-                        method, corpus, sampled_queries, p=p, seed=seed
+                        method, sampled_corpus, sampled_queries, p=p, seed=seed
                     )
                     records.append(
                         {

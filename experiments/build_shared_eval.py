@@ -6,6 +6,7 @@ import argparse
 import sys
 
 from experiments.common import (
+    parse_index_sample_spec,
     parse_query_sample_spec,
     resolve_model_output_path,
     run_shared_eval_build,
@@ -33,6 +34,14 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Query sampling control: float in (0,1] keeps that fraction of queries; "
             "integer > 1 keeps exactly that many queries."
+        ),
+    )
+    p.add_argument(
+        "--index-sample",
+        default=None,
+        help=(
+            "Corpus (index) sampling control: float in (0,1] keeps that fraction of corpus rows; "
+            "integer > 1 keeps exactly that many corpus rows."
         ),
     )
     p.add_argument(
@@ -85,6 +94,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     args.query_sample = parse_query_sample_spec(args.query_sample)
+    args.index_sample = parse_index_sample_spec(args.index_sample)
     args.out = resolve_model_output_path(
         args.out,
         args.model,
@@ -105,6 +115,7 @@ def main() -> None:
         hk_target_size=args.hk_target_size,
         hk_query_clusters=args.hk_query_clusters,
         query_sample=args.query_sample,
+        index_sample=args.index_sample,
     )
 
 

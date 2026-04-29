@@ -58,29 +58,37 @@ SHARED_EVAL_VERSION = 4
 DEFAULT_SHARED_EVAL_PATH = "results/shared_eval_records.json"
 
 
-def parse_query_sample_spec(raw: str | float | int | None) -> float | int | None:
+def parse_row_sample_spec(
+    raw: str | float | int | None,
+    *,
+    option_label: str = "sample",
+) -> float | int | None:
     """
-    Parse query sample specification.
+    Parse row subsample mode for embedding matrices.
 
-    - 0 < x <= 1 (float): fraction of queries to keep.
-    - integer > 1: absolute number of queries to keep.
+    - 0 < x <= 1 (float): fraction of rows to keep.
+    - integer > 1: absolute row count to keep.
     """
     if raw is None:
         return None
     if isinstance(raw, bool):
-        raise ValueError("query sample must be a float in (0,1] or an integer > 1")
+        raise ValueError(
+            f"{option_label}: must be a float in (0,1] or an integer > 1"
+        )
 
     if isinstance(raw, int):
         if raw > 1:
             return int(raw)
-        raise ValueError("integer query sample must be > 1")
+        raise ValueError(f"{option_label}: integer value must be > 1")
 
     if isinstance(raw, float):
         if 0.0 < raw <= 1.0:
             return float(raw)
         if raw > 1.0 and float(raw).is_integer():
             return int(raw)
-        raise ValueError("float query sample must be in (0,1] or an integer-valued number > 1")
+        raise ValueError(
+            f"{option_label}: float must be in (0,1] or an integer-valued number > 1"
+        )
 
     text = str(raw).strip()
     if not text:
@@ -89,15 +97,53 @@ def parse_query_sample_spec(raw: str | float | int | None) -> float | int | None
         value = float(text)
     except ValueError as exc:
         raise ValueError(
-            f"Invalid --query-sample '{raw}': expected float in (0,1] or integer > 1"
+            f"Invalid --{option_label} '{raw}': "
+            "expected float in (0,1] or integer > 1"
         ) from exc
     if 0.0 < value <= 1.0:
         return float(value)
     if value > 1.0 and value.is_integer():
         return int(value)
     raise ValueError(
-        f"Invalid --query-sample '{raw}': expected float in (0,1] or integer > 1"
+        f"Invalid --{option_label} '{raw}': "
+        "expected float in (0,1] or integer > 1"
     )
+
+
+def parse_query_sample_spec(raw: str | float | int | None) -> float | int | None:
+    """Parse `--query-sample` (same semantics as `parse_row_sample_spec`)."""
+    return parse_row_sample_spec(raw, option_label="query-sample")
+
+
+def parse_index_sample_spec(raw: str | float | int | None) -> float | int | None:
+    """Parse `--index-sample` (same semantics as `parse_row_sample_spec`)."""
+    return parse_row_sample_spec(raw, option_label="index-sample")
+
+
+def apply_row_sample(
+    vectors: np.ndarray,
+    sample: float | int | None,
+    *,
+    seed: int,
+) -> np.ndarray:
+    """Uniformly subsample embedding rows according to ``sample`` modes."""
+    if sample is None:
+        return vectors
+    x = np.asarray(vectors, dtype=np.float32)
+    n = int(x.shape[0])
+    if n == 0:
+        return x
+    if isinstance(sample, float):
+        target = int(np.ceil(float(sample) * n))
+        target = max(1, target)
+    else:
+        target = int(sample)
+    target = min(target, n)
+    if target >= n:
+        return x
+    rng = np.random.default_rng(seed)
+    idx = np.sort(rng.choice(n, size=target, replace=False))
+    return x[idx]
 
 
 def apply_query_sample(
@@ -106,24 +152,18 @@ def apply_query_sample(
     *,
     seed: int,
 ) -> np.ndarray:
-    """Return a sampled query matrix according to query_sample semantics."""
-    if query_sample is None:
-        return queries
-    q = np.asarray(queries, dtype=np.float32)
-    n = int(q.shape[0])
-    if n == 0:
-        return q
-    if isinstance(query_sample, float):
-        target = int(np.ceil(float(query_sample) * n))
-        target = max(1, target)
-    else:
-        target = int(query_sample)
-    target = min(target, n)
-    if target >= n:
-        return q
-    rng = np.random.default_rng(seed)
-    idx = np.sort(rng.choice(n, size=target, replace=False))
-    return q[idx]
+    """Subsampling for query embedding rows."""
+    return apply_row_sample(queries, query_sample, seed=seed)
+
+
+def apply_index_sample(
+    corpus: np.ndarray,
+    index_sample: float | int | None,
+    *,
+    seed: int,
+) -> np.ndarray:
+    """Subsampling for corpus embedding rows before indexing / ground truth."""
+    return apply_row_sample(corpus, index_sample, seed=seed)
 
 
 def _experiment_logging_enabled() -> bool:
@@ -220,6 +260,7 @@ def _config_signature(
     l2_norm: bool = True,
     hkmeans: bool = True,
     query_sample: float | int | None = None,
+    index_sample: float | int | None = None,
 ) -> Dict[str, Any]:
     return {
         "version": SHARED_EVAL_VERSION,
@@ -229,6 +270,7 @@ def _config_signature(
         "runs": runs,
         "seed": seed,
         "query_sample": query_sample,
+        "index_sample": index_sample,
         "l2_norm": l2_norm,
         "indexing_mode": "hkmeans" if hkmeans else "global",
         "methods": list(SHARED_EVAL_METHODS),
@@ -262,6 +304,7 @@ def _configs_match(
         "metrics",
         "indexing_mode",
         "query_sample",
+        "index_sample",
     ):
         if ca.get(k) != cb.get(k):
             return False
@@ -311,6 +354,7 @@ def build_shared_eval_records_in_memory(
     hk_target_size: int = 384,
     hk_query_clusters: int = 16,
     query_sample: float | int | None = None,
+    index_sample: float | int | None = None,
 ) -> List[Dict[str, Any]]:
     p_values = RETENTION_P_VALUES
     qbits = QUANTIZATION_BITS
@@ -348,6 +392,17 @@ def build_shared_eval_records_in_memory(
             query_rows=queries.shape[0],
             dims=corpus.shape[1],
         )
+        sampled_corpus = apply_index_sample(
+            corpus,
+            index_sample,
+            seed=seed,
+        )
+        _log_event(
+            "dataset_corpus_sampled",
+            dataset=dataset,
+            index_sample=index_sample,
+            sampled_corpus_rows=sampled_corpus.shape[0],
+        )
         sampled_queries = apply_query_sample(
             queries,
             query_sample,
@@ -371,7 +426,7 @@ def build_shared_eval_records_in_memory(
                 p_loop = [100] if method == "none" else p_values
                 for p in p_loop:
                     corpus_slice, query_slice = get_slice(
-                        method, corpus, sampled_queries, p=p, seed=rseed
+                        method, sampled_corpus, sampled_queries, p=p, seed=rseed
                     )
                     _log_event(
                         "slice_ready",
@@ -395,7 +450,7 @@ def build_shared_eval_records_in_memory(
                         )
                         rows = run_eval_multi_k(
                             dataset=dataset,
-                            corpus=corpus,
+                            corpus=sampled_corpus,
                             corpus_slice=corpus_slice,
                             query_slice=query_slice,
                             retention_pct=p,
@@ -443,6 +498,7 @@ def run_shared_eval_build(
     hk_target_size: int = 384,
     hk_query_clusters: int = 16,
     query_sample: float | int | None = None,
+    index_sample: float | int | None = None,
 ) -> str:
     """Run the full union grid, optionally skipping if the on-disk config matches (unless force_refresh)."""
     cfg = _config_signature(
@@ -454,6 +510,7 @@ def run_shared_eval_build(
         l2_norm=l2_norm,
         hkmeans=hkmeans,
         query_sample=query_sample,
+        index_sample=index_sample,
     )
     out = Path(out_path)
     _log_event(
@@ -486,6 +543,7 @@ def run_shared_eval_build(
         hk_target_size=hk_target_size,
         hk_query_clusters=hk_query_clusters,
         query_sample=query_sample,
+        index_sample=index_sample,
     )
     cfg["record_count"] = len(records)
     save_shared_eval_artifact(cfg, records, out)
@@ -579,6 +637,14 @@ def parse_args(default_out: str) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--index-sample",
+        default=None,
+        help=(
+            "Corpus (index) sampling control: float in (0,1] keeps that fraction of corpus rows; "
+            "integer > 1 keeps exactly that many corpus rows."
+        ),
+    )
+    parser.add_argument(
         "--gcp-bucket",
         default=None,
         help="Optional GCS bucket (name or gs://bucket) to fetch missing <dataset>_corpus.npy and <dataset>_queries.npy before synthetic fallback.",
@@ -613,6 +679,7 @@ def parse_args(default_out: str) -> argparse.Namespace:
     )
     args = parser.parse_args()
     args.query_sample = parse_query_sample_spec(args.query_sample)
+    args.index_sample = parse_index_sample_spec(args.index_sample)
     args.out = resolve_model_output_path(args.out, args.model, default_out=default_out)
     return args
 
