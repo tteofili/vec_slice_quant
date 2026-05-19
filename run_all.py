@@ -272,7 +272,7 @@ def main() -> None:
 
     generate_figures(
         results_dir="results",
-        output_dir="paper/figures_e5",
+        output_dir="paper/figures",
         phases=phases,
         model=args.model,
         ks=args.ks,

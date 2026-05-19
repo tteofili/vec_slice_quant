@@ -937,3 +937,332 @@ def plot_variance_profile(
     fig.tight_layout()
     fig.savefig(out, dpi=180)
     plt.close(fig)
+
+
+def _format_axis_ticks(values: Sequence[float]) -> List[str]:
+    out: List[str] = []
+    for v in values:
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            out.append(str(v))
+            continue
+        if abs(fv - round(fv)) < 1e-9:
+            out.append(str(int(round(fv))))
+        else:
+            out.append(f"{fv:g}")
+    return out
+
+
+def plot_recall_surface_heatmap(
+    surface_df: pd.DataFrame,
+    out_path: str,
+    title: str,
+    *,
+    y_label: str = "Recall",
+    annotate: bool = True,
+    cmap: str = "viridis",
+    vmin: Optional[float] = None,
+    vmax: Optional[float] = None,
+) -> None:
+    """Heatmap of recall on a (retention_pct, qb) surface.
+
+    Rows index is ``retention_pct`` (low at the bottom), columns are
+    ``quantization_bits``. NaN cells are rendered with a hatch so missing
+    configurations are visually distinct from low-recall ones.
+    """
+    if surface_df is None or surface_df.empty:
+        return
+    out = _ensure_parent(out_path)
+    s = surface_df.astype(float)
+    # Plot with retention low at the bottom.
+    s = s.sort_index(ascending=True).sort_index(axis=1, ascending=True)
+    data = s.to_numpy(dtype=float)
+    nrows, ncols = data.shape
+
+    fig, ax = plt.subplots(figsize=(max(5.0, 0.9 * ncols + 3.0), max(3.5, 0.55 * nrows + 2.0)))
+    masked = np.ma.masked_invalid(data)
+    cmap_obj = plt.get_cmap(cmap).copy()
+    cmap_obj.set_bad(color="0.92")
+    im = ax.imshow(
+        masked,
+        origin="lower",
+        aspect="auto",
+        cmap=cmap_obj,
+        vmin=vmin,
+        vmax=vmax,
+        interpolation="nearest",
+    )
+    # Hatch missing cells so they're distinct from valid low-recall cells.
+    if np.any(np.isnan(data)):
+        for r in range(nrows):
+            for c in range(ncols):
+                if not np.isfinite(data[r, c]):
+                    ax.add_patch(
+                        plt.Rectangle(
+                            (c - 0.5, r - 0.5),
+                            1,
+                            1,
+                            fill=False,
+                            hatch="///",
+                            edgecolor="0.55",
+                            linewidth=0.0,
+                        )
+                    )
+
+    ax.set_xticks(np.arange(ncols))
+    ax.set_yticks(np.arange(nrows))
+    ax.set_xticklabels(_format_axis_ticks(list(s.columns)))
+    ax.set_yticklabels(_format_axis_ticks(list(s.index)))
+    ax.set_xlabel("Quantization bits (qb)")
+    ax.set_ylabel("Retention percentage")
+    ax.set_title(title)
+
+    if annotate and data.size <= 64:
+        finite = data[np.isfinite(data)]
+        if finite.size > 0:
+            lo = float(np.min(finite))
+            hi = float(np.max(finite))
+            mid = 0.5 * (lo + hi)
+        else:
+            mid = 0.0
+        for r in range(nrows):
+            for c in range(ncols):
+                v = data[r, c]
+                if not np.isfinite(v):
+                    continue
+                color = "white" if v < mid else "black"
+                ax.text(c, r, f"{v:.3f}", ha="center", va="center", fontsize=8, color=color)
+
+    cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    cbar.set_label(y_label)
+    fig.tight_layout()
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+
+
+def _infer_dims_from_records(df: pd.DataFrame) -> Optional[float]:
+    """Recover full embedding dim from ``memory_bits_per_vec = retained_dims * qb``.
+
+    Picks the row with the largest qb and 100% retention when available, otherwise
+    falls back to any row with positive memory. Returns ``None`` when impossible.
+    """
+    if df is None or df.empty:
+        return None
+    needed = {"memory_bits_per_vec", "quantization_bits", "retention_pct"}
+    if not needed.issubset(df.columns):
+        return None
+    sub = df[list(needed)].dropna()
+    if sub.empty:
+        return None
+    sub = sub.copy()
+    sub["memory_bits_per_vec"] = pd.to_numeric(sub["memory_bits_per_vec"], errors="coerce")
+    sub["quantization_bits"] = pd.to_numeric(sub["quantization_bits"], errors="coerce")
+    sub["retention_pct"] = pd.to_numeric(sub["retention_pct"], errors="coerce")
+    sub = sub.dropna()
+    sub = sub[(sub["quantization_bits"] > 0) & (sub["retention_pct"] > 0)]
+    if sub.empty:
+        return None
+    sub["dims_est"] = sub["memory_bits_per_vec"] / (sub["quantization_bits"] * sub["retention_pct"] / 100.0)
+    median = float(np.nanmedian(sub["dims_est"].to_numpy()))
+    return median if np.isfinite(median) and median > 0 else None
+
+
+def plot_recall_surface_contour(
+    surface_df: pd.DataFrame,
+    out_path: str,
+    title: str,
+    *,
+    dims: Optional[float] = None,
+    y_label: str = "Recall",
+    levels: Sequence[float] = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95),
+    iso_memory: bool = True,
+    iso_memory_count: int = 5,
+    cmap: str = "viridis",
+    vmin: Optional[float] = None,
+    vmax: Optional[float] = None,
+) -> None:
+    """Filled contour of recall over ``(qb, retention_pct)`` with iso-recall lines.
+
+    When ``iso_memory`` is True and ``dims`` is provided, draws dashed iso-memory
+    overlays at evenly spaced memory budgets across the panel. Iso-memory uses
+    the relation ``memory = dims * qb * retention_pct / 100``; on a (qb,
+    retention_pct) panel an iso-memory curve is therefore ``retention_pct =
+    100 * memory_bits / (dims * qb)``.
+    """
+    if surface_df is None or surface_df.empty:
+        return
+    s = surface_df.astype(float).sort_index(ascending=True).sort_index(axis=1, ascending=True)
+    if s.shape[0] < 2 or s.shape[1] < 2:
+        # Contour requires a 2D grid with at least 2 samples per axis; fall back to heatmap.
+        plot_recall_surface_heatmap(surface_df, out_path, title, y_label=y_label, cmap=cmap, vmin=vmin, vmax=vmax)
+        return
+    out = _ensure_parent(out_path)
+    qb_vals = np.array([float(c) for c in s.columns])
+    p_vals = np.array([float(r) for r in s.index])
+    Z = s.to_numpy(dtype=float)
+    # ``contourf`` cannot deal with NaNs robustly; replace with an out-of-range
+    # sentinel that will not show up between visible levels and mask separately.
+    finite_mask = np.isfinite(Z)
+    if not finite_mask.any():
+        return
+    z_lo = float(np.nanmin(Z))
+    z_hi = float(np.nanmax(Z))
+    Z_filled = np.where(finite_mask, Z, z_lo - 1.0)
+
+    fig, ax = plt.subplots(figsize=(7.5, 5.0))
+    fill_levels = np.linspace(
+        vmin if vmin is not None else z_lo,
+        vmax if vmax is not None else z_hi,
+        20,
+    )
+    if not np.any(np.diff(fill_levels) > 0):
+        fill_levels = None  # type: ignore[assignment]
+    cf = ax.contourf(qb_vals, p_vals, Z_filled, levels=fill_levels, cmap=cmap, vmin=vmin, vmax=vmax)
+    visible_levels = [lv for lv in levels if (z_lo - 1e-12) <= float(lv) <= (z_hi + 1e-12)]
+    if visible_levels:
+        cs = ax.contour(
+            qb_vals,
+            p_vals,
+            Z_filled,
+            levels=sorted(visible_levels),
+            colors="0.15",
+            linewidths=1.0,
+            linestyles="-",
+        )
+        ax.clabel(cs, inline=True, fontsize=8, fmt="%.2f")
+    if iso_memory and dims is not None and dims > 0:
+        # Choose a few iso-memory budgets evenly spaced inside the visible range.
+        m_min = float(qb_vals.min()) * float(p_vals.min()) / 100.0 * float(dims)
+        m_max = float(qb_vals.max()) * float(p_vals.max()) / 100.0 * float(dims)
+        if m_max > m_min and iso_memory_count >= 2:
+            budgets = np.linspace(m_min, m_max, iso_memory_count + 2)[1:-1]
+            qb_dense = np.linspace(float(qb_vals.min()), float(qb_vals.max()), 100)
+            for budget in budgets:
+                p_curve = 100.0 * budget / (float(dims) * qb_dense)
+                inside = (p_curve >= float(p_vals.min())) & (p_curve <= float(p_vals.max()))
+                if inside.any():
+                    ax.plot(
+                        qb_dense[inside],
+                        p_curve[inside],
+                        color="0.25",
+                        linestyle="--",
+                        linewidth=0.9,
+                        alpha=0.75,
+                    )
+            # Add a single legend entry for the iso-memory family.
+            ax.plot([], [], color="0.25", linestyle="--", linewidth=0.9, label="iso-memory")
+    if not np.isfinite(Z).all():
+        # Hatch missing cells.
+        for ri, p in enumerate(p_vals):
+            for ci, q in enumerate(qb_vals):
+                if not np.isfinite(Z[ri, ci]):
+                    ax.scatter([q], [p], marker="x", color="0.4", s=20)
+    ax.set_xlabel("Quantization bits (qb)")
+    ax.set_ylabel("Retention percentage")
+    ax.set_title(title)
+    ax.set_xticks(qb_vals)
+    ax.set_xticklabels(_format_axis_ticks(qb_vals.tolist()))
+    handles, labels = ax.get_legend_handles_labels()
+    if handles:
+        ax.legend(handles, labels, fontsize=8, loc="lower right", framealpha=0.9)
+    cbar = fig.colorbar(cf, ax=ax, fraction=0.046, pad=0.04)
+    cbar.set_label(y_label)
+    fig.tight_layout()
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+
+
+def plot_iso_recall_per_method(
+    curves_by_method: Dict[str, Dict[str, List[Dict]]],
+    out_path: str,
+    title: str = "Phase 2C Iso-Recall Curves per Method",
+    *,
+    retention_baseline_vline: float = 100.0,
+    ncols: int = 3,
+) -> None:
+    """Small-multiples iso-recall curves, one panel per slicing method.
+
+    ``curves_by_method`` is the output of
+    :func:`analysis.equivalence_curves.fit_isorecall_curves_per_method`.
+    """
+    if not curves_by_method:
+        return
+
+    def _has_any_points(curves: Dict[str, List[Dict]]) -> bool:
+        return any(bool(pts) for pts in curves.values())
+
+    methods = sorted([m for m, c in curves_by_method.items() if _has_any_points(c)])
+    if not methods:
+        return
+    out = _ensure_parent(out_path)
+    n = len(methods)
+    nc = max(1, min(ncols, n))
+    nr = (n + nc - 1) // nc
+    fig, axes = plt.subplots(nr, nc, figsize=(4.0 * nc, 3.2 * nr), sharex=True, sharey=True)
+    ax_flat: List[plt.Axes] = (
+        [axes] if (nr * nc == 1) else (list(np.ravel(axes)) if hasattr(axes, "shape") else [axes])
+    )
+    targets_seen: List[str] = []
+    handles_for_legend: List[Line2D] = []
+    color_cycle = plt.rcParams["axes.prop_cycle"].by_key().get("color", []) or ["C0", "C1", "C2"]
+    for mi, method in enumerate(methods):
+        ax = ax_flat[mi]
+        curves = curves_by_method.get(method, {})
+        drew = False
+        for ti, (recall_target, pts) in enumerate(sorted(curves.items(), key=lambda t: float(t[0]))):
+            if not pts:
+                continue
+            df = pd.DataFrame.from_records(pts)
+            if not {"retention_pct", "quantization_bits"}.issubset(df.columns):
+                continue
+            df = df.sort_values("retention_pct")
+            color = color_cycle[ti % len(color_cycle)]
+            ax.plot(
+                df["retention_pct"].to_numpy(),
+                df["quantization_bits"].to_numpy(),
+                linewidth=1.6,
+                marker="o",
+                markersize=3,
+                color=color,
+                label=f">= {recall_target}",
+            )
+            drew = True
+            if recall_target not in targets_seen:
+                targets_seen.append(recall_target)
+                handles_for_legend.append(
+                    Line2D(
+                        [0],
+                        [0],
+                        marker="o",
+                        color=color,
+                        linestyle="-",
+                        markerfacecolor=color,
+                        markeredgecolor=color,
+                        markersize=5,
+                    )
+                )
+        if retention_baseline_vline is not None:
+            ax.axvline(retention_baseline_vline, color="0.2", linestyle="--", linewidth=1.0, zorder=0)
+        ax.set_title(method, fontsize=10)
+        ax.grid(alpha=0.25)
+        if not drew:
+            ax.text(0.5, 0.5, "no eligible points", transform=ax.transAxes, ha="center", va="center", fontsize=9, color="0.5")
+    for j in range(n, len(ax_flat)):
+        ax_flat[j].set_visible(False)
+    for r in range(nr):
+        ax_flat[r * nc].set_ylabel("Quantization bits")
+    for c in range(nc):
+        idx = (nr - 1) * nc + c
+        if idx < n:
+            ax_flat[idx].set_xlabel("Retention percentage")
+    fig.suptitle(title, fontsize=11, y=1.02)
+    if handles_for_legend:
+        labels = [f"recall >= {t}" for t in sorted(targets_seen, key=float)]
+        # Reorder handles to match sorted labels.
+        order = sorted(range(len(targets_seen)), key=lambda i: float(targets_seen[i]))
+        handles_sorted = [handles_for_legend[i] for i in order]
+        fig.legend(handles_sorted, labels, fontsize=8, loc="upper right", ncols=min(3, len(labels)))
+    fig.tight_layout()
+    fig.savefig(out, dpi=180, bbox_inches="tight")
+    plt.close(fig)

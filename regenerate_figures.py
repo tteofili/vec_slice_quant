@@ -39,6 +39,17 @@ def parse_args() -> argparse.Namespace:
         help="Optional embedding model id. When set, loads model-specific result filenames.",
     )
     parser.add_argument(
+        "--cross-model-equivalence",
+        nargs="+",
+        default=None,
+        metavar="MODEL",
+        help=(
+            "Optional list of embedding model ids to aggregate the Phase 2C "
+            "equivalence recall surface across (in addition to per-model figures). "
+            "Emits phase2c_equivalence_surface_*_aggregate_all_models_*.png."
+        ),
+    )
+    parser.add_argument(
         "--ks",
         nargs="+",
         type=int,
@@ -85,7 +96,10 @@ def _configure_matplotlib_cache() -> None:
 def main() -> None:
     _configure_matplotlib_cache()
     args = parse_args()
-    from analysis.figure_generation import generate_figures
+    from analysis.figure_generation import (
+        generate_cross_model_equivalence_aggregate,
+        generate_figures,
+    )
 
     generate_figures(
         results_dir=args.results_dir,
@@ -96,6 +110,13 @@ def main() -> None:
         max_plots_per_phase=args.max_plots_per_phase,
         tradeoff_layout=args.tradeoff_layout,
     )
+    if args.cross_model_equivalence:
+        generate_cross_model_equivalence_aggregate(
+            results_dir=args.results_dir,
+            output_dir=args.output_dir,
+            models=args.cross_model_equivalence,
+            ks=args.ks,
+        )
     print(f"Figures regenerated in {args.output_dir}")
 
 
