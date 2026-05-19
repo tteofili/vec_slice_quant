@@ -11,13 +11,14 @@ from analysis.figure_generation import generate_figures
 from experiments.common import resolve_model_output_path
 
 EXPERIMENT_TO_MODULE = {
-    "replication_baselines": "experiments.phase1_replication",
-    "method_sweep_multi_k": "experiments.phase2a_k_sweep",
-    "isotropy_diagnostics": "experiments.phase2b_isotropy",
-    "equivalence_curves": "experiments.phase2c_equivalence",
-    "principled_method_comparison": "experiments.phase2d_principled",
+    "replication_baselines": "experiments.baseline_replication",
+    "method_sweep_multi_k": "experiments.ksweep",
+    "isotropy_diagnostics": "experiments.isotropy_analysis",
+    "equivalence_curves": "experiments.equivalence_surface",
+    "principled_method_comparison": "experiments.method_comparison",
 }
 
+# Legacy phase aliases kept for backward-compat CLI usage
 EXPERIMENT_ALIASES = {
     "phase1": "replication_baselines",
     "phase2a": "method_sweep_multi_k",
@@ -27,11 +28,11 @@ EXPERIMENT_ALIASES = {
 }
 
 EXPERIMENT_TO_OUTPUT = {
-    "replication_baselines": "results/phase1_replication.json",
-    "method_sweep_multi_k": "results/phase2a_k_sweep.json",
-    "isotropy_diagnostics": "results/phase2b_isotropy.json",
-    "equivalence_curves": "results/phase2c_equivalence.json",
-    "principled_method_comparison": "results/phase2d_principled.json",
+    "replication_baselines": "results/baseline_replication.json",
+    "method_sweep_multi_k": "results/ksweep.json",
+    "isotropy_diagnostics": "results/isotropy.json",
+    "equivalence_curves": "results/equivalence.json",
+    "principled_method_comparison": "results/method_comparison.json",
 }
 
 EXPERIMENTS_USING_SHARED_EVAL = frozenset(

@@ -27,12 +27,13 @@ from analysis.plots import (
 
 
 EXPERIMENT_TO_OUTPUT = {
-    "replication_baselines": "phase1_replication.json",
-    "method_sweep_multi_k": "phase2a_k_sweep.json",
-    "isotropy_diagnostics": "phase2b_isotropy.json",
-    "equivalence_curves": "phase2c_equivalence.json",
-    "principled_method_comparison": "phase2d_principled.json",
+    "replication_baselines": "baseline_replication.json",
+    "method_sweep_multi_k": "ksweep.json",
+    "isotropy_diagnostics": "isotropy.json",
+    "equivalence_curves": "equivalence.json",
+    "principled_method_comparison": "method_comparison.json",
 }
+# Legacy aliases kept for backward compatibility with existing CLI invocations
 EXPERIMENT_ALIASES = {
     "phase1": "replication_baselines",
     "phase2a": "method_sweep_multi_k",
@@ -52,7 +53,7 @@ def _model_slug(model: str) -> str:
     return s or "model"
 
 
-def _phase_result_filename(phase: str, model: str | None = None) -> str:
+def _experiment_result_filename(phase: str, model: str | None = None) -> str:
     base = EXPERIMENT_TO_OUTPUT[phase]
     if model is None:
         return base
@@ -122,7 +123,7 @@ def _aggregate_with_uncertainty(
     return grouped
 
 
-def _phase_tradeoff_group_cols(df: pd.DataFrame) -> List[str]:
+def _tradeoff_group_cols(df: pd.DataFrame) -> List[str]:
     preferred = [
         "dataset",
         "slicing_method",
@@ -136,12 +137,12 @@ def _phase_tradeoff_group_cols(df: pd.DataFrame) -> List[str]:
     return [c for c in preferred if c in df.columns]
 
 
-def _phase2b_group_cols(df: pd.DataFrame) -> List[str]:
+def _isotropy_group_cols(df: pd.DataFrame) -> List[str]:
     preferred = ["dataset", "slicing_method", "retention_pct"]
     return [c for c in preferred if c in df.columns]
 
 
-def _phase2a_recall_retention_group_cols(df: pd.DataFrame) -> List[str]:
+def _ksweep_recall_retention_group_cols(df: pd.DataFrame) -> List[str]:
     """Averages across runs (and a single `memory_bits_per_vec` if duplicated) for recall-vs-retention sweeps."""
     preferred = [
         "dataset",
@@ -211,7 +212,7 @@ def _recall_baseline(
     return (float(rm) if rm is not None else None, float(rs) if rs is not None else 0.0)
 
 
-def _phase2b_corpus_baseline(
+def _isotropy_corpus_baseline(
     df: pd.DataFrame,
     *,
     dataset: str,
@@ -336,7 +337,7 @@ def _emit_equivalence_surface_figures(
                     if surface.empty:
                         continue
                     title_base = (
-                        f"Phase 2C {metric_label}@{k} surface — {dataset} / {method}"
+                        f"Equivalence {metric_label}@{k} surface — {dataset} / {method}"
                     )
                     # Plan filenames: ANN = ``heatmap_{dataset}_{method}_k{k}.png``;
                     # BEIR = ``heatmap_beir_{dataset}_{method}_k{k}.png``.
@@ -348,7 +349,7 @@ def _emit_equivalence_surface_figures(
                     plot_recall_surface_heatmap(
                         surface,
                         out_path=str(
-                            out_dir / f"phase2c_equivalence_surface_heatmap_{name_mid}_k{k}{msuffix}.png"
+                            out_dir / f"equivalence_equivalence_surface_heatmap_{name_mid}_k{k}{msuffix}.png"
                         ),
                         title=title_base,
                         y_label=f"{metric_label}@{k}",
@@ -356,7 +357,7 @@ def _emit_equivalence_surface_figures(
                     plot_recall_surface_contour(
                         surface,
                         out_path=str(
-                            out_dir / f"phase2c_equivalence_surface_contour_{name_mid}_k{k}{msuffix}.png"
+                            out_dir / f"equivalence_equivalence_surface_contour_{name_mid}_k{k}{msuffix}.png"
                         ),
                         title=title_base,
                         dims=dims_estimate,
@@ -387,14 +388,14 @@ def _emit_equivalence_surface_figures(
                     if aggregated.empty:
                         continue
                     title_agg = (
-                        f"Phase 2C {metric_label}@{k} aggregate surface — {method} "
+                        f"Equivalence {metric_label}@{k} aggregate surface — {method} "
                         "(mean across datasets, full-dim normalized)"
                     )
                     plot_recall_surface_heatmap(
                         aggregated,
                         out_path=str(
                             out_dir
-                            / f"phase2c_equivalence_surface_heatmap_aggregate_{metric_token}_{method}_k{k}{msuffix}.png"
+                            / f"equivalence_equivalence_surface_heatmap_aggregate_{metric_token}_{method}_k{k}{msuffix}.png"
                         ),
                         title=title_agg,
                         y_label=f"{metric_label}@{k} (normalized)",
@@ -403,7 +404,7 @@ def _emit_equivalence_surface_figures(
                         aggregated,
                         out_path=str(
                             out_dir
-                            / f"phase2c_equivalence_surface_contour_aggregate_{metric_token}_{method}_k{k}{msuffix}.png"
+                            / f"equivalence_equivalence_surface_contour_aggregate_{metric_token}_{method}_k{k}{msuffix}.png"
                         ),
                         title=title_agg,
                         dims=dims_estimate,
@@ -417,13 +418,13 @@ def _emit_equivalence_surface_figures(
             if aggregated.empty:
                 continue
             title_agg = (
-                f"Phase 2C ANN recall@{k} aggregate surface — {method} "
+                f"Equivalence ANN recall@{k} aggregate surface — {method} "
                 "(mean across datasets, full-dim normalized)"
             )
             plot_recall_surface_heatmap(
                 aggregated,
                 out_path=str(
-                    out_dir / f"phase2c_equivalence_surface_heatmap_aggregate_{method}_k{k}{msuffix}.png"
+                    out_dir / f"equivalence_equivalence_surface_heatmap_aggregate_{method}_k{k}{msuffix}.png"
                 ),
                 title=title_agg,
                 y_label=f"ANN recall@{k} (normalized)",
@@ -431,7 +432,7 @@ def _emit_equivalence_surface_figures(
             plot_recall_surface_contour(
                 aggregated,
                 out_path=str(
-                    out_dir / f"phase2c_equivalence_surface_contour_aggregate_{method}_k{k}{msuffix}.png"
+                    out_dir / f"equivalence_equivalence_surface_contour_aggregate_{method}_k{k}{msuffix}.png"
                 ),
                 title=title_agg,
                 dims=dims_estimate,
@@ -441,18 +442,18 @@ def _emit_equivalence_surface_figures(
             grand = aggregate_recall_surfaces(all_normalized, normalize="full_dim")
             if not grand.empty:
                 title_all = (
-                    f"Phase 2C ANN recall@{k} aggregate surface — all methods × datasets "
+                    f"Equivalence ANN recall@{k} aggregate surface — all methods × datasets "
                     "(full-dim normalized)"
                 )
                 plot_recall_surface_heatmap(
                     grand,
-                    out_path=str(out_dir / f"phase2c_equivalence_surface_heatmap_aggregate_all_k{k}{msuffix}.png"),
+                    out_path=str(out_dir / f"equivalence_equivalence_surface_heatmap_aggregate_all_k{k}{msuffix}.png"),
                     title=title_all,
                     y_label=f"ANN recall@{k} (normalized)",
                 )
                 plot_recall_surface_contour(
                     grand,
-                    out_path=str(out_dir / f"phase2c_equivalence_surface_contour_aggregate_all_k{k}{msuffix}.png"),
+                    out_path=str(out_dir / f"equivalence_equivalence_surface_contour_aggregate_all_k{k}{msuffix}.png"),
                     title=title_all,
                     dims=dims_estimate,
                     y_label=f"ANN recall@{k} (normalized)",
@@ -469,9 +470,9 @@ def generate_cross_model_equivalence_aggregate(
     metric_token: str = "ann",
     metric_label: str = "ANN recall",
 ) -> None:
-    """Emit recall-surface aggregates across multiple models (Phase 2C).
+    """Emit recall-surface aggregates across multiple models (equivalence study).
 
-    For each ``k``, loads ``phase2c_equivalence_<slug>.json`` for each model,
+    For each ``k``, loads ``equivalence_<slug>.json`` for each model,
     aggregates per-dataset surfaces into a per-model surface (``normalize="full_dim"``),
     then averages the per-model surfaces (``normalize="full_dim"`` again so models
     on different absolute scales are comparable). Emits a heatmap and a contour
@@ -487,14 +488,14 @@ def generate_cross_model_equivalence_aggregate(
     dims_estimate: Optional[float] = None
     for model in models:
         payload = _load_json(
-            results_path / _phase_result_filename("equivalence_curves", model=model)
+            results_path / _experiment_result_filename("equivalence_curves", model=model)
         )
         df = _to_dataframe(payload)
         if df.empty:
             continue
         agg = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase_tradeoff_group_cols(df),
+            group_cols=_tradeoff_group_cols(df),
             metric_cols=_tradeoff_metric_columns(df),
         )
         if agg.empty:
@@ -539,7 +540,7 @@ def generate_cross_model_equivalence_aggregate(
         if grand.empty:
             continue
         title = (
-            f"Phase 2C {metric_label}@{k} aggregate surface — all models × datasets × methods "
+            f"Equivalence {metric_label}@{k} aggregate surface — all models × datasets × methods "
             "(full-dim normalized)"
         )
         models_suffix = (
@@ -550,7 +551,7 @@ def generate_cross_model_equivalence_aggregate(
         plot_recall_surface_heatmap(
             grand,
             out_path=str(
-                out_dir / f"phase2c_equivalence_surface_heatmap_aggregate_all_models_{models_suffix}"
+                out_dir / f"equivalence_equivalence_surface_heatmap_aggregate_all_models_{models_suffix}"
             ),
             title=title,
             y_label=f"{metric_label}@{k} (normalized)",
@@ -558,7 +559,7 @@ def generate_cross_model_equivalence_aggregate(
         plot_recall_surface_contour(
             grand,
             out_path=str(
-                out_dir / f"phase2c_equivalence_surface_contour_aggregate_all_models_{models_suffix}"
+                out_dir / f"equivalence_equivalence_surface_contour_aggregate_all_models_{models_suffix}"
             ),
             title=title,
             dims=dims_estimate,
@@ -621,11 +622,11 @@ def generate_figures(
             normalized_phases.append(canonical)
 
     if "replication_baselines" in normalized_phases:
-        payload = _load_json(results_path / _phase_result_filename("replication_baselines", model=model))
+        payload = _load_json(results_path / _experiment_result_filename("replication_baselines", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase_tradeoff_group_cols(df),
+            group_cols=_tradeoff_group_cols(df),
             metric_cols=_tradeoff_metric_columns(df),
         )
         k = 10
@@ -636,9 +637,9 @@ def generate_figures(
                 sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
-                    out_path=fp(f"phase1_recall_vs_memory_errorbar_k10_{dataset}.png"),
+                    out_path=fp(f"baseline_recall_vs_memory_errorbar_k10_{dataset}.png"),
                     title=(
-                        f"Phase 1 ANN recall@10 (vs exact IP) vs Memory "
+                        f"Baseline ANN recall@10 (vs exact IP) vs Memory "
                         f"({dataset}, mean +/- std)"
                     ),
                     x_col="memory_bits_per_vec",
@@ -656,9 +657,9 @@ def generate_figures(
                 ):
                     plot_tradeoff_errorbar(
                         ds,
-                        out_path=fp(f"phase1_beir_recall_vs_memory_errorbar_k10_{dataset}.png"),
+                        out_path=fp(f"baseline_beir_recall_vs_memory_errorbar_k10_{dataset}.png"),
                         title=(
-                            f"Phase 1 BEIR relevance recall@10 vs Memory "
+                            f"Baseline BEIR relevance recall@10 vs Memory "
                             f"({dataset}, mean +/- std)"
                         ),
                         x_col="memory_bits_per_vec",
@@ -672,8 +673,8 @@ def generate_figures(
                     )
                 plot_tradeoff_errorbar(
                     ds,
-                    out_path=fp(f"phase1_qps_vs_memory_errorbar_k10_{dataset}.png"),
-                    title=f"Phase 1 QPS vs Memory ({dataset}, mean +/- std)",
+                    out_path=fp(f"baseline_qps_vs_memory_errorbar_k10_{dataset}.png"),
+                    title=f"Baseline QPS vs Memory ({dataset}, mean +/- std)",
                     x_col="memory_bits_per_vec",
                     y_col="qps_mean",
                     yerr_col="qps_std",
@@ -684,18 +685,18 @@ def generate_figures(
                     **tkw,
                 )
     if "method_sweep_multi_k" in normalized_phases:
-        payload = _load_json(results_path / _phase_result_filename("method_sweep_multi_k", model=model))
+        payload = _load_json(results_path / _experiment_result_filename("method_sweep_multi_k", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase_tradeoff_group_cols(df),
+            group_cols=_tradeoff_group_cols(df),
             metric_cols=_tradeoff_metric_columns(df),
         )
         # Recall-vs-retention: aggregate only over (dataset, method, retention, qb, k) so
         # each line is a single time series across retention_pct for that method.
         sweep_df = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase2a_recall_retention_group_cols(df),
+            group_cols=_ksweep_recall_retention_group_cols(df),
             metric_cols=_tradeoff_metric_columns(df),
         )
         for k in ks:
@@ -707,9 +708,9 @@ def generate_figures(
                 sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
-                    out_path=fp(f"phase2a_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                    out_path=fp(f"ksweep_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
                     title=(
-                        f"Phase 2A ANN recall@{k} (vs exact IP) vs Memory "
+                        f"K-sweep ANN recall@{k} (vs exact IP) vs Memory "
                         f"({dataset}, mean +/- std)"
                     ),
                     x_col="memory_bits_per_vec",
@@ -727,9 +728,9 @@ def generate_figures(
                 ):
                     plot_tradeoff_errorbar(
                         ds,
-                        out_path=fp(f"phase2a_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                        out_path=fp(f"ksweep_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
                         title=(
-                            f"Phase 2A BEIR relevance recall@{k} vs Memory "
+                            f"K-sweep BEIR relevance recall@{k} vs Memory "
                             f"({dataset}, mean +/- std)"
                         ),
                         x_col="memory_bits_per_vec",
@@ -771,19 +772,19 @@ def generate_figures(
                             line_sub = subset
                         plot_recall_mean_vs_retention(
                             line_sub,
-                            out_path=fp(f"phase2a_recall_vs_retention_{dataset}_qb{qb}_k{k}.png"),
-                            title=f"Phase 2A Mean Recall vs Retention ({dataset}, qb={qb}, k={k}, mean±std over runs)",
+                            out_path=fp(f"ksweep_recall_vs_retention_{dataset}_qb{qb}_k{k}.png"),
+                            title=f"K-sweep Mean Recall vs Retention ({dataset}, qb={qb}, k={k}, mean±std over runs)",
                             hue_col="slicing_method",
                             baseline_y=b_y,
                             baseline_yerr=(b_e if b_e and b_e > 0 else None) if b_y is not None else None,
                         )
                         sweep_count += 1
     if "equivalence_curves" in normalized_phases:
-        payload = _load_json(results_path / _phase_result_filename("equivalence_curves", model=model))
+        payload = _load_json(results_path / _experiment_result_filename("equivalence_curves", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase_tradeoff_group_cols(df),
+            group_cols=_tradeoff_group_cols(df),
             metric_cols=_tradeoff_metric_columns(df),
         )
         for k in ks:
@@ -795,9 +796,9 @@ def generate_figures(
                 sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
-                    out_path=fp(f"phase2c_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                    out_path=fp(f"equivalence_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
                     title=(
-                        f"Phase 2C ANN recall@{k} (vs exact IP) vs Memory "
+                        f"Equivalence ANN recall@{k} (vs exact IP) vs Memory "
                         f"({dataset}, mean +/- std)"
                     ),
                     x_col="memory_bits_per_vec",
@@ -815,9 +816,9 @@ def generate_figures(
                 ):
                     plot_tradeoff_errorbar(
                         ds,
-                        out_path=fp(f"phase2c_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                        out_path=fp(f"equivalence_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
                         title=(
-                            f"Phase 2C BEIR relevance recall@{k} vs Memory "
+                            f"Equivalence BEIR relevance recall@{k} vs Memory "
                             f"({dataset}, mean +/- std)"
                         ),
                         x_col="memory_bits_per_vec",
@@ -832,7 +833,7 @@ def generate_figures(
         if isinstance(payload, dict) and isinstance(payload.get("iso_recall_curves"), dict):
             plot_iso_recall_curves(
                 payload["iso_recall_curves"],
-                out_path=fp("phase2c_iso_recall_curves.png"),
+                out_path=fp("equivalence_iso_recall_curves.png"),
             )
         _emit_equivalence_surface_figures(
             agg=agg,
@@ -850,17 +851,22 @@ def generate_figures(
                     k=int(k),
                 )
                 if curves_by_method:
+                    # Exclude the "none" (baseline) method — it has data only at
+                    # 100% retention so its subplot would be nearly empty.
+                    curves_by_method = {
+                        m: c for m, c in curves_by_method.items() if m != "none"
+                    }
                     plot_iso_recall_per_method(
                         curves_by_method,
-                        out_path=fp(f"phase2c_iso_recall_per_method_k{k}.png"),
-                        title=f"Phase 2C Iso-Recall Curves per Method (k={k})",
+                        out_path=fp(f"equivalence_iso_recall_per_method_k{k}.png"),
+                        title=f"Iso-Recall Curves per Method (k={k})",
                     )
     if "principled_method_comparison" in normalized_phases:
-        payload = _load_json(results_path / _phase_result_filename("principled_method_comparison", model=model))
+        payload = _load_json(results_path / _experiment_result_filename("principled_method_comparison", model=model))
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase_tradeoff_group_cols(df),
+            group_cols=_tradeoff_group_cols(df),
             metric_cols=_tradeoff_metric_columns(df),
         )
         for k in ks:
@@ -872,9 +878,9 @@ def generate_figures(
                 sty = tkw.pop("style_col", None)
                 plot_tradeoff_errorbar(
                     ds,
-                    out_path=fp(f"phase2d_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                    out_path=fp(f"methods_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
                     title=(
-                        f"Phase 2D ANN recall@{k} (vs exact IP) vs Memory "
+                        f"Methods ANN recall@{k} (vs exact IP) vs Memory "
                         f"({dataset}, mean +/- std)"
                     ),
                     x_col="memory_bits_per_vec",
@@ -892,9 +898,9 @@ def generate_figures(
                 ):
                     plot_tradeoff_errorbar(
                         ds,
-                        out_path=fp(f"phase2d_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
+                        out_path=fp(f"methods_beir_recall_vs_memory_errorbar_k{k}_{dataset}.png"),
                         title=(
-                            f"Phase 2D BEIR relevance recall@{k} vs Memory "
+                            f"Methods BEIR relevance recall@{k} vs Memory "
                             f"({dataset}, mean +/- std)"
                         ),
                         x_col="memory_bits_per_vec",
@@ -907,12 +913,12 @@ def generate_figures(
                         **tkw,
                     )
     if "isotropy_diagnostics" in normalized_phases:
-        payload = _load_json(results_path / _phase_result_filename("isotropy_diagnostics", model=model))
+        payload = _load_json(results_path / _experiment_result_filename("isotropy_diagnostics", model=model))
         records = _safe_records(payload)
         df = _to_dataframe(payload)
         agg = _aggregate_with_uncertainty(
             df=df,
-            group_cols=_phase2b_group_cols(df),
+            group_cols=_isotropy_group_cols(df),
             metric_cols=["isotropy_index", "dot_product_variance"],
         )
         for row in records:
@@ -921,18 +927,18 @@ def generate_figures(
             if dataset and isinstance(var_profile, list) and var_profile:
                 plot_variance_profile(
                     var_profile,
-                    fp(f"phase2b_variance_profile_{dataset}.png"),
-                    f"Phase 2B Variance Profile ({dataset})",
+                    fp(f"isotropy_variance_profile_{dataset}.png"),
+                    f"Isotropy Variance Profile ({dataset})",
                 )
         if not agg.empty and "dataset" in agg.columns:
             for dataset in sorted(agg["dataset"].dropna().unique().tolist()):
                 ds = agg[agg["dataset"] == dataset]
                 if ds.empty:
                     continue
-                iso_y, iso_ey = _phase2b_corpus_baseline(
+                iso_y, iso_ey = _isotropy_corpus_baseline(
                     ds, dataset=dataset, y_mean="isotropy_index_mean", y_std="isotropy_index_std"
                 )
-                dot_y, dot_ey = _phase2b_corpus_baseline(
+                dot_y, dot_ey = _isotropy_corpus_baseline(
                     ds, dataset=dataset, y_mean="dot_product_variance_mean", y_std="dot_product_variance_std"
                 )
                 ds_line = ds[ds["slicing_method"].astype(str) != BASELINE_METHOD]
@@ -940,15 +946,15 @@ def generate_figures(
                     ds_line = ds
                 plot_isotropy_retention(
                     ds_line,
-                    out_path=fp(f"phase2b_isotropy_vs_retention_{dataset}.png"),
-                    title=f"Phase 2B Isotropy vs Retention ({dataset})",
+                    out_path=fp(f"isotropy_isotropy_vs_retention_{dataset}.png"),
+                    title=f"Isotropy Isotropy vs Retention ({dataset})",
                     baseline_y=iso_y,
                     baseline_yerr=(iso_ey if iso_ey and iso_ey > 0 else None) if iso_y is not None else None,
                 )
                 plot_metric_retention(
                     ds_line,
-                    out_path=fp(f"phase2b_dotvar_vs_retention_{dataset}.png"),
-                    title=f"Phase 2B Dot Variance vs Retention ({dataset})",
+                    out_path=fp(f"isotropy_dotvar_vs_retention_{dataset}.png"),
+                    title=f"Isotropy Dot Variance vs Retention ({dataset})",
                     y_col="dot_product_variance_mean",
                     yerr_col="dot_product_variance_std",
                     y_label="Dot-product variance",

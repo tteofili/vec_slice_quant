@@ -1176,7 +1176,7 @@ def plot_recall_surface_contour(
 def plot_iso_recall_per_method(
     curves_by_method: Dict[str, Dict[str, List[Dict]]],
     out_path: str,
-    title: str = "Phase 2C Iso-Recall Curves per Method",
+    title: str = "Iso-Recall Curves per Method",
     *,
     retention_baseline_vline: float = 100.0,
     ncols: int = 3,

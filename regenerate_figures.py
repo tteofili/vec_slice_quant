@@ -44,9 +44,9 @@ def parse_args() -> argparse.Namespace:
         default=None,
         metavar="MODEL",
         help=(
-            "Optional list of embedding model ids to aggregate the Phase 2C "
-            "equivalence recall surface across (in addition to per-model figures). "
-            "Emits phase2c_equivalence_surface_*_aggregate_all_models_*.png."
+            "Optional list of embedding model ids to aggregate the equivalence "
+            "recall surface across (in addition to per-model figures). "
+            "Emits equivalence_surface_*_aggregate_all_models_*.png."
         ),
     )
     parser.add_argument(
