@@ -124,7 +124,7 @@ automatically on first use.
   (asymmetric); corpus bits ≥ 8 → queries match corpus bits (symmetric).
 - `pyosq.py` is a Python port of Lucene's `OptimizedScalarQuantizer`, per-vector
   centroids, MSE grid initialisation, anisotropic interval refinement.
-- `pyrabitq.py` is a simplified Python port of RaBitQ (https://github.com/VectorDB-NTU/RaBitQ-Library).
+- `pyrabitq.py` is a simplified Python port of [RaBitQ](https://github.com/VectorDB-NTU/RaBitQ-Library).
 
 ## Metrics
 
