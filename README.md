@@ -1,6 +1,6 @@
 # Trading Bits for Dimensions
 
-**Scalar Quantization vs. Vector Slicing in Dense Retrieval**
+**Scalar Quantization vs. Vector Slicing in OSQ
 
 ---
 
