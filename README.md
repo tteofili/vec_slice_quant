@@ -1,15 +1,16 @@
-# Trading Bits for Dimensions
+# Trading Bits for Dimensions in OSQ
 
-**Scalar Quantization vs. Vector Slicing in OSQ
+**Scalar Quantization vs. Vector Slicing in OSQ**
 
 ---
 
 Production ANN retrieval systems compress embeddings via two largely independent
 strategies: **scalar quantization** (reducing bit width per dimension) and
 **dimensionality reduction** (retaining a subset of dimensions). This repository
-contains the full experimental code, results, and paper for a systematic study
-of how these two strategies interact across four embedding model families, six
-BEIR datasets, and six dimension-selection methods.
+contains the full experimental code, results for a systematic study of how these 
+two strategies interact across four embedding model families, six
+BEIR datasets, and six dimension-selection methods for the OSQ quantizer (used 
+in Apache Lucene and Elasticsearch).
 
 ## Key Finding
 
