@@ -727,6 +727,8 @@ def _infer_synthetic_dim(model: str) -> int | None:
         return 768
     if "e5-large" in m:
         return 1024
+    if "gte-base" in m or "nomic" in m:
+        return 768
     return None
 
 

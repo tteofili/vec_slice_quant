@@ -16,7 +16,7 @@ from experiments.common import (
 
 def main() -> None:
     args = parse_args(default_out="results/phase2b_isotropy.json")
-    methods = ["none", "prefix", "suffix", "random"]
+    methods = ["none", "prefix", "suffix", "random", "variance", "pca", "attribution"]
     p_values = RETENTION_P_VALUES
     records = []
 

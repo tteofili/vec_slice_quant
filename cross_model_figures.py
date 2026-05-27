@@ -2,7 +2,7 @@
 cross_model_figures.py
 =======================
 Generates publication-quality cross-model comparison figures for all
-three embedding models (E5-small-v2, GTE-base-en-v1.5, JinaV3).
+four embedding models (E5-small-v2, GTE-base-en-v1.5, JinaV3, Nomic-v1.5).
 
 Figures produced:
   1. bits_vs_retention_heatmap.png   — equivalence heatmap side-by-side per model
@@ -36,9 +36,10 @@ import pandas as pd
 # ── Config ──────────────────────────────────────────────────────────────────
 
 MODELS = {
-    "intfloat/e5-small-v2":          {"label": "E5-small-v2",    "color": "#e15759", "dims": 384},
-    "Alibaba-NLP/gte-base-en-v1.5":  {"label": "GTE-base-en-v1.5","color": "#4e79a7", "dims": 768},
-    "jinaai/jina-embeddings-v3":     {"label": "JinaV3",         "color": "#f28e2b", "dims": 1024},
+    "intfloat/e5-small-v2":              {"label": "E5-small-v2",    "color": "#e15759", "dims": 384},
+    "Alibaba-NLP/gte-base-en-v1.5":      {"label": "GTE-base-en-v1.5","color": "#4e79a7", "dims": 768},
+    "jinaai/jina-embeddings-v3":         {"label": "JinaV3",         "color": "#f28e2b", "dims": 1024},
+    "nomic-ai/nomic-embed-text-v1.5":    {"label": "Nomic-v1.5",     "color": "#9c755f", "dims": 768},
 }
 
 METHOD_ORDER   = ["none", "prefix", "suffix", "random", "variance", "pca", "attribution"]
@@ -149,8 +150,9 @@ def _build_surface(df: pd.DataFrame, method: str, k: int = 10, metric: str = "re
 
 
 def fig_heatmap(out_dir: Path, method: str = "random", k: int = 10):
+    n_models = len(MODELS)
     with plt.style.context(STYLE):
-        fig, axes = plt.subplots(1, 3, figsize=(12, 3.2), constrained_layout=True)
+        fig, axes = plt.subplots(1, n_models, figsize=(4 * n_models, 3.2), constrained_layout=True)
         fig.suptitle(
             f"Recall@{k} equivalence surface — {METHOD_LABELS.get(method, method)} slicing\n"
             f"(mean across 6 BEIR datasets, normalized to full-dim baseline)",
@@ -217,8 +219,9 @@ def fig_heatmap(out_dir: Path, method: str = "random", k: int = 10):
 
 
 def fig_contour(out_dir: Path, method: str = "random", k: int = 10):
+    n_models = len(MODELS)
     with plt.style.context(STYLE):
-        fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), constrained_layout=True)
+        fig, axes = plt.subplots(1, n_models, figsize=(4 * n_models, 3.5), constrained_layout=True)
         fig.suptitle(
             f"Iso-recall contours — {METHOD_LABELS.get(method, method)} slicing, k={k}",
             fontsize=10,
@@ -327,8 +330,9 @@ def fig_isotropy(out_dir: Path):
 # ── Figure 4: QPS vs memory ──────────────────────────────────────────────────
 
 def fig_qps_vs_memory(out_dir: Path, k: int = 10):
+    n_models = len(MODELS)
     with plt.style.context(STYLE):
-        fig, axes = plt.subplots(1, 3, figsize=(13, 4), constrained_layout=True)
+        fig, axes = plt.subplots(1, n_models, figsize=(4.3 * n_models, 4), constrained_layout=True)
         fig.suptitle(f"QPS vs Memory (k={k}, mean across 6 BEIR datasets)", fontsize=10)
 
         for ax, model in zip(axes, MODELS):
@@ -379,8 +383,9 @@ def fig_qps_vs_memory(out_dir: Path, k: int = 10):
 # ── Figure 5: Recall vs memory ───────────────────────────────────────────────
 
 def fig_recall_vs_memory(out_dir: Path, k: int = 10):
+    n_models = len(MODELS)
     with plt.style.context(STYLE):
-        fig, axes = plt.subplots(1, 3, figsize=(13, 4), constrained_layout=True)
+        fig, axes = plt.subplots(1, n_models, figsize=(4.3 * n_models, 4), constrained_layout=True)
         fig.suptitle(f"Recall@{k} vs Memory (mean across 6 BEIR datasets)", fontsize=10)
 
         for ax, model in zip(axes, MODELS):
@@ -648,8 +653,9 @@ def fig_method_comparison(out_dir: Path, bits: int = 4, ret: float = 50.0, k: in
 
 def fig_isotropy_by_method(out_dir: Path):
     """For each model, show isotropy index vs retention for all slicing methods."""
+    n_models = len(MODELS)
     with plt.style.context(STYLE):
-        fig, axes = plt.subplots(1, 3, figsize=(13, 4), constrained_layout=True)
+        fig, axes = plt.subplots(1, n_models, figsize=(4.3 * n_models, 4), constrained_layout=True)
         fig.suptitle("Isotropy index vs dimension retention by model", fontsize=10)
 
         methods_to_plot = [m for m in METHOD_ORDER if m != "none"]
