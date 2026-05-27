@@ -14,8 +14,8 @@ BEIR datasets, and six dimension-selection methods.
 ## Key Finding
 
 Quantization costs consistently dominate dimensionality costs, by a factor of
-4–50×, depending on the model. Halving dimensions at 4-bit quantization costs
-at most 3 recall points; halving bit-width at full dimensions costs 8–28 recall
+4-50×, depending on the model. Halving dimensions at 4-bit quantization costs
+at most 3 recall points; halving bit-width at full dimensions costs 8-28 recall
 points. The gap is mediated by **embedding isotropy**: high-isotropy models
 (GTE-base, JinaV3) lose essentially nothing under aggressive dimension
 reduction, while anisotropic models (E5-small, Nomic-v1.5) face a modest but
@@ -134,4 +134,4 @@ automatically on first use.
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE).
+[Apache 2.0](LICENSE).
