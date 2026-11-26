@@ -700,13 +700,5 @@ def memory_bits_per_vector(dims: int, quant_bits: int, retention_pct: float = 10
     return retained_dims * float(quant_bits)
 
 
-def retained_variance_fraction(
-    full_vectors: np.ndarray,
-    kept_indices: np.ndarray,
-    eps: float = 1e-12,
-) -> float:
-    variances = np.var(full_vectors, axis=0)
-    total = float(np.sum(variances))
-    if total <= eps:
-        return 1.0
-    return float(np.sum(variances[kept_indices]) / total)
+# Moved to slicing.py — re-exported here for backward compatibility.
+from slicing import retained_variance_fraction  # noqa: F401

@@ -1,0 +1,261 @@
+% ---------------------------------------------------------------
+% Core retrieval / ANN
+% ---------------------------------------------------------------
+
+@inproceedings{hnsw,
+  author    = {Malkov, Yury A. and Yashunin, Dmitry A.},
+  title     = {Efficient and Robust Approximate Nearest Neighbor Search Using
+               Hierarchical Navigable Small World Graphs},
+  booktitle = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {42},
+  number    = {4},
+  pages     = {824--836},
+  year      = {2020}
+}
+
+@inproceedings{diskann,
+  author    = {Jayaram Subramanya, Suhas and Devvrit, Fnu and Simhadri, Harsha Vardhan and
+               Krishnawamy, Ravishankar and Kadekodi, Rohan},
+  title     = {{DiskANN}: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019}
+}
+
+@article{pq,
+  author    = {J{\'{e}}gou, Herv{\'{e}} and Douze, Matthijs and Schmid, Cordelia},
+  title     = {Product Quantization for Nearest Neighbor Search},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {33},
+  number    = {1},
+  pages     = {117--128},
+  year      = {2011}
+}
+
+@inproceedings{scann,
+  author    = {Guo, Ruiqi and Sun, Philip and Lindgren, Erik and Geng, Quan and
+               Simcha, David and Chern, Felix and Kumar, Sanjiv},
+  title     = {Accelerating Large-Scale Inference with Anisotropic Vector Quantization},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  year      = {2020}
+}
+
+@inproceedings{lopq,
+  author    = {Kalantidis, Yannis and Avrithis, Yannis},
+  title     = {Locally Optimized Product Quantization for Approximate Nearest Neighbor Search},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern
+               Recognition (CVPR)},
+  year      = {2014}
+}
+
+% ---------------------------------------------------------------
+% Scalar / binary quantization
+% ---------------------------------------------------------------
+
+@inproceedings{bpr,
+  author    = {Yamada, Ikuya and Shindo, Hiroyuki},
+  title     = {Efficient Passage Retrieval with Hashing for Open-Domain Question Answering},
+  booktitle = {Proceedings of the 59th Annual Meeting of the Association for
+               Computational Linguistics (ACL)},
+  year      = {2021}
+}
+
+@article{rq,
+  author    = {Chen, Ting and Kornblith, Simon and Norouzi, Mohammad and Hinton, Geoffrey},
+  title     = {A Simple Framework for Contrastive Learning of Visual Representations},
+  journal   = {arXiv preprint arXiv:2002.05709},
+  year      = {2020}
+}
+
+% Lucene's OptimizedScalarQuantizer: no formal paper; cite the implementation
+@misc{lucene_osq,
+  author    = {{Apache Software Foundation}},
+  title     = {Lucene {OptimizedScalarQuantizer} — Anisotropic Scalar Quantization},
+  howpublished = {\url{https://github.com/apache/lucene}},
+  year      = {2024},
+  note      = {Accessed 2025}
+}
+
+% Elastic engineering blog describing the OSQ design
+@misc{elastic_osq,
+  author       = {Veasey, Thomas},
+  title        = {Understanding Optimized Scalar Quantization},
+  howpublished = {Elastic Search Labs},
+  year         = {2024},
+  url          = {https://www.elastic.co/search-labs/blog/scalar-quantization-optimization}
+}
+
+% RaBitQ: 1-bit quantization with theoretical error bound (SIGMOD 2024)
+@article{rabitq,
+  author    = {Gao, Jianyang and Long, Cheng},
+  title     = {{RaBitQ}: Quantizing High-Dimensional Vectors with a Theoretical Error Bound
+               for Approximate Nearest Neighbor Search},
+  journal   = {Proceedings of the ACM on Management of Data},
+  volume    = {2},
+  number    = {3},
+  year      = {2024},
+  doi       = {10.1145/3654970}
+}
+
+% ---------------------------------------------------------------
+% Dense retrieval / bi-encoders
+% ---------------------------------------------------------------
+
+@inproceedings{dpr,
+  author    = {Karpukhin, Vladimir and Oguz, Barlas and Min, Sewon and Lewis, Patrick
+               and Wu, Ledell and Edunov, Sergei and Chen, Danqi and Yih, Wen-tau},
+  title     = {Dense Passage Retrieval for Open-Domain Question Answering},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural
+               Language Processing (EMNLP)},
+  year      = {2020}
+}
+
+@inproceedings{beir,
+  author    = {Thakur, Nandan and Reimers, Nils and R{\"{u}}ckl{\'{e}}, Andreas and
+               Srivastava, Abhimanyu and Gurevych, Iryna},
+  title     = {{BEIR}: A Heterogeneous Benchmark for Zero-shot Evaluation of Information
+               Retrieval Models},
+  booktitle = {Proceedings of the 35th Conference on Neural Information Processing
+               Systems (NeurIPS) Datasets and Benchmarks Track},
+  year      = {2021}
+}
+
+% ---------------------------------------------------------------
+% Embedding models
+% ---------------------------------------------------------------
+
+@article{jinav3,
+  author    = {Sturua, Saba and Mohr, Isabelle and Akram, Mohammad Kalim and
+               G{\"{u}}nther, Michael and Wang, Bo and Krimmel, Markus and
+               Yu, Feng and Mastrapas, Georgios and Geuter, Andreas and
+               Han, Xuanwei and Koukounas, Andreas and Reimers, Nils and
+               Koukounas, Andreas},
+  title     = {jina-embeddings-v3: Multilingual Embeddings With Task {LoRA}},
+  journal   = {arXiv preprint arXiv:2409.10173},
+  year      = {2024}
+}
+
+@article{e5,
+  author    = {Wang, Liang and Yang, Nan and Huang, Xiaolong and Jiao, Binxing
+               and Yang, Linjun and Jiang, Daxin and Majumder, Rangan and Wei, Furu},
+  title     = {Text Embeddings by Weakly-Supervised Contrastive Pre-training},
+  journal   = {arXiv preprint arXiv:2212.03533},
+  year      = {2022}
+}
+
+@article{gte,
+  author    = {Li, Zehan and Zhang, Xin and Zhang, Yanzhao and Long, Dingkun and
+               Xie, Pengjun and Zhang, Meishan},
+  title     = {Towards General Text Embeddings with Multi-stage Contrastive Learning},
+  journal   = {arXiv preprint arXiv:2308.03281},
+  year      = {2023}
+}
+
+% ---------------------------------------------------------------
+% Dimensionality reduction / vector compression
+% ---------------------------------------------------------------
+
+@inproceedings{matryoshka,
+  author    = {Kusupati, Aditya and Bhatt, Gantavya and Rege, Aniket and
+               Wallingford, Matthew and Sinha, Aditya and Ramanujan, Vivek and
+               Howard-Snyder, William and Chen, Kaifeng and Kakade, Sham and
+               Jain, Prateek and Farhadi, Ali},
+  title     = {Matryoshka Representation Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022}
+}
+
+@inproceedings{takeshita2025randomly,
+  author    = {Takeshita, Sotaro and Takeshita, Yurina and Ruffinelli, Daniel
+               and Ponzetto, Simone Paolo},
+  title     = {Randomly Removing 50\% of Dimensions in Text Embeddings has
+               Minimal Impact on Retrieval and Classification Tasks},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in
+               Natural Language Processing (EMNLP)},
+  pages     = {27705--27726},
+  year      = {2025}
+}
+
+@book{pca_jolliffe,
+  author    = {Jolliffe, Ian T.},
+  title     = {Principal Component Analysis},
+  edition   = {2nd},
+  publisher = {Springer},
+  year      = {2002}
+}
+
+% ---------------------------------------------------------------
+% Random projections / isotropy
+% ---------------------------------------------------------------
+
+@article{jl_lemma,
+  author    = {Dasgupta, Sanjoy and Gupta, Anupam},
+  title     = {An Elementary Proof of a Theorem of Johnson and Lindenstrauss},
+  journal   = {Random Structures \& Algorithms},
+  volume    = {22},
+  number    = {1},
+  pages     = {60--65},
+  year      = {2003}
+}
+
+@inproceedings{isotropy_ethayarajh,
+  author    = {Ethayarajh, Kawin},
+  title     = {How Contextual are Contextualized Word Representations?
+               Comparing the Geometry of {BERT}, {ELMo}, and {GPT-2} Embeddings},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural
+               Language Processing (EMNLP)},
+  year      = {2019}
+}
+
+@inproceedings{allbutthetop,
+  author    = {Mu, Jiaqi and Viswanath, Pramod},
+  title     = {All-but-the-Top: Simple and Effective Postprocessing for Word Representations},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018}
+}
+
+@inproceedings{isotropy_uniformity,
+  author    = {Wang, Tongzhou and Isola, Phillip},
+  title     = {Understanding Contrastive Representation Learning through Alignment
+               and Uniformity on the Hypersphere},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  year      = {2020}
+}
+
+% ---------------------------------------------------------------
+% Memory-efficient retrieval / model compression
+% ---------------------------------------------------------------
+
+@inproceedings{biencoder_quant,
+  author    = {Zhan, Jingtao and Mao, Jiaxin and Liu, Yiqun and Guo, Jiafeng and
+               Zhang, Min and Ma, Shaoping},
+  title     = {Jointly Optimizing Query Encoder and Product Quantization to Improve
+               Retrieval Performance},
+  booktitle = {Proceedings of the 30th ACM International Conference on Information
+               and Knowledge Management (CIKM)},
+  year      = {2021}
+}
+
+@inproceedings{opq,
+  author    = {Ge, Tiezheng and He, Kaiming and Ke, Qifa and Sun, Jian},
+  title     = {Optimized Product Quantization},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern
+               Recognition (CVPR)},
+  year      = {2013}
+}
+
+@article{gong2013iterative,
+  author    = {Gong, Yunchao and Lazebnik, Svetlana and Gordo, Albert and Perronnin, Florent},
+  title     = {Iterative Quantization: {A} Procrustean Approach to Learning Binary Codes for Large-Scale Image Retrieval},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {35},
+  number    = {12},
+  pages     = {2916--2929},
+  year      = {2013}
+}
+
+@article{nomic,
+  author    = {Nussbaum, Zach and Morris, John X. and Duderstadt, Brandon and Mulyar, Andriy},
+  title     = {Nomic Embed: Training a Reproducible Long Context Text Embedder},
+  journal   = {arXiv preprint arXiv:2402.01613},
+  year      = {2024}
+}

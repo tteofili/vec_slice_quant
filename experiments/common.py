@@ -44,7 +44,7 @@ RETENTION_P_VALUES = [50, 60, 70, 80, 90, 95, 100]
 QUANTIZATION_BITS = [1, 2, 4, 8]
 TOP_KS = [10, 50, 100]
 
-# Union of all slicing methods used across phase1/2a/2c/2d (same grid as phase2a).
+# Union of the slicing methods used by the legacy shared-evaluation grid.
 SHARED_EVAL_METHODS: List[str] = [
     "none",
     "prefix",
@@ -1056,7 +1056,6 @@ def load_or_generate_embeddings(
     gcp_bucket: str | None = None,
     gcp_prefix: str = "",
 ) -> Tuple[np.ndarray, np.ndarray]:
-    dim = _resolve_embed_dim(model, embed_dim)
     corpus_path, queries_path = _dataset_paths(dataset, model)
     if corpus_path.exists() and queries_path.exists():
         return np.load(corpus_path), np.load(queries_path)
@@ -1081,11 +1080,21 @@ def load_or_generate_embeddings(
         )
         if fetched_fvec and corpus_path.exists() and queries_path.exists():
             return np.load(corpus_path), np.load(queries_path)
-    corpus, queries = _synthetic_embeddings(dataset, seed=seed, embed_dim=dim)
-    corpus_path.parent.mkdir(parents=True, exist_ok=True)
-    np.save(corpus_path, corpus)
-    np.save(queries_path, queries)
-    return corpus, queries
+    # Synthetic Gaussian noise is NOT an embedding model.  It used to be generated
+    # silently *and written into data/embeddings/<model>/*, which is how Gaussian
+    # noise ended up posing as "GTE" in earlier results.  Opt in explicitly (smoke
+    # tests only); synthetic data is never cached under the real embedding path.
+    if os.environ.get("VSQ_ALLOW_SYNTHETIC") != "1":
+        raise FileNotFoundError(
+            f"No embeddings for dataset={dataset!r}, model={model!r} at {corpus_path} / "
+            f"{queries_path}.  Provide real embeddings (python -m data.prepare_embeddings, "
+            "python -m data.import_fvec, or --gcp-bucket), or set VSQ_ALLOW_SYNTHETIC=1 "
+            "to use Gaussian noise for smoke tests."
+        )
+    warnings.warn(f"Using SYNTHETIC Gaussian embeddings for {dataset}/{model} "
+                  "(VSQ_ALLOW_SYNTHETIC=1); results are not about any real model.",
+                  UserWarning, stacklevel=2)
+    return _synthetic_embeddings(dataset, seed=seed, embed_dim=_resolve_embed_dim(model, embed_dim))
 
 
 def run_eval(

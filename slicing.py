@@ -92,3 +92,16 @@ def attribution_slice(
 
 def apply_index_subset(x: np.ndarray, indices: np.ndarray) -> np.ndarray:
     return x[:, indices]
+
+
+def retained_variance_fraction(
+    full_vectors: np.ndarray,
+    kept_indices: np.ndarray,
+    eps: float = 1e-12,
+) -> float:
+    """Fraction of total per-dimension variance retained by the selected indices."""
+    variances = np.var(full_vectors, axis=0)
+    total = float(np.sum(variances))
+    if total <= eps:
+        return 1.0
+    return float(np.sum(variances[kept_indices]) / total)

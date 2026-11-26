@@ -1,137 +1,128 @@
-# Trading Bits for Dimensions
+# Bits or dimensions at equal memory?
 
-**Scalar Quantization vs. Vector Slicing in Dense Retrieval**
+Code and results for a small empirical study of two ways to shrink dense-retrieval cost at the
+same memory budget: **scalar quantization** (fewer bits per dimension) and **slicing** (fewer
+dimensions). The question is whether keeping half of the dimensions with twice the bits is a good
+trade. The accompanying short paper is in [`paper/short.tex`](paper/short.tex).
 
----
+## What the study finds
 
-Production ANN retrieval systems compress embeddings via two largely independent
-strategies: **scalar quantization** (reducing bit width per dimension) and
-**dimensionality reduction** (retaining a subset of dimensions). This repository
-contains the full experimental code, results, and paper for a systematic study
-of how these two strategies interact across four embedding model families, six
-BEIR datasets, and six dimension-selection methods.
+At matched memory (`b` bits on all dimensions versus `2b` bits on 50% of them), evaluated against the
+neighbours in the **original** space and against graded relevance (NDCG@10), on four scalar quantizers,
+six embedding models and up to five BEIR-derived datasets:
 
-## Key Finding
+* **The end-task cost is small.** At most 0.04 NDCG@10; statistically indistinguishable from zero for
+  RotSQ on all six models, but not for OSQ, SQ or the RaBitQ-style quantizer.
+* **Coordinate concentration predicts the cost** (share of variance in the top 10% of coordinates,
+  Spearman 0.77 with the slicing-only ceiling), not the isotropy index. The best coordinate-wise
+  method depends on the model: prefix/variance for jina-v3, variance for GTE, none for E5, Arctic, BGE.
+* **A learned projection changes the answer.** PCA instead of coordinate selection removes much of the
+  loss for rotation-based quantizers (RotSQ, RaBitQ-style) but not for coordinate-wise ones (OSQ, SQ).
+  It gives the highest recall at equal memory for five of six models; full-dimension OSQ is still best
+  on E5.
+* **The metric matters.** Recall computed against exact neighbours *inside the sliced space* never
+  counts what slicing discards (exact search on any slice scores 1.0) and makes slicing look
+  beneficial for every quantizer (+0.02 to +0.17 recall@10). Against full-space neighbours, random
+  slicing lowers recall in 21 of 24 model-quantizer pairs (up to -0.18 for OSQ).
 
-Quantization costs consistently dominate dimensionality costs, by a factor of
-4-50×, depending on the model. Halving dimensions at 4-bit quantization costs
-at most 3 recall points; halving bit-width at full dimensions costs 8-28 recall
-points. The gap is mediated by **embedding isotropy**: high-isotropy models
-(GTE-base, JinaV3) lose essentially nothing under aggressive dimension
-reduction, while anisotropic models (E5-small, Nomic-v1.5) face a modest but
-real cost.
 
-![Quantization vs dimension cost across four models](quantization_vs_dim_cost_k10.png)
-
-Among slicing strategies, PCA is the only consistent underperformer — and its
-penalty is proportional to anisotropy. The five remaining methods (prefix,
-suffix, random, variance-weighted, attribution) are broadly interchangeable at
-90% retention.
-
-## Repository Structure
+## Repository layout
 
 ```
-experiments/        Experiment scripts (run as Python modules)
-analysis/           Metrics, isotropy index, figure generation
-data/               BEIR dataset utilities and embedding caches
-results/            JSON result files (one per experiment × model)
-pyosq.py            Python port of Lucene's OptimizedScalarQuantizer
-run_all.py          End-to-end runner
-regenerate_figures.py  Rebuild all figures from existing results/
+quantizers/        OSQ, SQ, LVQ, RotSQ, RaBitQ-style, PQ, IVFPQ, OPQ, LeanVec (common interface, bits accounting)
+slicing.py         prefix / suffix / random / variance / PCA dimension selection
+pyosq.py, index*.py, hkmeans_*.py   Python port of Lucene's OptimizedScalarQuantizer and an HKMeans residual-OSQ index
+experiments/       multi_quantizer_eval.py (main runner), common.py, isotropy_predictor.py, make_interventions.py
+analysis/          NDCG from saved top-k lists, bootstrap CIs, v4 report, dataset triage, isotropy-vs-cost regression
+data/              BEIR / embedding preparation, fvec import, shared corpus subsamples
+scripts/           run_v4.sh (one stage per call, resumable), run_v4_all.sh (whole pipeline)
+results/v4/        results of the study (JSON), REPORT.md, TRIAGE.md  (top-k lists are not tracked, see below)
+paper/             short.tex, short.bib, references.bib, figures_short/
+tests/             unit tests (recall computation, memory accounting, quantizers, self-match handling)
 ```
 
 ## Setup
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python -m pytest -q tests
 ```
 
-## Running Experiments
+## Data
 
-Each experiment is a self-contained Python module. Run from the repo root:
+Nothing large is tracked. You need BEIR datasets in `data/beir/<name>/` and one embedding matrix pair
+per (model, dataset) in `data/embeddings/<model_slug>/<dataset>_{corpus,queries}.npy` (queries in
+`qrels/test.tsv` order).
 
 ```bash
-python -m experiments.phase1_replication        # baseline replication
-python -m experiments.phase2a_k_sweep           # recall vs retention sweep
-python -m experiments.phase2b_isotropy          # isotropy diagnostics
-python -m experiments.phase2c_equivalence       # equivalence surface
-python -m experiments.phase2d_principled        # method comparison
+# encode with a Hugging Face model (downloads BEIR on first use)
+python -m data.prepare_embeddings --model intfloat/e5-small-v2 --datasets fiqa scidocs arguana nfcorpus
+
+# or import precomputed vectors from Elasticsearch's qa/vector .data folder (.fvec files)
+python -m data.import_fvec --src $FVEC_DIR --name fiqa-gte-base --dataset fiqa --model Alibaba-NLP_gte-base-en-v1.5
+
+# 100k-document subsamples used for the large datasets (identical documents for every model)
+python -m data.make_subsample --src $FVEC_DIR                  # quora100k (keeps every relevant doc)
+python -m data.make_subsample_noqrels --src $FVEC_DIR --name dbpedia-entity --out dbpedia100k \
+    --model-dir gte-base:Alibaba-NLP_gte-base-en-v1.5 arctic:Snowflake_arctic-embed
 ```
 
-Results are written to `results/` as JSON. Run everything in one shot:
+Embeddings are never generated synthetically unless `VSQ_ALLOW_SYNTHETIC=1` is set (smoke tests only).
+`data.import_fvec` refuses data that looks like Gaussian noise.
+
+## Reproducing the results
 
 ```bash
-python run_all.py [--model MODEL] [--datasets DATASET ...] [--runs N]
+FVEC_DIR=/path/to/vectors BUDGET=3000 scripts/run_v4_all.sh
 ```
 
-**Smoke test** (fast, single dataset):
+This prepares the subsamples, runs every stage (`ceil`, `ceilC`, `scalar`, `scalarC`, `method`,
+`methodC`, `bge`, `pca`, `pcaC`, `lean`, `interv`; each resumes after hitting its time budget),
+computes NDCG from the saved top-k lists, backfills isotropy statistics and writes
+`results/v4/REPORT.md`. A single stage: `BUDGET=150 scripts/run_v4.sh scalar`. Paper figures and
+tables: `python -m analysis.short_paper_figures`. Correlation analysis:
+`python -m analysis.isotropy_vs_delta`.
 
-```bash
-python run_all.py --datasets fiqa --runs 1 \
-  --phases replication_baselines isotropy_diagnostics equivalence_curves
-```
+`results/v4/topk/` (about 140 MB of retrieved-id arrays) is regenerated by the stages above and is
+git-ignored; the JSON files already contain every metric except NDCG recomputation.
 
+## Protocol
 
-## Embedding Models
+* **Memory** of a configuration is the code size `bits_per_vec` (see `quantizers/_common.py`); per-vector
+  side information and shared state (centroids, rotation, PCA matrix) are not counted.
+* **Matched pair:** `(b bits, 100% dims)` versus `(2b bits, 50% dims)`, `b in {1, 2}`;
+  `delta = metric(sliced) - metric(full)`, averaged over `b`.
+* **Search** is brute force with an unquantized (float32) query, so only the document representation
+  differs between quantizers.
 
-Model selection is controlled via `--model`. Embeddings are cached per model
-under `data/embeddings/<model_slug>/`. The four models used in the paper:
-
-| Model | Dims | Isotropy |
+| field | reference | charges |
 |---|---|---|
-| `intfloat/e5-small-v2` | 384 | 0.06 (anisotropic) |
-| `Alibaba-NLP/gte-base-en-v1.5` | 768 | 0.68 (isotropic) |
-| `jinaai/jina-embeddings-v3` | 1024 | 0.51 (moderate) |
-| `nomic-ai/nomic-embed-text-v1.5` | 768 | 0.03 (strongly anisotropic) |
+| `recall@k` | exact float32 neighbours in the **full, unsliced** space | slicing + quantization (primary) |
+| `recall_slice@k` | exact float32 neighbours in the same **sliced** space | quantization only (contrast metric) |
+| `ndcg@10`, `qrel_recall@100` | BEIR qrels (`analysis/multi_quantizer_ndcg.py`) | end-to-end quality |
 
-Prepare real BEIR embeddings before running experiments:
+`FP32` rows give the slicing-only ceiling (exact float search on the slice). Queries that are corpus
+documents with identical id and text (ArguAna) are removed from every ranked list, as in BEIR.
+Confidence intervals resample queries within each dataset; datasets are weighted equally.
 
-```bash
-python -m data.prepare_embeddings --model intfloat/e5-small-v2
-python -m data.prepare_embeddings --model Alibaba-NLP/gte-base-en-v1.5
-python -m data.prepare_embeddings --model jinaai/jina-embeddings-v3
-python -m data.prepare_embeddings --model nomic-ai/nomic-embed-text-v1.5
-```
+### Quantizers
 
-If embeddings are missing, scripts fall back to reproducible synthetic vectors
-so the full pipeline can run end-to-end without a GPU.
-
-## Fetching Embeddings from GCS
-
-```bash
-python run_all.py --model intfloat/e5-small-v2 \
-  --gcp-bucket my-embeddings-bucket \
-  --gcp-prefix embeddings
-```
-
-Expected GCS layout:
-
-```
-<gcp-prefix>/<model_slug>/<dataset>_corpus.npy
-<gcp-prefix>/<model_slug>/<dataset>_queries.npy
-```
-
-KNN tester `fvec` shards are also supported and are merged and cached as `.npy`
-automatically on first use.
-
-## Quantization Details
-
-- `quantization_bits` denotes **corpus (document) bit width**.
-- **Hybrid query policy**: corpus bits ∈ {1, 2, 4} → queries quantized at 4 bits
-  (asymmetric); corpus bits ≥ 8 → queries match corpus bits (symmetric).
-- `pyosq.py` is a Python port of Lucene's `OptimizedScalarQuantizer`, per-vector
-  centroids, MSE grid initialisation, anisotropic interval refinement.
-- `pyrabitq.py` is a simplified Python port of RaBitQ (https://github.com/VectorDB-NTU/RaBitQ-Library).
-
-## Metrics
-
-| Metric | Description |
+| name | description |
 |---|---|
-| `recall` / `recall_ann_fidelity` | Overlap between OSQ top-k and exact inner-product top-k on the sliced embeddings |
-| `recall_beir_qrels` | Mean per-query BEIR relevance recall@k against `qrels/test.tsv` labels |
+| `OSQ` | Optimised scalar quantization as in Lucene/Elasticsearch: per-vector optimised interval, corpus centroid, stored corrections. Brute-force re-implementation (`pyosq.py`), not the production code path. |
+| `SQ` | Uniform scalar quantization, per-dimension range. |
+| `LVQ` | Per-vector range scalar quantization (no corpus centring); not used in the reported results. |
+| `RotSQ` | Our baseline: corpus centring, random orthogonal rotation, one global MSE-optimal range. Not a published method. |
+| `RaBitQ` | RaBitQ-style: centring, random rotation, per-vector rescaling search, unbiased estimator. At 1 bit it corresponds to RaBitQ; for more bits it is our implementation of the multi-bit extension, not the authors' code. |
+| `PQ`, `IVFPQ`, `OPQ`, `LeanVec` | Implemented (faiss-based for the PQ family) but not run for the reported results. |
+
+## Notes on data provenance
+
+* Embeddings for GTE-base-en-v1.5 and Arctic were imported from precomputed vectors (the exact Arctic
+  variant is not recorded). E5-small-v2, nomic-v1.5, jina-v3 and BGE-large were encoded with the
+  models named in `experiments/multi_quantizer_eval.py`.
 
 ## License
 
-[Apache 2.0](LICENSE).
+Apache License 2.0, see [`LICENSE`](LICENSE).

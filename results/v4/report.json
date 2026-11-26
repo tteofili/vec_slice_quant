@@ -1,0 +1,6148 @@
+[
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.17733333333333332,
+  "lo": -0.1844341666666667,
+  "hi": -0.16973333333333335,
+  "per_dataset": {
+   "arguana": -0.145,
+   "fiqa": -0.21449999999999997,
+   "nfcorpus": -0.20566666666666666,
+   "quora100k": -0.1226666666666667,
+   "scidocs": -0.19883333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.03710209160240085,
+  "lo": -0.04524849067004762,
+  "hi": -0.029568786219825696,
+  "per_dataset": {
+   "arguana": -0.05264850736694594,
+   "fiqa": -0.06113855483624049,
+   "nfcorpus": -0.03948591576493296,
+   "quora100k": -0.008704247897776688,
+   "scidocs": -0.023533232146108165
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.09893333333333335,
+  "lo": 0.09279916666666667,
+  "hi": 0.10506833333333335,
+  "per_dataset": {
+   "arguana": 0.07366666666666667,
+   "fiqa": 0.11016666666666668,
+   "nfcorpus": 0.1381666666666667,
+   "quora100k": 0.06316666666666666,
+   "scidocs": 0.1095
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.02523333333333333,
+  "lo": -0.03276666666666666,
+  "hi": -0.01783166666666668,
+  "per_dataset": {
+   "arguana": -0.009833333333333335,
+   "fiqa": -0.021833333333333337,
+   "nfcorpus": -0.06766666666666667,
+   "quora100k": -0.00166666666666667,
+   "scidocs": -0.025166666666666664
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.00425432987433379,
+  "lo": -0.004752993920858985,
+  "hi": 0.013268723359051824,
+  "per_dataset": {
+   "arguana": 0.019599625845519626,
+   "fiqa": 0.014826149660040757,
+   "nfcorpus": -0.014248734550553106,
+   "quora100k": 0.0061577940483296565,
+   "scidocs": -0.005063185631667985
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.16816666666666666,
+  "lo": 0.16056583333333335,
+  "hi": 0.1754,
+  "per_dataset": {
+   "arguana": 0.1515,
+   "fiqa": 0.2085,
+   "nfcorpus": 0.16633333333333333,
+   "quora100k": 0.1325,
+   "scidocs": 0.182
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.010233333333333334,
+  "lo": -0.017666666666666664,
+  "hi": -0.002999999999999999,
+  "per_dataset": {
+   "arguana": 0.0006666666666666679,
+   "fiqa": 0.0026666666666666666,
+   "nfcorpus": -0.0365,
+   "quora100k": -0.011333333333333336,
+   "scidocs": -0.0066666666666666645
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.003404421871961761,
+  "lo": -0.0053078592450258805,
+  "hi": 0.012069957734604118,
+  "per_dataset": {
+   "arguana": 0.014787709375444253,
+   "fiqa": 0.006205292362773584,
+   "nfcorpus": 0.00037591806074045074,
+   "quora100k": 0.00638585258578937,
+   "scidocs": -0.010732663024938853
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.1735666666666667,
+  "lo": 0.16673083333333333,
+  "hi": 0.18060166666666666,
+  "per_dataset": {
+   "arguana": 0.15466666666666667,
+   "fiqa": 0.22183333333333338,
+   "nfcorpus": 0.18733333333333335,
+   "quora100k": 0.11383333333333336,
+   "scidocs": 0.19016666666666665
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.005166666666666665,
+  "lo": -0.012200833333333336,
+  "hi": 0.0021349999999999915,
+  "per_dataset": {
+   "arguana": 0.02583333333333333,
+   "fiqa": 0.010833333333333334,
+   "nfcorpus": -0.03383333333333333,
+   "quora100k": -0.03116666666666666,
+   "scidocs": 0.002499999999999997
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.000737225707284884,
+  "lo": -0.010075934400136353,
+  "hi": 0.008042773845681455,
+  "per_dataset": {
+   "arguana": 0.019240167386154815,
+   "fiqa": -0.005412314676091779,
+   "nfcorpus": -0.013282098259485793,
+   "quora100k": -0.008442205045228135,
+   "scidocs": 0.00421032205822647
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.1344,
+  "lo": 0.1274,
+  "hi": 0.1416,
+  "per_dataset": {
+   "arguana": 0.14866666666666664,
+   "fiqa": 0.1535,
+   "nfcorpus": 0.16049999999999998,
+   "quora100k": 0.05983333333333334,
+   "scidocs": 0.1495
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.0883,
+  "lo": -0.09359999999999999,
+  "hi": -0.08276666666666668,
+  "per_dataset": {
+   "arguana": -0.05033333333333334,
+   "fiqa": -0.08800000000000001,
+   "nfcorpus": -0.1265,
+   "quora100k": -0.07383333333333333,
+   "scidocs": -0.10283333333333335
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.010658920675326379,
+  "lo": -0.015563691248205096,
+  "hi": -0.005508876676143079,
+  "per_dataset": {
+   "arguana": -0.00422174592367009,
+   "fiqa": -0.01845064760842479,
+   "nfcorpus": -0.010849925805968623,
+   "quora100k": -0.012631944840571351,
+   "scidocs": -0.007140339197997038
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.054200000000000005,
+  "lo": 0.04966666666666667,
+  "hi": 0.05900083333333334,
+  "per_dataset": {
+   "arguana": 0.032499999999999994,
+   "fiqa": 0.0665,
+   "nfcorpus": 0.06283333333333334,
+   "quora100k": 0.04816666666666667,
+   "scidocs": 0.06100000000000001
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.03646666666666667,
+  "lo": -0.042167500000000004,
+  "hi": -0.030366666666666674,
+  "per_dataset": {
+   "arguana": -0.005833333333333332,
+   "fiqa": -0.007500000000000003,
+   "nfcorpus": -0.07466666666666667,
+   "quora100k": -0.043500000000000004,
+   "scidocs": -0.05083333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.001342334586262053,
+  "lo": -0.00743586153982338,
+  "hi": 0.004624494058375613,
+  "per_dataset": {
+   "arguana": -0.005393900072944744,
+   "fiqa": 0.007842048988382179,
+   "nfcorpus": -0.004955611304220645,
+   "quora100k": -0.01106316051431588,
+   "scidocs": 0.006858949971788825
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.08449999999999999,
+  "lo": 0.0788325,
+  "hi": 0.0901,
+  "per_dataset": {
+   "arguana": 0.05116666666666667,
+   "fiqa": 0.12316666666666667,
+   "nfcorpus": 0.09033333333333333,
+   "quora100k": 0.06166666666666667,
+   "scidocs": 0.09616666666666668
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.05473333333333334,
+  "lo": -0.06073333333333333,
+  "hi": -0.0489,
+  "per_dataset": {
+   "arguana": -0.014666666666666665,
+   "fiqa": -0.05083333333333334,
+   "nfcorpus": -0.08900000000000001,
+   "quora100k": -0.05550000000000002,
+   "scidocs": -0.06366666666666668
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.0026211737718278014,
+  "lo": -0.008339807960103399,
+  "hi": 0.003233737146327853,
+  "per_dataset": {
+   "arguana": -0.00038350061998587275,
+   "fiqa": 0.0013667417862579612,
+   "nfcorpus": -0.007345808558698866,
+   "quora100k": -0.008743651561543615,
+   "scidocs": 0.0020003500948313872
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.06423333333333334,
+  "lo": 0.05906583333333334,
+  "hi": 0.06976666666666667,
+  "per_dataset": {
+   "arguana": 0.043500000000000004,
+   "fiqa": 0.08600000000000001,
+   "nfcorpus": 0.07216666666666666,
+   "quora100k": 0.04766666666666668,
+   "scidocs": 0.07183333333333335
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.03936666666666667,
+  "lo": -0.045,
+  "hi": -0.034099166666666667,
+  "per_dataset": {
+   "arguana": -0.0006666666666666661,
+   "fiqa": -0.04083333333333332,
+   "nfcorpus": -0.07216666666666667,
+   "quora100k": -0.04266666666666667,
+   "scidocs": -0.0405
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.009379688964289517,
+  "lo": -0.015345653708764556,
+  "hi": -0.004031408284021664,
+  "per_dataset": {
+   "arguana": -0.012277799479076089,
+   "fiqa": -0.012546364034075318,
+   "nfcorpus": -0.007920138525587823,
+   "quora100k": -0.018975661946951484,
+   "scidocs": 0.004821519164243132
+  }
+ },
+ {
+  "method": "random",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.0632,
+  "lo": 0.057800000000000004,
+  "hi": 0.06880083333333332,
+  "per_dataset": {
+   "arguana": 0.056666666666666664,
+   "fiqa": 0.06583333333333334,
+   "nfcorpus": 0.08,
+   "quora100k": 0.03366666666666667,
+   "scidocs": 0.07983333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.07263333333333334,
+  "lo": -0.07750083333333335,
+  "hi": -0.06763333333333335,
+  "per_dataset": {
+   "arguana": -0.026166666666666668,
+   "fiqa": -0.08366666666666667,
+   "nfcorpus": -0.112,
+   "quora100k": -0.03650000000000001,
+   "scidocs": -0.10483333333333335
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.00941134804954021,
+  "lo": -0.01449525777965039,
+  "hi": -0.0045117948772428655,
+  "per_dataset": {
+   "arguana": -0.010180523206503958,
+   "fiqa": -0.015000838212615698,
+   "nfcorpus": -0.010750023282316128,
+   "quora100k": -0.0053669905682017394,
+   "scidocs": -0.0057583649780635375
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.024366666666666665,
+  "lo": 0.019799166666666666,
+  "hi": 0.0288,
+  "per_dataset": {
+   "arguana": 0.015166666666666663,
+   "fiqa": 0.034833333333333334,
+   "nfcorpus": 0.03983333333333333,
+   "quora100k": 0.013833333333333331,
+   "scidocs": 0.01816666666666666
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.04476666666666667,
+  "lo": -0.050134166666666674,
+  "hi": -0.03963250000000001,
+  "per_dataset": {
+   "arguana": -0.003333333333333332,
+   "fiqa": -0.030166666666666675,
+   "nfcorpus": -0.09283333333333334,
+   "quora100k": -0.010666666666666663,
+   "scidocs": -0.08683333333333335
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.004938644062442749,
+  "lo": -0.01066977960631679,
+  "hi": 0.00035440037351092607,
+  "per_dataset": {
+   "arguana": -0.017692611046033608,
+   "fiqa": -0.002829923034645554,
+   "nfcorpus": -0.004099998578070199,
+   "quora100k": 0.0027463287753364857,
+   "scidocs": -0.0028170164288008662
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.06776666666666667,
+  "lo": 0.06309833333333335,
+  "hi": 0.07276666666666667,
+  "per_dataset": {
+   "arguana": 0.04699999999999999,
+   "fiqa": 0.09633333333333335,
+   "nfcorpus": 0.08483333333333334,
+   "quora100k": 0.04766666666666666,
+   "scidocs": 0.063
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.05906666666666667,
+  "lo": -0.06396750000000002,
+  "hi": -0.053632500000000013,
+  "per_dataset": {
+   "arguana": -0.019333333333333338,
+   "fiqa": -0.06483333333333334,
+   "nfcorpus": -0.10683333333333332,
+   "quora100k": -0.016333333333333335,
+   "scidocs": -0.08800000000000002
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.007204854984337192,
+  "lo": -0.012898374680867289,
+  "hi": -0.0017539852832590239,
+  "per_dataset": {
+   "arguana": -0.009597090449993595,
+   "fiqa": -0.019984398983530452,
+   "nfcorpus": -0.01105356227521761,
+   "quora100k": 0.0016585801593792804,
+   "scidocs": 0.002952196627676417
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.054066666666666666,
+  "lo": 0.04936666666666666,
+  "hi": 0.058468333333333324,
+  "per_dataset": {
+   "arguana": 0.03266666666666666,
+   "fiqa": 0.06333333333333334,
+   "nfcorpus": 0.06883333333333333,
+   "quora100k": 0.04616666666666666,
+   "scidocs": 0.05933333333333332
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.029900000000000003,
+  "lo": -0.035233333333333325,
+  "hi": -0.024665833333333338,
+  "per_dataset": {
+   "arguana": 0.004500000000000001,
+   "fiqa": -0.020999999999999998,
+   "nfcorpus": -0.0645,
+   "quora100k": -0.010333333333333335,
+   "scidocs": -0.05816666666666668
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": -0.0057170502933958705,
+  "lo": -0.011770697764618324,
+  "hi": 0.0003549686703969455,
+  "per_dataset": {
+   "arguana": -0.005780541875537855,
+   "fiqa": -0.0040718983059656174,
+   "nfcorpus": -0.012380638893264398,
+   "quora100k": -0.007860698276686083,
+   "scidocs": 0.0015085258844745992
+  }
+ },
+ {
+  "method": "random",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "quora100k",
+   "scidocs"
+  ],
+  "delta": 0.055333333333333345,
+  "lo": 0.050299166666666666,
+  "hi": 0.0606,
+  "per_dataset": {
+   "arguana": 0.041666666666666664,
+   "fiqa": 0.07133333333333335,
+   "nfcorpus": 0.08066666666666668,
+   "quora100k": 0.03166666666666667,
+   "scidocs": 0.05133333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.09494444444444446,
+  "lo": -0.102,
+  "hi": -0.08805555555555557,
+  "per_dataset": {
+   "dbpedia100k": -0.14400000000000002,
+   "fiqa": -0.09066666666666667,
+   "quora100k": -0.05016666666666667
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.010751092050251237,
+  "lo": -0.018187077913850644,
+  "hi": -0.0036428979561574123,
+  "per_dataset": {
+   "fiqa": -0.017435784808418873,
+   "quora100k": -0.004066399292083604
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.05416666666666667,
+  "lo": 0.0479986111111111,
+  "hi": 0.06016666666666667,
+  "per_dataset": {
+   "dbpedia100k": 0.07400000000000001,
+   "fiqa": 0.06016666666666667,
+   "quora100k": 0.02833333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.08077777777777778,
+  "lo": -0.08855833333333335,
+  "hi": -0.07355416666666667,
+  "per_dataset": {
+   "dbpedia100k": -0.13733333333333334,
+   "fiqa": -0.06666666666666667,
+   "quora100k": -0.03833333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.0009679277362008111,
+  "lo": -0.006976435544414092,
+  "hi": 0.009158534382880933,
+  "per_dataset": {
+   "fiqa": 0.00038073772725401913,
+   "quora100k": 0.001555117745147603
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.06944444444444446,
+  "lo": 0.06266527777777778,
+  "hi": 0.07616805555555556,
+  "per_dataset": {
+   "dbpedia100k": 0.08416666666666667,
+   "fiqa": 0.0855,
+   "quora100k": 0.03866666666666667
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.08555555555555557,
+  "lo": -0.09333333333333332,
+  "hi": -0.07733194444444445,
+  "per_dataset": {
+   "dbpedia100k": -0.138,
+   "fiqa": -0.07216666666666668,
+   "quora100k": -0.0465
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.005604579235178261,
+  "lo": -0.013975914421784044,
+  "hi": 0.0028534273458770422,
+  "per_dataset": {
+   "fiqa": -0.007369085293370826,
+   "quora100k": -0.003840073176985695
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.0625,
+  "lo": 0.055831944444444434,
+  "hi": 0.06916666666666667,
+  "per_dataset": {
+   "dbpedia100k": 0.07766666666666666,
+   "fiqa": 0.07483333333333334,
+   "quora100k": 0.035
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.07433333333333333,
+  "lo": -0.0826125,
+  "hi": -0.06638888888888889,
+  "per_dataset": {
+   "dbpedia100k": -0.115,
+   "fiqa": -0.07,
+   "quora100k": -0.038000000000000006
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.01389799118474455,
+  "lo": -0.022849644827271427,
+  "hi": -0.00437940805430906,
+  "per_dataset": {
+   "fiqa": -0.015279463967577692,
+   "quora100k": -0.012516518401911408
+  }
+ },
+ {
+  "method": "random",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.028888888888888895,
+  "lo": 0.021220833333333338,
+  "hi": 0.03655694444444445,
+  "per_dataset": {
+   "dbpedia100k": 0.02750000000000001,
+   "fiqa": 0.04100000000000001,
+   "quora100k": 0.018166666666666664
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.1036111111111111,
+  "lo": -0.11166666666666668,
+  "hi": -0.0951111111111111,
+  "per_dataset": {
+   "dbpedia100k": -0.16516666666666668,
+   "fiqa": -0.11016666666666666,
+   "quora100k": -0.035500000000000004
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.016212099576522192,
+  "lo": -0.028333851198303464,
+  "hi": -0.004723846061524965,
+  "per_dataset": {
+   "fiqa": -0.03840591767975418,
+   "quora100k": 0.0059817185267098
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.09733333333333334,
+  "lo": 0.09027638888888889,
+  "hi": 0.10466666666666667,
+  "per_dataset": {
+   "dbpedia100k": 0.12666666666666668,
+   "fiqa": 0.09783333333333334,
+   "quora100k": 0.0675
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.03238888888888889,
+  "lo": -0.04122361111111112,
+  "hi": -0.023666666666666666,
+  "per_dataset": {
+   "dbpedia100k": -0.1,
+   "fiqa": 0.0029999999999999988,
+   "quora100k": -0.00016666666666666718
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0008636871803158908,
+  "lo": -0.013857930448759827,
+  "hi": 0.01152413723205506,
+  "per_dataset": {
+   "fiqa": 0.0085171099845899,
+   "quora100k": -0.010244484345221681
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.16216666666666665,
+  "lo": 0.15422083333333333,
+  "hi": 0.16994583333333332,
+  "per_dataset": {
+   "dbpedia100k": 0.18283333333333335,
+   "fiqa": 0.1953333333333333,
+   "quora100k": 0.10833333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.11394444444444446,
+  "lo": -0.1223888888888889,
+  "hi": -0.10549861111111111,
+  "per_dataset": {
+   "dbpedia100k": -0.1751666666666667,
+   "fiqa": -0.11100000000000002,
+   "quora100k": -0.05566666666666668
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.014229979537683455,
+  "lo": -0.025828817308244736,
+  "hi": -0.002426009157161322,
+  "per_dataset": {
+   "fiqa": -0.027498039712121235,
+   "quora100k": -0.0009619193632456744
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.09361111111111113,
+  "lo": 0.08583333333333336,
+  "hi": 0.10122222222222223,
+  "per_dataset": {
+   "dbpedia100k": 0.11716666666666668,
+   "fiqa": 0.09966666666666668,
+   "quora100k": 0.06400000000000002
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.07461111111111111,
+  "lo": -0.08300416666666667,
+  "hi": -0.06649999999999999,
+  "per_dataset": {
+   "dbpedia100k": -0.12916666666666668,
+   "fiqa": -0.06883333333333333,
+   "quora100k": -0.025833333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.03213913589237621,
+  "lo": -0.043711664555812615,
+  "hi": -0.02037072247302133,
+  "per_dataset": {
+   "fiqa": -0.02709034917120288,
+   "quora100k": -0.03718792261354953
+  }
+ },
+ {
+  "method": "random",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "dbpedia100k",
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.08711111111111114,
+  "lo": 0.07883194444444447,
+  "hi": 0.09528194444444443,
+  "per_dataset": {
+   "dbpedia100k": 0.10066666666666668,
+   "fiqa": 0.10650000000000003,
+   "quora100k": 0.05416666666666667
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.08433333333333334,
+  "lo": -0.09700000000000003,
+  "hi": -0.07233333333333335,
+  "per_dataset": {
+   "fiqa": -0.08433333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.01252266866481845,
+  "lo": -0.025056967110918812,
+  "hi": 0.0001716565257055645,
+  "per_dataset": {
+   "fiqa": -0.01252266866481845
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.05733333333333333,
+  "lo": 0.04733333333333333,
+  "hi": 0.06767083333333332,
+  "per_dataset": {
+   "fiqa": 0.05733333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.013999999999999997,
+  "lo": 0.0014958333333333284,
+  "hi": 0.02667083333333331,
+  "per_dataset": {
+   "fiqa": 0.013999999999999997
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.015786639916401436,
+  "lo": 0.000189671570276889,
+  "hi": 0.03168364277067299,
+  "per_dataset": {
+   "fiqa": 0.015786639916401436
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.139,
+  "lo": 0.12749583333333334,
+  "hi": 0.1511666666666667,
+  "per_dataset": {
+   "fiqa": 0.139
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.046833333333333345,
+  "lo": -0.05966666666666667,
+  "hi": -0.03282916666666669,
+  "per_dataset": {
+   "fiqa": -0.046833333333333345
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.010348753524829925,
+  "lo": -0.026994710776837773,
+  "hi": 0.0059683750276048175,
+  "per_dataset": {
+   "fiqa": -0.010348753524829925
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08816666666666667,
+  "lo": 0.07616666666666667,
+  "hi": 0.10016666666666665,
+  "per_dataset": {
+   "fiqa": 0.08816666666666667
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.004333333333333338,
+  "lo": -0.008837499999999993,
+  "hi": 0.017500000000000005,
+  "per_dataset": {
+   "fiqa": 0.004333333333333338
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.002279717612071697,
+  "lo": -0.013049118527072282,
+  "hi": 0.01759627691226817,
+  "per_dataset": {
+   "fiqa": 0.002279717612071697
+  }
+ },
+ {
+  "method": "random",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.11016666666666666,
+  "lo": 0.09666666666666666,
+  "hi": 0.12317083333333331,
+  "per_dataset": {
+   "fiqa": 0.11016666666666666
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.18033333333333335,
+  "lo": -0.1955,
+  "hi": -0.16483333333333333,
+  "per_dataset": {
+   "fiqa": -0.18033333333333335
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.031032933749124123,
+  "lo": -0.050282730294040186,
+  "hi": -0.01297009152909917,
+  "per_dataset": {
+   "fiqa": -0.031032933749124123
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.12450000000000003,
+  "lo": 0.11116666666666668,
+  "hi": 0.1385,
+  "per_dataset": {
+   "fiqa": 0.12450000000000003
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.19383333333333333,
+  "lo": -0.210175,
+  "hi": -0.178,
+  "per_dataset": {
+   "fiqa": -0.19383333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.02154563092427497,
+  "lo": -0.03998225632538576,
+  "hi": -0.00268486425173231,
+  "per_dataset": {
+   "fiqa": -0.02154563092427497
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.1,
+  "lo": 0.085,
+  "hi": 0.1153375,
+  "per_dataset": {
+   "fiqa": 0.1
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.1785,
+  "lo": -0.19483333333333333,
+  "hi": -0.16183333333333333,
+  "per_dataset": {
+   "fiqa": -0.1785
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.02767827940668397,
+  "lo": -0.04604658777651257,
+  "hi": -0.009523497546965364,
+  "per_dataset": {
+   "fiqa": -0.02767827940668397
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-center",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.12216666666666666,
+  "lo": 0.10733333333333334,
+  "hi": 0.1365,
+  "per_dataset": {
+   "fiqa": 0.12216666666666666
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.18516666666666665,
+  "lo": -0.20049999999999998,
+  "hi": -0.1698291666666667,
+  "per_dataset": {
+   "fiqa": -0.18516666666666665
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.030767961025663097,
+  "lo": -0.0508662791133,
+  "hi": -0.012958021623878213,
+  "per_dataset": {
+   "fiqa": -0.030767961025663097
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.11016666666666668,
+  "lo": 0.09666666666666668,
+  "hi": 0.12350000000000001,
+  "per_dataset": {
+   "fiqa": 0.11016666666666668
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.189,
+  "lo": -0.20433333333333334,
+  "hi": -0.17299583333333335,
+  "per_dataset": {
+   "fiqa": -0.189
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.046970919937541517,
+  "lo": -0.06764192116975727,
+  "hi": -0.02747975009761952,
+  "per_dataset": {
+   "fiqa": -0.046970919937541517
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10833333333333334,
+  "lo": 0.095,
+  "hi": 0.12183333333333335,
+  "per_dataset": {
+   "fiqa": 0.10833333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.17116666666666666,
+  "lo": -0.18783750000000002,
+  "hi": -0.15383333333333335,
+  "per_dataset": {
+   "fiqa": -0.17116666666666666
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.043470846265229,
+  "lo": -0.06317339198670002,
+  "hi": -0.025064086207878408,
+  "per_dataset": {
+   "fiqa": -0.043470846265229
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-abtt10",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.12266666666666669,
+  "lo": 0.10900000000000001,
+  "hi": 0.13533333333333333,
+  "per_dataset": {
+   "fiqa": 0.12266666666666669
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.2071666666666667,
+  "lo": -0.22300000000000003,
+  "hi": -0.19116666666666668,
+  "per_dataset": {
+   "fiqa": -0.2071666666666667
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.06533885545410976,
+  "lo": -0.0858479636923475,
+  "hi": -0.045626590004430576,
+  "per_dataset": {
+   "fiqa": -0.06533885545410976
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.11483333333333334,
+  "lo": 0.09516666666666668,
+  "hi": 0.134,
+  "per_dataset": {
+   "fiqa": 0.11483333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.2843333333333334,
+  "lo": -0.30716666666666664,
+  "hi": -0.26332916666666667,
+  "per_dataset": {
+   "fiqa": -0.2843333333333334
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.05618127056664657,
+  "lo": -0.07623186833516783,
+  "hi": -0.03774259100273123,
+  "per_dataset": {
+   "fiqa": -0.05618127056664657
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08783333333333333,
+  "lo": 0.07200000000000001,
+  "hi": 0.1025,
+  "per_dataset": {
+   "fiqa": 0.08783333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.2728333333333333,
+  "lo": -0.294,
+  "hi": -0.2528333333333333,
+  "per_dataset": {
+   "fiqa": -0.2728333333333333
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.057976644616433815,
+  "lo": -0.07707405190157487,
+  "hi": -0.040157722940601076,
+  "per_dataset": {
+   "fiqa": -0.057976644616433815
+  }
+ },
+ {
+  "method": "random",
+  "model": "e5-whiten",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10066666666666668,
+  "lo": 0.08583333333333334,
+  "hi": 0.11616666666666665,
+  "per_dataset": {
+   "fiqa": 0.10066666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.1852777777777778,
+  "lo": -0.19444583333333335,
+  "hi": -0.1759430555555556,
+  "per_dataset": {
+   "arguana": -0.15666666666666668,
+   "fiqa": -0.21416666666666667,
+   "scidocs": -0.18500000000000003
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.04592376939264944,
+  "lo": -0.05754514718630729,
+  "hi": -0.034321146502950046,
+  "per_dataset": {
+   "arguana": -0.03764576556902443,
+   "fiqa": -0.07853413812661529,
+   "scidocs": -0.02159140448230858
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.09222222222222225,
+  "lo": 0.08494305555555556,
+  "hi": 0.09977916666666667,
+  "per_dataset": {
+   "arguana": 0.06716666666666668,
+   "fiqa": 0.10616666666666669,
+   "scidocs": 0.10333333333333335
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.009888888888888888,
+  "lo": -0.01938888888888889,
+  "hi": -0.0005555555555555574,
+  "per_dataset": {
+   "arguana": -0.025666666666666664,
+   "fiqa": -0.009,
+   "scidocs": 0.005000000000000001
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.014665164220532004,
+  "lo": 0.000864948307622186,
+  "hi": 0.027504055607787257,
+  "per_dataset": {
+   "arguana": 0.04191316051822334,
+   "fiqa": -0.0034092668402894806,
+   "scidocs": 0.00549159898366215
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.19899999999999998,
+  "lo": 0.18994444444444447,
+  "hi": 0.20855694444444445,
+  "per_dataset": {
+   "arguana": 0.14716666666666667,
+   "fiqa": 0.22033333333333333,
+   "scidocs": 0.22949999999999998
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.00027777777777777843,
+  "lo": -0.008725000000000004,
+  "hi": 0.009388888888888888,
+  "per_dataset": {
+   "arguana": -0.019666666666666666,
+   "fiqa": 0.002166666666666667,
+   "scidocs": 0.018333333333333333
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.0002910283042794776,
+  "lo": -0.01421529347554694,
+  "hi": 0.014072538823989266,
+  "per_dataset": {
+   "arguana": 0.03179777326292674,
+   "fiqa": -0.03230179882450146,
+   "scidocs": -0.0003690593512637104
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.19672222222222224,
+  "lo": 0.1875555555555556,
+  "hi": 0.20605694444444442,
+  "per_dataset": {
+   "arguana": 0.133,
+   "fiqa": 0.2255,
+   "scidocs": 0.23166666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.01938888888888889,
+  "lo": 0.010330555555555558,
+  "hi": 0.02811249999999999,
+  "per_dataset": {
+   "arguana": -0.0025,
+   "fiqa": 0.024833333333333332,
+   "scidocs": 0.035833333333333335
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.0018652825019319058,
+  "lo": -0.010122016243633541,
+  "hi": 0.01372086323928414,
+  "per_dataset": {
+   "arguana": -0.005420832890946607,
+   "fiqa": -0.0026258693828582445,
+   "scidocs": 0.013642549779600568
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.16772222222222224,
+  "lo": 0.1587222222222222,
+  "hi": 0.1764444444444444,
+  "per_dataset": {
+   "arguana": 0.12783333333333333,
+   "fiqa": 0.17833333333333334,
+   "scidocs": 0.197
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.060000000000000005,
+  "lo": -0.06616666666666667,
+  "hi": -0.053109722222222246,
+  "per_dataset": {
+   "arguana": -0.034166666666666665,
+   "fiqa": -0.06716666666666668,
+   "scidocs": -0.07866666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.010414878517200766,
+  "lo": -0.017392899198343248,
+  "hi": -0.002982228377930524,
+  "per_dataset": {
+   "arguana": -0.005018541755336295,
+   "fiqa": -0.01605040894718003,
+   "scidocs": -0.010175684849085969
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.05472222222222223,
+  "lo": 0.049055555555555554,
+  "hi": 0.06077777777777777,
+  "per_dataset": {
+   "arguana": 0.034666666666666665,
+   "fiqa": 0.06183333333333334,
+   "scidocs": 0.06766666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.00022222222222222492,
+  "lo": -0.00739027777777778,
+  "hi": 0.007501388888888881,
+  "per_dataset": {
+   "arguana": 0.003666666666666666,
+   "fiqa": 0.008833333333333332,
+   "scidocs": -0.013166666666666672
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.0021291193711039384,
+  "lo": -0.00648338566768475,
+  "hi": 0.010583219766651471,
+  "per_dataset": {
+   "arguana": 0.005565959925584615,
+   "fiqa": 0.0017879430077289169,
+   "scidocs": -0.0009665448200017159
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.0951111111111111,
+  "lo": 0.08855555555555555,
+  "hi": 0.10205694444444445,
+  "per_dataset": {
+   "arguana": 0.05933333333333332,
+   "fiqa": 0.1175,
+   "scidocs": 0.10849999999999999
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.02055555555555556,
+  "lo": -0.028111111111111114,
+  "hi": -0.013055555555555562,
+  "per_dataset": {
+   "arguana": -0.0075,
+   "fiqa": -0.021833333333333337,
+   "scidocs": -0.03233333333333334
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.000818527122934299,
+  "lo": -0.010120966987941332,
+  "hi": 0.008607656180064191,
+  "per_dataset": {
+   "arguana": 0.00451247342652933,
+   "fiqa": 0.001242349998175872,
+   "scidocs": -0.008210404793508099
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.07844444444444444,
+  "lo": 0.07161111111111111,
+  "hi": 0.08516666666666667,
+  "per_dataset": {
+   "arguana": 0.0525,
+   "fiqa": 0.09166666666666667,
+   "scidocs": 0.09116666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.0021666666666666657,
+  "lo": -0.009666666666666665,
+  "hi": 0.004944444444444446,
+  "per_dataset": {
+   "arguana": 0.008333333333333333,
+   "fiqa": -0.005166666666666663,
+   "scidocs": -0.009666666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.005576634834416567,
+  "lo": -0.013069204419969933,
+  "hi": 0.0022261436993019058,
+  "per_dataset": {
+   "arguana": -0.006780683157239348,
+   "fiqa": -0.00695246551937486,
+   "scidocs": -0.0029967558266354916
+  }
+ },
+ {
+  "method": "variance",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.0773888888888889,
+  "lo": 0.07016527777777778,
+  "hi": 0.08427916666666667,
+  "per_dataset": {
+   "arguana": 0.058333333333333334,
+   "fiqa": 0.07916666666666668,
+   "scidocs": 0.09466666666666669
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.01433333333333333,
+  "lo": 0.00972222222222222,
+  "hi": 0.01900138888888888,
+  "per_dataset": {
+   "arguana": 0.006999999999999998,
+   "fiqa": 0.02433333333333333,
+   "scidocs": 0.011666666666666664
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.004166466108596423,
+  "lo": -0.0020887118486507617,
+  "hi": 0.009799096532394467,
+  "per_dataset": {
+   "arguana": 0.008448228734486063,
+   "fiqa": 0.003311876647485286,
+   "scidocs": 0.0007392929438179202
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.03094444444444444,
+  "lo": 0.026,
+  "hi": 0.03588888888888889,
+  "per_dataset": {
+   "arguana": 0.014666666666666661,
+   "fiqa": 0.049166666666666664,
+   "scidocs": 0.028999999999999998
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.05477777777777778,
+  "lo": 0.04955555555555557,
+  "hi": 0.060111111111111115,
+  "per_dataset": {
+   "arguana": 0.03716666666666666,
+   "fiqa": 0.08483333333333334,
+   "scidocs": 0.042333333333333334
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.004082801598262334,
+  "lo": -0.003167237437133188,
+  "hi": 0.011383184986757503,
+  "per_dataset": {
+   "arguana": 0.002823372404423242,
+   "fiqa": 0.010190083972567088,
+   "scidocs": -0.0007650515822033276
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.07277777777777777,
+  "lo": 0.06722222222222222,
+  "hi": 0.07866666666666666,
+  "per_dataset": {
+   "arguana": 0.044833333333333336,
+   "fiqa": 0.10833333333333334,
+   "scidocs": 0.06516666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.03438888888888889,
+  "lo": 0.02905416666666667,
+  "hi": 0.039834722222222216,
+  "per_dataset": {
+   "arguana": 0.02333333333333333,
+   "fiqa": 0.043166666666666666,
+   "scidocs": 0.03666666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.006669720569322274,
+  "lo": -0.0003673886956879961,
+  "hi": 0.014034857630866196,
+  "per_dataset": {
+   "arguana": 0.011928978575970995,
+   "fiqa": 0.0011972165141099329,
+   "scidocs": 0.006882966617885895
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.056833333333333326,
+  "lo": 0.05144305555555555,
+  "hi": 0.062,
+  "per_dataset": {
+   "arguana": 0.02983333333333333,
+   "fiqa": 0.0725,
+   "scidocs": 0.06816666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.05422222222222223,
+  "lo": 0.049055555555555554,
+  "hi": 0.05916666666666667,
+  "per_dataset": {
+   "arguana": 0.03266666666666667,
+   "fiqa": 0.07666666666666666,
+   "scidocs": 0.05333333333333334
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.007591616340780135,
+  "lo": 0.0015955279869463493,
+  "hi": 0.013745993038616318,
+  "per_dataset": {
+   "arguana": 0.004759685415223583,
+   "fiqa": 0.014346315482668081,
+   "scidocs": 0.0036688481244487375
+  }
+ },
+ {
+  "method": "variance",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.06711111111111112,
+  "lo": 0.06166527777777778,
+  "hi": 0.07289027777777778,
+  "per_dataset": {
+   "arguana": 0.03783333333333333,
+   "fiqa": 0.09550000000000002,
+   "scidocs": 0.06800000000000002
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.03225000000000001,
+  "lo": -0.03866875000000001,
+  "hi": -0.02491666666666667,
+  "per_dataset": {
+   "fiqa": -0.048333333333333346,
+   "quora100k": -0.016166666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.003989058363615027,
+  "lo": -0.010787315788368848,
+  "hi": 0.002755421321003859,
+  "per_dataset": {
+   "fiqa": -0.008390203903570627,
+   "quora100k": 0.0004120871763405719
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.05141666666666667,
+  "lo": 0.044831249999999996,
+  "hi": 0.05775208333333332,
+  "per_dataset": {
+   "fiqa": 0.07033333333333334,
+   "quora100k": 0.0325
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.009333333333333334,
+  "lo": -0.0165,
+  "hi": -0.002166666666666668,
+  "per_dataset": {
+   "fiqa": -0.014833333333333334,
+   "quora100k": -0.0038333333333333344
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.00565281259472474,
+  "lo": -0.002650086382145238,
+  "hi": 0.01427380663427977,
+  "per_dataset": {
+   "fiqa": 0.011234618294968931,
+   "quora100k": 7.100689448054827e-05
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.06158333333333333,
+  "lo": 0.054000000000000006,
+  "hi": 0.0685,
+  "per_dataset": {
+   "fiqa": 0.08266666666666667,
+   "quora100k": 0.040499999999999994
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.019916666666666666,
+  "lo": -0.028000000000000004,
+  "hi": -0.011914583333333343,
+  "per_dataset": {
+   "fiqa": -0.027000000000000003,
+   "quora100k": -0.012833333333333332
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 3.576219649779704e-05,
+  "lo": -0.007714646628043492,
+  "hi": 0.008041801761103615,
+  "per_dataset": {
+   "fiqa": 0.0019508362210949714,
+   "quora100k": -0.0018793118280993773
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.05316666666666667,
+  "lo": 0.04566666666666667,
+  "hi": 0.06033333333333333,
+  "per_dataset": {
+   "fiqa": 0.07166666666666667,
+   "quora100k": 0.034666666666666665
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.015,
+  "lo": -0.022583333333333337,
+  "hi": -0.007331250000000009,
+  "per_dataset": {
+   "fiqa": -0.023833333333333328,
+   "quora100k": -0.00616666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0033756194625181803,
+  "lo": -0.011169614689481083,
+  "hi": 0.0047715622594298665,
+  "per_dataset": {
+   "fiqa": -0.008384925070634163,
+   "quora100k": 0.0016336861455978028
+  }
+ },
+ {
+  "method": "variance",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.03900000000000001,
+  "lo": 0.030914583333333332,
+  "hi": 0.04733541666666666,
+  "per_dataset": {
+   "fiqa": 0.05150000000000001,
+   "quora100k": 0.0265
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.08775,
+  "lo": -0.09708333333333333,
+  "hi": -0.07891666666666666,
+  "per_dataset": {
+   "fiqa": -0.105,
+   "quora100k": -0.0705
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.005298766570829498,
+  "lo": -0.005629874022233879,
+  "hi": 0.017118891644257873,
+  "per_dataset": {
+   "fiqa": -0.02166332188540851,
+   "quora100k": 0.032260855027067506
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.076,
+  "lo": 0.068,
+  "hi": 0.08458541666666668,
+  "per_dataset": {
+   "fiqa": 0.09766666666666668,
+   "quora100k": 0.054333333333333324
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.014666666666666672,
+  "lo": -0.024918750000000007,
+  "hi": -0.004250000000000005,
+  "per_dataset": {
+   "fiqa": -0.002000000000000005,
+   "quora100k": -0.027333333333333338
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.01620836715543149,
+  "lo": 0.005547059668393919,
+  "hi": 0.027368071687357616,
+  "per_dataset": {
+   "fiqa": 0.026284859889925957,
+   "quora100k": 0.006131874420937019
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.13925,
+  "lo": 0.13041666666666668,
+  "hi": 0.14800000000000002,
+  "per_dataset": {
+   "fiqa": 0.18466666666666667,
+   "quora100k": 0.09383333333333335
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0945,
+  "lo": -0.10491875,
+  "hi": -0.08433125000000002,
+  "per_dataset": {
+   "fiqa": -0.107,
+   "quora100k": -0.08200000000000002
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.010262656165310486,
+  "lo": -0.0006825636708015778,
+  "hi": 0.02169695879855698,
+  "per_dataset": {
+   "fiqa": -0.005485018046103212,
+   "quora100k": 0.026010330376724185
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.07866666666666666,
+  "lo": 0.07,
+  "hi": 0.08742291666666666,
+  "per_dataset": {
+   "fiqa": 0.10266666666666666,
+   "quora100k": 0.05466666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.06233333333333334,
+  "lo": -0.07192291666666667,
+  "hi": -0.05316666666666667,
+  "per_dataset": {
+   "fiqa": -0.06816666666666667,
+   "quora100k": -0.05650000000000001
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.01076838161324339,
+  "lo": -0.022273075176381968,
+  "hi": 0.0005529300046221876,
+  "per_dataset": {
+   "fiqa": -0.010064078817656785,
+   "quora100k": -0.011472684408829996
+  }
+ },
+ {
+  "method": "variance",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.07166666666666668,
+  "lo": 0.06283333333333334,
+  "hi": 0.08033541666666666,
+  "per_dataset": {
+   "fiqa": 0.10250000000000002,
+   "quora100k": 0.04083333333333333
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.07716666666666666,
+  "lo": -0.09033333333333333,
+  "hi": -0.06400000000000002,
+  "per_dataset": {
+   "fiqa": -0.07716666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.017294243415470974,
+  "lo": -0.031425505671028704,
+  "hi": -0.0037046103896697332,
+  "per_dataset": {
+   "fiqa": -0.017294243415470974
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.056999999999999995,
+  "lo": 0.04699583333333333,
+  "hi": 0.0675,
+  "per_dataset": {
+   "fiqa": 0.056999999999999995
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.026833333333333334,
+  "lo": 0.011833333333333336,
+  "hi": 0.041,
+  "per_dataset": {
+   "fiqa": 0.026833333333333334
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.022547499888077905,
+  "lo": 0.003995440641857896,
+  "hi": 0.039588996889315504,
+  "per_dataset": {
+   "fiqa": 0.022547499888077905
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.13633333333333336,
+  "lo": 0.12333333333333335,
+  "hi": 0.14900416666666666,
+  "per_dataset": {
+   "fiqa": 0.13633333333333336
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.04083333333333333,
+  "lo": -0.055504166666666674,
+  "hi": -0.0265,
+  "per_dataset": {
+   "fiqa": -0.04083333333333333
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.015092566599909214,
+  "lo": -0.03225782507159347,
+  "hi": 0.0018032520721184258,
+  "per_dataset": {
+   "fiqa": -0.015092566599909214
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08266666666666668,
+  "lo": 0.07,
+  "hi": 0.09533333333333334,
+  "per_dataset": {
+   "fiqa": 0.08266666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.014500000000000004,
+  "lo": 0.0023333333333333413,
+  "hi": 0.027504166666666652,
+  "per_dataset": {
+   "fiqa": 0.014500000000000004
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.0013439644248403168,
+  "lo": -0.013960758828258051,
+  "hi": 0.016375301970588063,
+  "per_dataset": {
+   "fiqa": 0.0013439644248403168
+  }
+ },
+ {
+  "method": "variance",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.11100000000000004,
+  "lo": 0.09783333333333336,
+  "hi": 0.12333333333333335,
+  "per_dataset": {
+   "fiqa": 0.11100000000000004
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.18983333333333335,
+  "lo": -0.20566666666666666,
+  "hi": -0.17450000000000002,
+  "per_dataset": {
+   "fiqa": -0.18983333333333335
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.07999983304115293,
+  "lo": -0.10324871493798779,
+  "hi": -0.05741338232563228,
+  "per_dataset": {
+   "fiqa": -0.07999983304115293
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.1055,
+  "lo": 0.09266666666666667,
+  "hi": 0.11933749999999996,
+  "per_dataset": {
+   "fiqa": 0.1055
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.194,
+  "lo": -0.2088375,
+  "hi": -0.17833333333333334,
+  "per_dataset": {
+   "fiqa": -0.194
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.07549278566169187,
+  "lo": -0.09628998788850827,
+  "hi": -0.056709876204326236,
+  "per_dataset": {
+   "fiqa": -0.07549278566169187
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08766666666666668,
+  "lo": 0.07383333333333333,
+  "hi": 0.10166666666666667,
+  "per_dataset": {
+   "fiqa": 0.08766666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.18199999999999997,
+  "lo": -0.19833333333333333,
+  "hi": -0.16566666666666668,
+  "per_dataset": {
+   "fiqa": -0.18199999999999997
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.08518538961586905,
+  "lo": -0.10677728798247671,
+  "hi": -0.06488431224031,
+  "per_dataset": {
+   "fiqa": -0.08518538961586905
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-center",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10583333333333333,
+  "lo": 0.09200000000000001,
+  "hi": 0.12117083333333334,
+  "per_dataset": {
+   "fiqa": 0.10583333333333333
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.18366666666666664,
+  "lo": -0.20000416666666668,
+  "hi": -0.1675,
+  "per_dataset": {
+   "fiqa": -0.18366666666666664
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.04764097871765032,
+  "lo": -0.06374914181361119,
+  "hi": -0.031669292129023974,
+  "per_dataset": {
+   "fiqa": -0.04764097871765032
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.11116666666666668,
+  "lo": 0.09732916666666666,
+  "hi": 0.12483333333333334,
+  "per_dataset": {
+   "fiqa": 0.11116666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.18816666666666668,
+  "lo": -0.20566666666666666,
+  "hi": -0.17033333333333334,
+  "per_dataset": {
+   "fiqa": -0.18816666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.05052407262669844,
+  "lo": -0.06754029770411374,
+  "hi": -0.034229446870532775,
+  "per_dataset": {
+   "fiqa": -0.05052407262669844
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10566666666666667,
+  "lo": 0.09132499999999999,
+  "hi": 0.12016666666666669,
+  "per_dataset": {
+   "fiqa": 0.10566666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.173,
+  "lo": -0.18883750000000002,
+  "hi": -0.15633333333333335,
+  "per_dataset": {
+   "fiqa": -0.173
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.05762692711092664,
+  "lo": -0.07416860023790255,
+  "hi": -0.04102846437928884,
+  "per_dataset": {
+   "fiqa": -0.05762692711092664
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-abtt10",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.11766666666666666,
+  "lo": 0.10399583333333333,
+  "hi": 0.13066666666666668,
+  "per_dataset": {
+   "fiqa": 0.11766666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.17366666666666666,
+  "lo": -0.20383333333333334,
+  "hi": -0.1456625,
+  "per_dataset": {
+   "fiqa": -0.17366666666666666
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.06599040979961211,
+  "lo": -0.08639773244346495,
+  "hi": -0.044985163432848856,
+  "per_dataset": {
+   "fiqa": -0.06599040979961211
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08316666666666668,
+  "lo": 0.062333333333333345,
+  "hi": 0.10550000000000001,
+  "per_dataset": {
+   "fiqa": 0.08316666666666668
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.2396666666666667,
+  "lo": -0.26000416666666665,
+  "hi": -0.21983333333333335,
+  "per_dataset": {
+   "fiqa": -0.2396666666666667
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.058076350146447145,
+  "lo": -0.07877840699981667,
+  "hi": -0.03918168497812918,
+  "per_dataset": {
+   "fiqa": -0.058076350146447145
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10933333333333335,
+  "lo": 0.09483333333333334,
+  "hi": 0.12283333333333334,
+  "per_dataset": {
+   "fiqa": 0.10933333333333335
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.22950000000000004,
+  "lo": -0.249675,
+  "hi": -0.2096625,
+  "per_dataset": {
+   "fiqa": -0.22950000000000004
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.05954874873124724,
+  "lo": -0.07929462746323794,
+  "hi": -0.04016866314503656,
+  "per_dataset": {
+   "fiqa": -0.05954874873124724
+  }
+ },
+ {
+  "method": "variance",
+  "model": "e5-whiten",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10433333333333333,
+  "lo": 0.09066250000000001,
+  "hi": 0.11716666666666668,
+  "per_dataset": {
+   "fiqa": 0.10433333333333333
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.18966666666666665,
+  "lo": -0.19916805555555558,
+  "hi": -0.1803888888888889,
+  "per_dataset": {
+   "arguana": -0.1396666666666667,
+   "fiqa": -0.2138333333333333,
+   "scidocs": -0.21550000000000002
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.05155163036976326,
+  "lo": -0.06366010871257341,
+  "hi": -0.03933582816179376,
+  "per_dataset": {
+   "arguana": -0.07671591723801356,
+   "fiqa": -0.05276830909090365,
+   "scidocs": -0.02517066478037257
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.09872222222222223,
+  "lo": 0.09083194444444445,
+  "hi": 0.10650277777777777,
+  "per_dataset": {
+   "arguana": 0.08116666666666666,
+   "fiqa": 0.114,
+   "scidocs": 0.101
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.016333333333333335,
+  "lo": -0.025555555555555554,
+  "hi": -0.007388888888888888,
+  "per_dataset": {
+   "arguana": -0.0075,
+   "fiqa": -0.0065,
+   "scidocs": -0.035
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.0073598964373976054,
+  "lo": -0.006142677076993812,
+  "hi": 0.020900680147248704,
+  "per_dataset": {
+   "arguana": 0.010603138064026199,
+   "fiqa": 0.01628427980186822,
+   "scidocs": -0.0048077285537016035
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.18183333333333332,
+  "lo": 0.1728888888888889,
+  "hi": 0.19077916666666667,
+  "per_dataset": {
+   "arguana": 0.15183333333333335,
+   "fiqa": 0.22199999999999998,
+   "scidocs": 0.17166666666666666
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.006444444444444443,
+  "lo": -0.015333333333333332,
+  "hi": 0.0029458333333333272,
+  "per_dataset": {
+   "arguana": 0.0005000000000000026,
+   "fiqa": 0.006166666666666665,
+   "scidocs": -0.025999999999999995
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.001995787809078006,
+  "lo": -0.014899030377187941,
+  "hi": 0.011658586001147454,
+  "per_dataset": {
+   "arguana": 0.010788291538330176,
+   "fiqa": -0.006714760562815947,
+   "scidocs": -0.010060894402748247
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.1788888888888889,
+  "lo": 0.16999861111111111,
+  "hi": 0.18816666666666668,
+  "per_dataset": {
+   "arguana": 0.14916666666666667,
+   "fiqa": 0.21550000000000002,
+   "scidocs": 0.17200000000000001
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.011388888888888888,
+  "lo": 0.002055555555555557,
+  "hi": 0.019888888888888887,
+  "per_dataset": {
+   "arguana": 0.01616666666666667,
+   "fiqa": 0.025333333333333333,
+   "scidocs": -0.00733333333333334
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.005289869525114721,
+  "lo": -0.01785331667737857,
+  "hi": 0.0070544509754336595,
+  "per_dataset": {
+   "arguana": -0.025844552414748923,
+   "fiqa": 0.004019190081244037,
+   "scidocs": 0.005955753758160723
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.154,
+  "lo": 0.14572222222222223,
+  "hi": 0.1631111111111111,
+  "per_dataset": {
+   "arguana": 0.136,
+   "fiqa": 0.1753333333333333,
+   "scidocs": 0.15066666666666667
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.05572222222222223,
+  "lo": -0.06211111111111112,
+  "hi": -0.04966527777777779,
+  "per_dataset": {
+   "arguana": -0.029333333333333336,
+   "fiqa": -0.06583333333333333,
+   "scidocs": -0.07200000000000001
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.006338662408913061,
+  "lo": -0.012675586299356245,
+  "hi": 0.0003848486042798593,
+  "per_dataset": {
+   "arguana": 0.007174372264751083,
+   "fiqa": -0.01775086252535155,
+   "scidocs": -0.008439496966138714
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.049555555555555554,
+  "lo": 0.043387499999999996,
+  "hi": 0.05533333333333334,
+  "per_dataset": {
+   "arguana": 0.02283333333333333,
+   "fiqa": 0.06366666666666668,
+   "scidocs": 0.062166666666666676
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.004,
+  "lo": -0.003222222222222225,
+  "hi": 0.011334722222222213,
+  "per_dataset": {
+   "arguana": 0.009166666666666668,
+   "fiqa": 0.015500000000000002,
+   "scidocs": -0.01266666666666667
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.004867039140703818,
+  "lo": -0.0026966469744924885,
+  "hi": 0.012158059151282555,
+  "per_dataset": {
+   "arguana": 0.003338199922786586,
+   "fiqa": 0.0064186412047239575,
+   "scidocs": 0.004844276294600909
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.0953888888888889,
+  "lo": 0.08833194444444445,
+  "hi": 0.10328055555555556,
+  "per_dataset": {
+   "arguana": 0.05233333333333333,
+   "fiqa": 0.1265,
+   "scidocs": 0.10733333333333334
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.01888888888888889,
+  "lo": -0.026111111111111113,
+  "hi": -0.011944444444444445,
+  "per_dataset": {
+   "arguana": 0.002166666666666669,
+   "fiqa": -0.026000000000000002,
+   "scidocs": -0.03283333333333333
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.004673634115499535,
+  "lo": -0.004348135397413311,
+  "hi": 0.013193427022351486,
+  "per_dataset": {
+   "arguana": 0.010211284981408981,
+   "fiqa": 0.0058573600342513655,
+   "scidocs": -0.0020477426691617438
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.07588888888888888,
+  "lo": 0.06910972222222223,
+  "hi": 0.08272222222222222,
+  "per_dataset": {
+   "arguana": 0.048833333333333326,
+   "fiqa": 0.09,
+   "scidocs": 0.08883333333333333
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.003777777777777777,
+  "lo": -0.010612499999999997,
+  "hi": 0.0030569444444444394,
+  "per_dataset": {
+   "arguana": 0.007166666666666665,
+   "fiqa": -0.006499999999999996,
+   "scidocs": -0.012
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": -0.004897569425888932,
+  "lo": -0.012599853893979626,
+  "hi": 0.002754371759601984,
+  "per_dataset": {
+   "arguana": -0.0005356809105357785,
+   "fiqa": -0.010253691333983477,
+   "scidocs": -0.0039033360331475406
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.06927777777777779,
+  "lo": 0.062277777777777786,
+  "hi": 0.0758888888888889,
+  "per_dataset": {
+   "arguana": 0.043333333333333335,
+   "fiqa": 0.07800000000000001,
+   "scidocs": 0.08650000000000001
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.018888888888888886,
+  "lo": 0.014055555555555556,
+  "hi": 0.023666666666666666,
+  "per_dataset": {
+   "arguana": 0.011999999999999999,
+   "fiqa": 0.026166666666666664,
+   "scidocs": 0.0185
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.003862803107648392,
+  "lo": -0.0020369708356469582,
+  "hi": 0.00962075485255073,
+  "per_dataset": {
+   "arguana": 0.0076226143910566495,
+   "fiqa": 0.004845042187262016,
+   "scidocs": -0.0008792472553734883
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.03244444444444444,
+  "lo": 0.027555555555555555,
+  "hi": 0.03733333333333333,
+  "per_dataset": {
+   "arguana": 0.018499999999999996,
+   "fiqa": 0.0475,
+   "scidocs": 0.03133333333333333
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.05472222222222223,
+  "lo": 0.04922222222222223,
+  "hi": 0.06016805555555556,
+  "per_dataset": {
+   "arguana": 0.03833333333333333,
+   "fiqa": 0.07966666666666668,
+   "scidocs": 0.04616666666666667
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.005753931862577364,
+  "lo": -0.0013018809946815162,
+  "hi": 0.013080595197941395,
+  "per_dataset": {
+   "arguana": -0.004887311277046253,
+   "fiqa": 0.02147518746004351,
+   "scidocs": 0.0006739194047348348
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.07266666666666667,
+  "lo": 0.06733194444444443,
+  "hi": 0.078,
+  "per_dataset": {
+   "arguana": 0.04816666666666666,
+   "fiqa": 0.10066666666666668,
+   "scidocs": 0.06916666666666667
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.03216666666666667,
+  "lo": 0.0265,
+  "hi": 0.03755694444444444,
+  "per_dataset": {
+   "arguana": 0.024833333333333332,
+   "fiqa": 0.037000000000000005,
+   "scidocs": 0.034666666666666665
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.007864396183851473,
+  "lo": 0.000936261225056841,
+  "hi": 0.014776103842356723,
+  "per_dataset": {
+   "arguana": 0.005936075529591122,
+   "fiqa": 0.00918789483339473,
+   "scidocs": 0.008469218188568568
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.051166666666666666,
+  "lo": 0.0458875,
+  "hi": 0.056779166666666665,
+  "per_dataset": {
+   "arguana": 0.03166666666666666,
+   "fiqa": 0.060833333333333336,
+   "scidocs": 0.06099999999999999
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.05611111111111112,
+  "lo": 0.051111111111111114,
+  "hi": 0.06127777777777777,
+  "per_dataset": {
+   "arguana": 0.032,
+   "fiqa": 0.07983333333333335,
+   "scidocs": 0.05650000000000001
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.00816046181846691,
+  "lo": 0.002306741795334667,
+  "hi": 0.014009692713870009,
+  "per_dataset": {
+   "arguana": 0.0013389992563511359,
+   "fiqa": 0.017682849426847676,
+   "scidocs": 0.005459536772201917
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "scidocs"
+  ],
+  "delta": 0.06727777777777778,
+  "lo": 0.0618875,
+  "hi": 0.07288888888888889,
+  "per_dataset": {
+   "arguana": 0.03816666666666666,
+   "fiqa": 0.09550000000000002,
+   "scidocs": 0.06816666666666668
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.07008333333333334,
+  "lo": -0.07883333333333334,
+  "hi": -0.06208125000000002,
+  "per_dataset": {
+   "fiqa": -0.08833333333333336,
+   "quora100k": -0.051833333333333335
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0060460918558077744,
+  "lo": -0.014022149317609246,
+  "hi": 0.0016204269443609077,
+  "per_dataset": {
+   "fiqa": -0.012194134954648895,
+   "quora100k": 0.00010195124303334616
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.04258333333333333,
+  "lo": 0.035,
+  "hi": 0.04975,
+  "per_dataset": {
+   "fiqa": 0.05933333333333332,
+   "quora100k": 0.02583333333333333
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.036333333333333336,
+  "lo": -0.045166666666666674,
+  "hi": -0.02799791666666668,
+  "per_dataset": {
+   "fiqa": -0.045,
+   "quora100k": -0.02766666666666667
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.006275915922454499,
+  "lo": -0.00282317174063433,
+  "hi": 0.014925908793672199,
+  "per_dataset": {
+   "fiqa": 0.010202314435617582,
+   "quora100k": 0.0023495174092914156
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.07483333333333334,
+  "lo": 0.06741666666666668,
+  "hi": 0.08233541666666666,
+  "per_dataset": {
+   "fiqa": 0.10083333333333333,
+   "quora100k": 0.04883333333333333
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.05041666666666667,
+  "lo": -0.05941666666666667,
+  "hi": -0.04166666666666667,
+  "per_dataset": {
+   "fiqa": -0.062166666666666676,
+   "quora100k": -0.03866666666666667
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0006195133777235809,
+  "lo": -0.009738857823824514,
+  "hi": 0.008377693902068415,
+  "per_dataset": {
+   "fiqa": 0.0006464678352887029,
+   "quora100k": -0.0018854945907358645
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.06525,
+  "lo": 0.05824791666666666,
+  "hi": 0.07233541666666665,
+  "per_dataset": {
+   "fiqa": 0.085,
+   "quora100k": 0.04549999999999999
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.01791666666666667,
+  "lo": -0.026166666666666664,
+  "hi": -0.009583333333333333,
+  "per_dataset": {
+   "fiqa": -0.03883333333333334,
+   "quora100k": 0.002999999999999999
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0012029385942575127,
+  "lo": -0.009907058445167715,
+  "hi": 0.007574488682136089,
+  "per_dataset": {
+   "fiqa": -0.009050718399586799,
+   "quora100k": 0.006644841211071773
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.07683333333333334,
+  "lo": 0.06816666666666667,
+  "hi": 0.08566666666666667,
+  "per_dataset": {
+   "fiqa": 0.08716666666666666,
+   "quora100k": 0.0665
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.08941666666666666,
+  "lo": -0.09933541666666668,
+  "hi": -0.07916250000000004,
+  "per_dataset": {
+   "fiqa": -0.12283333333333331,
+   "quora100k": -0.056
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.010671641125812696,
+  "lo": -0.021119442212259247,
+  "hi": 0.00047862995267043825,
+  "per_dataset": {
+   "fiqa": -0.029359319995198058,
+   "quora100k": 0.008016037743572665
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.08308333333333333,
+  "lo": 0.07525000000000001,
+  "hi": 0.09100208333333333,
+  "per_dataset": {
+   "fiqa": 0.10016666666666667,
+   "quora100k": 0.06599999999999999
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.014916666666666668,
+  "lo": -0.025668750000000004,
+  "hi": -0.0037479166666666806,
+  "per_dataset": {
+   "fiqa": -0.02316666666666667,
+   "quora100k": -0.006666666666666668
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.0035821680268233406,
+  "lo": -0.007898229565266642,
+  "hi": 0.015051496775281068,
+  "per_dataset": {
+   "fiqa": 0.017231106474314316,
+   "quora100k": -0.010066770420667635
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.14883333333333332,
+  "lo": 0.13924583333333332,
+  "hi": 0.15775208333333332,
+  "per_dataset": {
+   "fiqa": 0.1928333333333333,
+   "quora100k": 0.10483333333333335
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.09283333333333335,
+  "lo": -0.10316666666666667,
+  "hi": -0.08233333333333334,
+  "per_dataset": {
+   "fiqa": -0.12133333333333333,
+   "quora100k": -0.06433333333333335
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0073833689356327895,
+  "lo": -0.01817136243121696,
+  "hi": 0.0031874540093711017,
+  "per_dataset": {
+   "fiqa": -0.018986553339154433,
+   "quora100k": 0.004219815467888854
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.07775,
+  "lo": 0.06941041666666667,
+  "hi": 0.08625000000000001,
+  "per_dataset": {
+   "fiqa": 0.1,
+   "quora100k": 0.055499999999999994
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.06225,
+  "lo": -0.0725,
+  "hi": -0.05266458333333335,
+  "per_dataset": {
+   "fiqa": -0.08966666666666666,
+   "quora100k": -0.034833333333333334
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.02366303839390042,
+  "lo": -0.035434469547232915,
+  "hi": -0.012955822549509596,
+  "per_dataset": {
+   "fiqa": -0.017722160085565437,
+   "quora100k": -0.029603916702235403
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.07208333333333333,
+  "lo": 0.06350000000000001,
+  "hi": 0.08066875000000001,
+  "per_dataset": {
+   "fiqa": 0.08750000000000001,
+   "quora100k": 0.056666666666666664
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.08483333333333334,
+  "lo": -0.09733333333333334,
+  "hi": -0.07266666666666667,
+  "per_dataset": {
+   "fiqa": -0.08483333333333334
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.017137795456556797,
+  "lo": -0.029355558479022735,
+  "hi": -0.005281959090168569,
+  "per_dataset": {
+   "fiqa": -0.017137795456556797
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.059,
+  "lo": 0.049166666666666664,
+  "hi": 0.06933333333333333,
+  "per_dataset": {
+   "fiqa": 0.059
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.015833333333333335,
+  "lo": 0.0033333333333333288,
+  "hi": 0.028004166666666646,
+  "per_dataset": {
+   "fiqa": 0.015833333333333335
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.01720998095645088,
+  "lo": 0.00038992509518596437,
+  "hi": 0.03481859477527129,
+  "per_dataset": {
+   "fiqa": 0.01720998095645088
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.14,
+  "lo": 0.12766666666666668,
+  "hi": 0.15200000000000002,
+  "per_dataset": {
+   "fiqa": 0.14
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.05250000000000001,
+  "lo": -0.06517083333333334,
+  "hi": -0.04050000000000001,
+  "per_dataset": {
+   "fiqa": -0.05250000000000001
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.023290534604364657,
+  "lo": -0.03863543948642553,
+  "hi": -0.008146309317933892,
+  "per_dataset": {
+   "fiqa": -0.023290534604364657
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08383333333333334,
+  "lo": 0.07150000000000001,
+  "hi": 0.09633333333333333,
+  "per_dataset": {
+   "fiqa": 0.08383333333333334
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.0016666666666666705,
+  "lo": -0.011004166666666664,
+  "hi": 0.014666666666666672,
+  "per_dataset": {
+   "fiqa": 0.0016666666666666705
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.008433738478855556,
+  "lo": -0.02502952104558197,
+  "hi": 0.006926655259694976,
+  "per_dataset": {
+   "fiqa": -0.008433738478855556
+  }
+ },
+ {
+  "method": "prefix",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.10850000000000001,
+  "lo": 0.09532916666666667,
+  "hi": 0.1223375,
+  "per_dataset": {
+   "fiqa": 0.10850000000000001
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.04854166666666667,
+  "lo": -0.05570833333333334,
+  "hi": -0.04204166666666667,
+  "per_dataset": {
+   "arguana": -0.011000000000000003,
+   "fiqa": -0.09183333333333335,
+   "nfcorpus": -0.025,
+   "scidocs": -0.06633333333333333
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.011004134807599453,
+  "lo": -0.018837697897969158,
+  "hi": -0.0028718493312858175,
+  "per_dataset": {
+   "arguana": -0.005546377321413337,
+   "fiqa": -0.03571479480680186,
+   "nfcorpus": 0.0038314262773134805,
+   "scidocs": -0.006586793379496094
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.038083333333333344,
+  "lo": 0.03133333333333334,
+  "hi": 0.044584375,
+  "per_dataset": {
+   "arguana": 0.04283333333333334,
+   "fiqa": 0.003000000000000009,
+   "nfcorpus": 0.057,
+   "scidocs": 0.0495
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.2058333333333333,
+  "lo": 0.19783333333333333,
+  "hi": 0.21354166666666666,
+  "per_dataset": {
+   "arguana": 0.19766666666666666,
+   "fiqa": 0.20483333333333328,
+   "nfcorpus": 0.21983333333333335,
+   "scidocs": 0.20099999999999998
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.06640891261874869,
+  "lo": 0.05624419009847239,
+  "hi": 0.07669701382636417,
+  "per_dataset": {
+   "arguana": 0.10662831235347169,
+   "fiqa": 0.07940123271895912,
+   "nfcorpus": 0.05211596474545616,
+   "scidocs": 0.027490140657107816
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.32295833333333335,
+  "lo": 0.31554166666666666,
+  "hi": 0.33066666666666666,
+  "per_dataset": {
+   "arguana": 0.26983333333333337,
+   "fiqa": 0.3446666666666667,
+   "nfcorpus": 0.34199999999999997,
+   "scidocs": 0.33533333333333337
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.22495833333333334,
+  "lo": 0.2169572916666667,
+  "hi": 0.23287708333333332,
+  "per_dataset": {
+   "arguana": 0.21716666666666667,
+   "fiqa": 0.22199999999999998,
+   "nfcorpus": 0.23533333333333337,
+   "scidocs": 0.22533333333333336
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.06587632667176962,
+  "lo": 0.05556326244831157,
+  "hi": 0.07594900954754327,
+  "per_dataset": {
+   "arguana": 0.11480409458611535,
+   "fiqa": 0.058820016052820945,
+   "nfcorpus": 0.06495481504611003,
+   "scidocs": 0.02492638100203217
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.35158333333333336,
+  "lo": 0.34358125,
+  "hi": 0.3595010416666667,
+  "per_dataset": {
+   "arguana": 0.2961666666666667,
+   "fiqa": 0.373,
+   "nfcorpus": 0.371,
+   "scidocs": 0.3661666666666667
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.21170833333333333,
+  "lo": 0.20383125,
+  "hi": 0.219709375,
+  "per_dataset": {
+   "arguana": 0.21800000000000003,
+   "fiqa": 0.18916666666666668,
+   "nfcorpus": 0.23833333333333334,
+   "scidocs": 0.20133333333333334
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.0643449219363068,
+  "lo": 0.05296966842866019,
+  "hi": 0.07559440105423466,
+  "per_dataset": {
+   "arguana": 0.09080013757406499,
+   "fiqa": 0.06357445429076045,
+   "nfcorpus": 0.05926123337421667,
+   "scidocs": 0.043743862506185054
+  }
+ },
+ {
+  "method": "pca",
+  "model": "e5",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.29733333333333334,
+  "lo": 0.2890395833333333,
+  "hi": 0.30525104166666667,
+  "per_dataset": {
+   "arguana": 0.26933333333333337,
+   "fiqa": 0.28300000000000003,
+   "nfcorpus": 0.3423333333333333,
+   "scidocs": 0.2946666666666667
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.04208333333333334,
+  "lo": -0.047625,
+  "hi": -0.03654062500000001,
+  "per_dataset": {
+   "arguana": -0.018166666666666664,
+   "fiqa": -0.05383333333333334,
+   "nfcorpus": -0.06383333333333334,
+   "scidocs": -0.0325
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.002030854813054882,
+  "lo": -0.007245500482784654,
+  "hi": 0.0031169922520130617,
+  "per_dataset": {
+   "arguana": 0.003944753755559476,
+   "fiqa": -0.011606476927161687,
+   "nfcorpus": 0.0006869843379740824,
+   "scidocs": -0.0011486804185913988
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.04187500000000001,
+  "lo": -0.04720833333333333,
+  "hi": -0.03629062500000001,
+  "per_dataset": {
+   "arguana": -0.01666666666666667,
+   "fiqa": -0.05533333333333334,
+   "nfcorpus": -0.06466666666666668,
+   "scidocs": -0.030833333333333338
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.10100000000000002,
+  "lo": 0.095665625,
+  "hi": 0.10666666666666666,
+  "per_dataset": {
+   "arguana": 0.06283333333333334,
+   "fiqa": 0.12733333333333335,
+   "nfcorpus": 0.10416666666666667,
+   "scidocs": 0.10966666666666669
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.0143750188027164,
+  "lo": 0.008835326488066756,
+  "hi": 0.020081634812306896,
+  "per_dataset": {
+   "arguana": 0.013377468612349397,
+   "fiqa": 0.02074832521024056,
+   "nfcorpus": 0.0100407737867494,
+   "scidocs": 0.01333350760152625
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.105625,
+  "lo": 0.10004062500000001,
+  "hi": 0.11125104166666668,
+  "per_dataset": {
+   "arguana": 0.06433333333333333,
+   "fiqa": 0.13333333333333333,
+   "nfcorpus": 0.10916666666666666,
+   "scidocs": 0.11566666666666668
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.08004166666666668,
+  "lo": 0.07433125,
+  "hi": 0.08579166666666665,
+  "per_dataset": {
+   "arguana": 0.048999999999999995,
+   "fiqa": 0.08650000000000001,
+   "nfcorpus": 0.09150000000000001,
+   "scidocs": 0.09316666666666668
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.007383648983085848,
+  "lo": 0.0014470851873087632,
+  "hi": 0.013071132609134896,
+  "per_dataset": {
+   "arguana": 0.0038808934289803233,
+   "fiqa": 0.016833076697764727,
+   "nfcorpus": 0.004300992245566182,
+   "scidocs": 0.004519633560032157
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.08391666666666667,
+  "lo": 0.07870833333333334,
+  "hi": 0.08945833333333333,
+  "per_dataset": {
+   "arguana": 0.0515,
+   "fiqa": 0.09333333333333334,
+   "nfcorpus": 0.0955,
+   "scidocs": 0.09533333333333334
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.0010416666666666725,
+  "lo": -0.005334374999999996,
+  "hi": 0.0076677083333333345,
+  "per_dataset": {
+   "arguana": 0.01916666666666666,
+   "fiqa": -0.026166666666666654,
+   "nfcorpus": 0.020500000000000008,
+   "scidocs": -0.009333333333333325
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.013380891648993958,
+  "lo": -0.020468651460593786,
+  "hi": -0.006211319315584611,
+  "per_dataset": {
+   "arguana": -0.014457644797866757,
+   "fiqa": -0.03638733841944739,
+   "nfcorpus": -0.0016923109964675964,
+   "scidocs": -0.0009862723821940844
+  }
+ },
+ {
+  "method": "pca",
+  "model": "nomic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.003750000000000005,
+  "lo": -0.0027083333333333265,
+  "hi": 0.00966666666666667,
+  "per_dataset": {
+   "arguana": 0.019999999999999993,
+   "fiqa": -0.024833333333333322,
+   "nfcorpus": 0.024166666666666673,
+   "scidocs": -0.004333333333333324
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.065,
+  "lo": -0.07012499999999999,
+  "hi": -0.05991562500000001,
+  "per_dataset": {
+   "arguana": -0.04216666666666667,
+   "fiqa": -0.0925,
+   "nfcorpus": -0.0775,
+   "scidocs": -0.04783333333333334
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.008960397529318253,
+  "lo": -0.014439263721339721,
+  "hi": -0.0033279517100453454,
+  "per_dataset": {
+   "arguana": -0.010767517160510416,
+   "fiqa": -0.021645036180395726,
+   "nfcorpus": -0.0030180603976757703,
+   "scidocs": -0.0004109763786910987
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.06545833333333334,
+  "lo": -0.07104270833333333,
+  "hi": -0.06020729166666667,
+  "per_dataset": {
+   "arguana": -0.040833333333333346,
+   "fiqa": -0.09416666666666666,
+   "nfcorpus": -0.07833333333333334,
+   "scidocs": -0.0485
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.07491666666666666,
+  "lo": 0.07024791666666666,
+  "hi": 0.07979270833333332,
+  "per_dataset": {
+   "arguana": 0.045,
+   "fiqa": 0.10166666666666667,
+   "nfcorpus": 0.08683333333333333,
+   "scidocs": 0.06616666666666667
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.0065059751836877905,
+  "lo": 0.0010868220826901387,
+  "hi": 0.011923446782588063,
+  "per_dataset": {
+   "arguana": -0.007245486456819205,
+   "fiqa": 0.022208099033256903,
+   "nfcorpus": 0.010398283997116963,
+   "scidocs": 0.0006630041611965001
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.07633333333333334,
+  "lo": 0.07145833333333333,
+  "hi": 0.08100104166666666,
+  "per_dataset": {
+   "arguana": 0.04533333333333333,
+   "fiqa": 0.10350000000000001,
+   "nfcorpus": 0.088,
+   "scidocs": 0.06849999999999999
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.05654166666666667,
+  "lo": 0.052083333333333336,
+  "hi": 0.06116666666666666,
+  "per_dataset": {
+   "arguana": 0.03116666666666666,
+   "fiqa": 0.06533333333333334,
+   "nfcorpus": 0.07,
+   "scidocs": 0.05966666666666666
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.004481210804883413,
+  "lo": -0.0010290511201866725,
+  "hi": 0.009783416931826987,
+  "per_dataset": {
+   "arguana": 0.0076705024895243465,
+   "fiqa": 0.002251486224064343,
+   "nfcorpus": 0.0015691850800148661,
+   "scidocs": 0.006433669425930097
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": 0.058083333333333334,
+  "lo": 0.05362499999999999,
+  "hi": 0.06266666666666666,
+  "per_dataset": {
+   "arguana": 0.031999999999999994,
+   "fiqa": 0.06583333333333333,
+   "nfcorpus": 0.0725,
+   "scidocs": 0.06199999999999999
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.006041666666666663,
+  "lo": -0.011791666666666662,
+  "hi": 4.391018798565997e-18,
+  "per_dataset": {
+   "arguana": -0.009666666666666669,
+   "fiqa": -0.009666666666666657,
+   "nfcorpus": 0.009666666666666667,
+   "scidocs": -0.014499999999999992
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.0100728103474885,
+  "lo": -0.017487373570562247,
+  "hi": -0.0027313268034335533,
+  "per_dataset": {
+   "arguana": -0.0032222852296379654,
+   "fiqa": -0.01902023356458369,
+   "nfcorpus": -0.007566402364015981,
+   "scidocs": -0.010482320231716363
+  }
+ },
+ {
+  "method": "pca",
+  "model": "jina",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "arguana",
+   "fiqa",
+   "nfcorpus",
+   "scidocs"
+  ],
+  "delta": -0.006791666666666661,
+  "lo": -0.012874999999999998,
+  "hi": -0.0005406250000000019,
+  "per_dataset": {
+   "arguana": -0.009833333333333335,
+   "fiqa": -0.010666666666666658,
+   "nfcorpus": 0.007833333333333336,
+   "scidocs": -0.014499999999999992
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.022083333333333337,
+  "lo": -0.02958333333333334,
+  "hi": -0.014581250000000011,
+  "per_dataset": {
+   "fiqa": -0.03416666666666667,
+   "quora100k": -0.010000000000000002
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0029911049618764995,
+  "lo": -0.010147757872082764,
+  "hi": 0.004195906073967439,
+  "per_dataset": {
+   "fiqa": -0.0018411801129758687,
+   "quora100k": -0.00414102981077713
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.021916666666666675,
+  "lo": -0.02916875,
+  "hi": -0.01433125000000001,
+  "per_dataset": {
+   "fiqa": -0.03266666666666668,
+   "quora100k": -0.011166666666666668
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.06425,
+  "lo": 0.05725000000000001,
+  "hi": 0.07116875,
+  "per_dataset": {
+   "fiqa": 0.08516666666666668,
+   "quora100k": 0.043333333333333335
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.01554141528094138,
+  "lo": 0.009158325766302615,
+  "hi": 0.02223012144508308,
+  "per_dataset": {
+   "fiqa": 0.028740026563824957,
+   "quora100k": 0.0023428039980578053
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.06691666666666667,
+  "lo": 0.060412499999999994,
+  "hi": 0.07391666666666666,
+  "per_dataset": {
+   "fiqa": 0.08916666666666667,
+   "quora100k": 0.04466666666666666
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.05608333333333333,
+  "lo": 0.049166666666666664,
+  "hi": 0.06308333333333334,
+  "per_dataset": {
+   "fiqa": 0.07716666666666666,
+   "quora100k": 0.035
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.008477986154708775,
+  "lo": 0.00196892426158494,
+  "hi": 0.015119187775060747,
+  "per_dataset": {
+   "fiqa": 0.02071905067794054,
+   "quora100k": -0.003763078368522988
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.05925,
+  "lo": 0.052083333333333336,
+  "hi": 0.06641874999999998,
+  "per_dataset": {
+   "fiqa": 0.08,
+   "quora100k": 0.0385
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0029999999999999966,
+  "lo": -0.011666666666666667,
+  "hi": 0.005916666666666668,
+  "per_dataset": {
+   "fiqa": -0.018166666666666657,
+   "quora100k": 0.012166666666666664
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.025718246826844544,
+  "lo": -0.03474412045286818,
+  "hi": -0.01664229873818613,
+  "per_dataset": {
+   "fiqa": -0.03853038380394331,
+   "quora100k": -0.012906109849745783
+  }
+ },
+ {
+  "method": "pca",
+  "model": "gte",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.0019999999999999966,
+  "lo": -0.010249999999999993,
+  "hi": 0.006500000000000002,
+  "per_dataset": {
+   "fiqa": -0.01649999999999999,
+   "quora100k": 0.012499999999999997
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.05550000000000001,
+  "lo": -0.065,
+  "hi": -0.04608333333333334,
+  "per_dataset": {
+   "fiqa": -0.06283333333333334,
+   "quora100k": -0.04816666666666667
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.014770730102508416,
+  "lo": 0.0029974798894868656,
+  "hi": 0.026550174654251642,
+  "per_dataset": {
+   "fiqa": -0.024903346791131122,
+   "quora100k": 0.054444806996147954
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.032499999999999994,
+  "lo": -0.041335416666666666,
+  "hi": -0.023750000000000007,
+  "per_dataset": {
+   "fiqa": -0.05949999999999999,
+   "quora100k": -0.005500000000000002
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.12783333333333333,
+  "lo": 0.11933124999999999,
+  "hi": 0.13666875,
+  "per_dataset": {
+   "fiqa": 0.18866666666666665,
+   "quora100k": 0.067
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.032640015464567906,
+  "lo": 0.022826511398972172,
+  "hi": 0.04221866912372933,
+  "per_dataset": {
+   "fiqa": 0.06240148797951816,
+   "quora100k": 0.0028785429496176514
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.17016666666666666,
+  "lo": 0.16175,
+  "hi": 0.17866875000000002,
+  "per_dataset": {
+   "fiqa": 0.20866666666666667,
+   "quora100k": 0.13166666666666665
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.04633333333333334,
+  "lo": 0.037581250000000004,
+  "hi": 0.05500000000000001,
+  "per_dataset": {
+   "fiqa": 0.08666666666666667,
+   "quora100k": 0.005999999999999999
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.03537988440229735,
+  "lo": 0.024404662132065148,
+  "hi": 0.04668984954164788,
+  "per_dataset": {
+   "fiqa": 0.020204656311954984,
+   "quora100k": 0.05055511249263972
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.09633333333333334,
+  "lo": 0.08816666666666667,
+  "hi": 0.10491666666666667,
+  "per_dataset": {
+   "fiqa": 0.12216666666666669,
+   "quora100k": 0.0705
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.015999999999999986,
+  "lo": -0.02491874999999999,
+  "hi": -0.007499999999999989,
+  "per_dataset": {
+   "fiqa": 0.008166666666666681,
+   "quora100k": -0.040166666666666656
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": -0.004692341909840703,
+  "lo": -0.01611439059062248,
+  "hi": 0.00691694956270106,
+  "per_dataset": {
+   "fiqa": -0.01054321874581011,
+   "quora100k": 0.0011585349261287036
+  }
+ },
+ {
+  "method": "pca",
+  "model": "arctic",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa",
+   "quora100k"
+  ],
+  "delta": 0.010083333333333342,
+  "lo": 0.0010812500000000108,
+  "hi": 0.019000000000000006,
+  "per_dataset": {
+   "fiqa": 0.02066666666666668,
+   "quora100k": -0.0004999999999999968
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.09183333333333335,
+  "lo": -0.10416666666666667,
+  "hi": -0.08,
+  "per_dataset": {
+   "fiqa": -0.09183333333333335
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.014504774365494017,
+  "lo": -0.02802362148896107,
+  "hi": -0.0019936547442133534,
+  "per_dataset": {
+   "fiqa": -0.014504774365494017
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "OSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.09616666666666668,
+  "lo": -0.10933333333333335,
+  "hi": -0.08366666666666667,
+  "per_dataset": {
+   "fiqa": -0.09616666666666668
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.14150000000000001,
+  "lo": 0.12966666666666665,
+  "hi": 0.15316666666666667,
+  "per_dataset": {
+   "fiqa": 0.14150000000000001
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.034803493948666844,
+  "lo": 0.020841667528256412,
+  "hi": 0.04829372499078563,
+  "per_dataset": {
+   "fiqa": 0.034803493948666844
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "RotSQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.14116666666666666,
+  "lo": 0.12983333333333336,
+  "hi": 0.15183333333333335,
+  "per_dataset": {
+   "fiqa": 0.14116666666666666
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08533333333333334,
+  "lo": 0.0735,
+  "hi": 0.0975,
+  "per_dataset": {
+   "fiqa": 0.08533333333333334
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.0034720806166664204,
+  "lo": -0.017045953115371222,
+  "hi": 0.009769559354697413,
+  "per_dataset": {
+   "fiqa": -0.0034720806166664204
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "RaBitQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": 0.08783333333333333,
+  "lo": 0.0756625,
+  "hi": 0.0995,
+  "per_dataset": {
+   "fiqa": 0.08783333333333333
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.02999999999999999,
+  "lo": -0.04316666666666665,
+  "hi": -0.015999999999999983,
+  "per_dataset": {
+   "fiqa": -0.02999999999999999
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "ndcg",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.04031761796870122,
+  "lo": -0.05827302537517427,
+  "hi": -0.022109395276431285,
+  "per_dataset": {
+   "fiqa": -0.04031761796870122
+  }
+ },
+ {
+  "method": "pca",
+  "model": "bge",
+  "quantizer": "SQ",
+  "metric": "recall_slice",
+  "datasets": [
+   "fiqa"
+  ],
+  "delta": -0.02933333333333332,
+  "lo": -0.043499999999999976,
+  "hi": -0.015499999999999984,
+  "per_dataset": {
+   "fiqa": -0.02933333333333332
+  }
+ }
+]

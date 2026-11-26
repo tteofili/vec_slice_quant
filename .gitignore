@@ -1,10 +1,28 @@
+# environments and caches
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.cache/
+.matplotlib/
+.idea/
+.cursor/
 .DS_Store
 
-# Generated artifacts
-results/*.json
-paper/figures/*.png
-paper/figures/*.pdf
-data/embeddings/*.npy
+# data: large, obtained or generated locally (see README, section Data)
+data/embeddings/
+data/beir/
+
+# generated, large, reproducible (see README, section Reproducing)
+results/v4/topk/
+results/multi_quantizer_topk/
+results/multi_quantizer_errors.json
+*.tmp
+
+# LaTeX build artefacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.pdf

@@ -50,7 +50,7 @@ BEIR_DATA = Path("data/beir")
 BEIR_ALIAS = {
     "fiqa": "fiqa", "trec-covid": "trec-covid-v2",
     "quora": "quora", "nfcorpus": "nfcorpus",
-    "arguana": "arguana", "scidocs": "scidocs",
+    "arguana": "arguana", "scidocs": "scidocs", "quora100k": "quora100k",
 }
 
 

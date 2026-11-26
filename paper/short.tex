@@ -1,0 +1,310 @@
+%%
+%% Short paper derived from the audited v4 experiments (results/v4/).
+%%
+\documentclass[sigconf]{acmart}
+\setcopyright{none}\acmDOI{}\acmISBN{}\settopmatter{printacmref=false}
+\acmConference[]{}{}{}\acmYear{2026}\copyrightyear{2026}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures_short/}}
+
+\begin{document}
+
+\title{Bits or Dimensions at Equal Memory in Quantized Dense Retrieval? A Small Study}
+
+\author{Tommaso Teofili}
+\affiliation{\institution{Elastic}\city{Rome}\country{Italy}}
+\email{tommaso.teofili@elastic.co}
+
+\begin{abstract}
+A dense-retrieval index can be made smaller in two ways: store each number with fewer bits (quantization) or store fewer numbers (slicing, i.e.\ dropping dimensions). Earlier work suggests that, at the same memory, keeping half of the dimensions and giving each twice the bits is a good trade. We test this claim with four scalar quantizers, six embedding models and up to five datasets, comparing configurations of identical memory against the neighbours in the original space and against graded relevance (NDCG@10). Slicing random coordinates lowers recall in 21 of 24 model--quantizer pairs (by up to $0.18$ for OSQ), while the NDCG cost stays small (at most $0.04$) and is statistically indistinguishable from zero for one quantizer, RotSQ. Evaluating recall inside the sliced space instead would hide this cost and make slicing look beneficial everywhere.
+How much slicing costs is predicted by how \emph{concentrated} the variance is across coordinates, not by the usual isotropy index, and the best way of choosing coordinates depends on the model (prefix for Matryoshka-trained models, variance for models with outlier coordinates). Finally, replacing coordinate selection by a corpus-fitted PCA projection removes much of the loss: with a rotation-based quantizer it gives the highest recall at equal memory for five of six models, but not for E5.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Memory is the main cost of serving dense vectors, and two simple knobs reduce it. \emph{Scalar quantization} lowers the number of bits stored per dimension. \emph{Slicing} stores only some of the dimensions, chosen at random, by variance, or as a prefix (the natural choice for Matryoshka-trained models~\cite{matryoshka}). Because the knobs can be combined, a practitioner with a fixed budget faces a concrete question: keep $b$ bits on all $d$ dimensions, or $2b$ bits on $d/2$ of them? Quantizers such as OSQ~\cite{elastic_osq}, RaBitQ~\cite{rabitq,extrabitq} and LVQ~\cite{lvq} are normally evaluated at full dimensionality, so how they interact with slicing is not well understood.
+
+We answer this question empirically. One methodological point matters for the answer and is worth stating up front: if recall is computed against the exact neighbours \emph{inside the sliced space}, which is a natural way to evaluate a sliced index, an exact search on any slice scores $1.0$, so the information slicing discards is never counted. At matched memory such a metric reports that slicing wins for every quantizer and model we test ($+0.02$ to $+0.17$ recall@10); against the neighbours in the original space the sign reverses for OSQ and for most other cells (Table~\ref{tab:main}). We therefore use full-space recall together with NDCG throughout, and the slice-space numbers appear only as a contrast.
+
+The paper makes three contributions:
+\begin{enumerate}
+  \item \textbf{A matched-memory study with uncertainty.} Four scalar quantizers, six models in three behavioural classes, up to five datasets, with bootstrap CIs. Random slicing costs recall in almost all cells, but the end-task cost is small, at most $0.04$ NDCG@10, and RotSQ is indistinguishable from zero.
+  \item \textbf{What predicts the cost.} The loss from slicing tracks coordinate concentration (the share of variance in the top 10\% of coordinates), not the isotropy index, and the best coordinate-wise slicing method follows the model (Tables~\ref{tab:ceil}--\ref{tab:method}).
+  \item \textbf{A learned projection changes the answer.} PCA instead of coordinate selection removes much of the loss for rotation-based quantizers but not for coordinate-wise ones, and it is the best option at equal memory for five of six models (Tables~\ref{tab:method}--\ref{tab:abs}).
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Quantization.} Product quantization~\cite{pq} and its rotated variant OPQ~\cite{opq} learn codebooks over sub-vectors; anisotropic losses~\cite{scann} optimise for inner-product ranking. Scalar methods trade accuracy for speed and simplicity: LVQ~\cite{lvq} scales each vector individually, OSQ~\cite{elastic_osq} optimises each vector's interval, and RaBitQ~\cite{rabitq,extrabitq} rotates vectors and gives an unbiased estimator with error bounds for 1 to several bits. Jointly training the encoder and the quantizer is also possible~\cite{biencoder_quant}. These works fix the dimensionality.
+\textbf{Dimension reduction.} Matryoshka representation learning trains prefixes of the embedding to be usable on their own~\cite{matryoshka}; jina-v3 and nomic-v1.5 follow this recipe~\cite{jinav3c,nomic}. For models not trained this way, Takeshita et al.\ report that randomly removing half of the dimensions of text embeddings has minimal impact on retrieval and classification~\cite{takeshita2025randomly}; our NDCG results are consistent with that finding, but we ask a different question, namely whether slicing is a good use of a \emph{fixed} memory budget compared with spending the bits on precision.
+\textbf{Geometry.} Anisotropy of embedding spaces is usually summarised by the mean cosine or the eigenvalue spectrum~\cite{isotropy_ethayarajh,isotropy_uniformity}, and post-processing such as removing the top principal directions can change it~\cite{allbutthetop}. We use such statistics only as predictors of slicing cost and show that a coordinate-wise statistic works better than spectral ones.
+
+\section{Protocol}
+\paragraph{Memory and matched pairs.}
+A configuration with $b$ bits and $r\%$ of the dimensions costs $b\cdot \mathrm{round}(rd/100)$ bits per vector (side information such as per-vector scalars and shared state is ignored; we note this as a limitation). A \emph{matched pair} is $(b\text{ bits},100\%)$ versus $(2b\text{ bits},50\%)$ for $b\in\{1,2\}$; both members of a pair store exactly the same number of bits per vector, so any difference in quality is due to how the bits are spent. We report $\Delta=\text{metric}(2b,50\%)-\text{metric}(b,100\%)$ averaged over $b$: a negative $\Delta$ means that dropping half of the dimensions was worse than keeping them with fewer bits.
+
+\paragraph{Metrics.}
+\emph{Full-space recall@10} is the overlap with the exact float32 top-10 in the unsliced normalised space; because the reference never changes, it charges both the information lost by slicing and the error added by quantization. \emph{Slice-space recall@10} uses the exact top-10 in the sliced space (the contrast metric described in the introduction). \emph{NDCG@10} uses graded BEIR qrels~\cite{beir}; it measures what a user ultimately cares about (finding relevant documents) rather than agreement with the full-precision ranking, and in our data it moves much less than recall does. Queries that are themselves corpus documents (ArguAna) are removed from every ranked list, as in BEIR; accidental id collisions (FiQA) are not.
+
+
+\paragraph{Why slice-space recall cannot compare bits and dimensions.}
+Let $x_S$ denote the $r\%$ of coordinates kept. Slice-space recall scores the quantized $x_S$ against the exact neighbours \emph{of} $x_S$; an exact float32 search on any slice therefore scores $1.0$ regardless of $r$. The metric measures how well a code reproduces its own uncompressed input, and short vectors with more bits per coordinate are easier to reproduce than long ones with few bits. It is blind to the information removed before quantization, which is exactly the quantity under comparison. Full-space recall removes this blindness by using one fixed reference, the exact neighbours in the unsliced space, for every configuration; in this reference the float32 slice itself scores below $1$ (the ceiling of Table~\ref{tab:ceil}).
+
+\paragraph{Quantizers.}
+\textbf{OSQ}: optimised scalar quantization as in Lucene-Elasticsearch~\cite{elastic_osq} (per-vector optimised quantization interval, corpus centroid, exact stored per-vector corrections); our brute-force re-implementation, not the production code path. \textbf{SQ}: plain uniform scalar quantization with a per-dimension range. \textbf{RotSQ}: our name for corpus centring, a random orthogonal rotation, and a single global uniform quantizer whose range minimises MSE; it is a baseline that isolates the effect of rotation, not a published method. \textbf{RaBitQ}: a RaBitQ-style quantizer following~\cite{rabitq,extrabitq}: centring, random rotation, a per-vector rescaling search over a $b$-bit grid and an unbiased inner-product estimator. At $b=1$ it corresponds to RaBitQ; for $b>1$ it is our implementation of the multi-bit extension, not the authors' code, and its numbers should be read accordingly. All search brute force with an unquantized query, so only the representation differs.
+
+\paragraph{Slicing methods.}
+Slicing keeps $k=\mathrm{round}(rd/100)$ of the $d$ dimensions, chosen from the corpus only and applied identically to queries; after slicing, vectors are re-normalised to unit length. We compare four ways to choose what to keep. \textbf{Prefix} keeps the first $k$ coordinates, which is the intended use of Matryoshka-trained models~\cite{matryoshka} and arbitrary for other models. \textbf{Random} keeps a uniformly random subset of $k$ coordinates (a single draw, seed 13), the baseline against which any structure in the embedding is measured. \textbf{Variance} keeps the $k$ coordinates with the largest variance over the corpus, a data-dependent selection that only helps if variance differs across coordinates. \textbf{PCA} is not coordinate-wise: it projects onto the top-$k$ principal directions of the corpus, without centring so that inner products inside the subspace are preserved. The first three need only a list of $k$ indices at query time; PCA needs a $d\times k$ matrix and an offline fit. Because every method is applied before quantization, the $b$ bits are spent on the retained coordinates only.
+
+\paragraph{Models and datasets.}
+We group embeddings by measured behaviour (Table~\ref{tab:ceil}): \textbf{A}, E5-small-v2~\cite{e5} (flat coordinates, high effective rank, mean energy $0.8$); \textbf{B}, Matryoshka-trained nomic-v1.5~\cite{nomic} and jina-v3~\cite{jinav3c}; \textbf{C}, non-Matryoshka GTE-base-en-v1.5~\cite{mgte}, Arctic-embed~\cite{arctic} and BGE-large~\cite{bge}. Datasets: FiQA, SciDocs, ArguAna, NFCorpus and a 100k-document Quora subsample (A, B); FiQA, the Quora subsample and a 100k DBpedia subsample (GTE, Arctic; DBpedia has no local qrels, so recall only); FiQA only for BGE. 300 queries per cell. CIs resample queries within each dataset; aggregates weight datasets equally.
+
+
+\paragraph{Statistics.}
+Each record is one (model, dataset, quantizer, slicing method, bits, retention) cell evaluated on the same $300$ queries and corpus. The per-query difference between the sliced and full-dimension cell is averaged over $b\in\{1,2\}$; for a model, datasets enter with equal weight and the CI resamples queries inside each dataset ($2000$ draws). Correlations in Section~\ref{sec:pred} are Spearman rank correlations over (model, dataset, method) cells with a cell bootstrap; because cells from one model are correlated, we treat them as descriptive.
+
+\section{Results}
+\paragraph{Does the choice of metric matter?}
+Yes, and it decides the sign of the conclusion. Figure~\ref{fig:flip}a and Table~\ref{tab:main} score the same OSQ cells in two ways. Against the neighbours in the sliced space, halving the dimensions and doubling the bits looks like a gain for every model ($+0.02$ to $+0.10$), because the metric only asks whether the code reproduces its own, already reduced, input. Against the neighbours in the original space it is a loss for every model ($-0.07$ to $-0.18$), because that reference also counts what slicing removed. The cells and the quantizer are identical; only the reference changed.
+
+\paragraph{How much does slicing cost at equal memory?}
+In recall, random slicing is costly for almost every quantizer: it lowers full-space recall in 21 of the 24 model--quantizer pairs, is indistinguishable from zero in two (SQ on E5 and BGE) and improves it in one (RotSQ on BGE, $+0.014$). In NDCG@10 (Figure~\ref{fig:flip}b) the costs are much smaller, at most $0.04$, which suggests that many of the neighbours lost by slicing are not the ones that matter for relevance. The quantizers differ in how well they absorb the cost. OSQ loses $0.009$--$0.037$ NDCG, with a 95\% CI that excludes zero for five of six models (for BGE the upper bound is $0.000$). SQ and the RaBitQ-style quantizer are negative for three and two models respectively, by up to $0.032$ and $0.014$. RotSQ is the only quantizer whose NDCG change is within noise on all six models (E5 $+0.004$, BGE $+0.016$ with a lower bound of $0.000$). The quantizer that is best at full dimension (OSQ at 1--2 bits) is therefore not the one that tolerates slicing best, so quantizer rankings obtained at full dimension should not be assumed to carry over to sliced vectors.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_metric_flip.pdf}
+\caption{(a) The same OSQ matched-memory cells scored with slice-space recall (grey) and full-space recall (blue). (b) End-task cost: NDCG@10 change by quantizer with 95\% query-bootstrap CIs (random slicing).}
+\label{fig:flip}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Matched-memory change $\Delta$ (2$b$ bits at 50\% dims minus $b$ bits at 100\%, $b\in\{1,2\}$), random slicing, pooled over all datasets of each model. \emph{slice}: slice-space recall (contrast metric); \emph{full}: full-space recall. 95\% CIs are in Figure~\ref{fig:flip}b.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{OSQ recall@10} & \multicolumn{4}{c}{$\Delta$ NDCG@10} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+model & slice & full & OSQ & SQ & RotSQ & RaBitQ$^\dagger$ \\
+\midrule
+E5-small (A)  & $+0.099$ & $-0.177$ & $-0.037$ & $-0.001$ & $+0.004$ & $+0.003$ \\
+nomic (B)     & $+0.054$ & $-0.088$ & $-0.011$ & $-0.009$ & $-0.001$ & $-0.003$ \\
+jina-v3 (B)   & $+0.024$ & $-0.073$ & $-0.009$ & $-0.006$ & $-0.005$ & $-0.007$ \\
+GTE-base (C)  & $+0.054$ & $-0.095$ & $-0.011$ & $-0.014$ & $+0.001$ & $-0.006$ \\
+Arctic (C)    & $+0.097$ & $-0.104$ & $-0.016$ & $-0.032$ & $-0.001$ & $-0.014$ \\
+BGE-large (C) & $+0.057$ & $-0.084$ & $-0.013$ & $+0.002$ & $+0.016$ & $-0.010$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{What makes slicing expensive for some embeddings and cheap for others?}\label{sec:pred}
+To separate the cost of slicing from the cost of quantization we use the \emph{slicing-only ceiling}: the full-space recall@10 of an exact float32 search on the 50\% slice (Table~\ref{tab:ceil}). No quantizer can do better than this, so it is a lower bound on the cost of slicing. It ranges from $0.57$ (E5, prefix slicing) to $0.94$ (jina, prefix slicing), and it also changes with the dataset for the same model (GTE with random slicing: Quora $0.86$, FiQA $0.75$, DBpedia $0.65$), so the cost is a property of the embedding--corpus pair and not of the model alone.
+
+Which corpus statistic explains the differences? Across the $63$ (model, dataset, method) cells, the rank correlation (Spearman $\rho$) with the ceiling is $+0.77$ for the share of variance in the top-10\% coordinates and $+0.73$ for the coefficient of variation of coordinate variances (Figure~\ref{fig:ceil}). Spectral measures point the other way: $-0.60$ for effective rank and $-0.54$ for the isotropy index (mean over maximum eigenvalue). A plausible reading is that a space whose variance is spread evenly has little redundancy to discard, so more isotropy means a bigger loss, while a space whose variance sits in a few coordinates can lose the rest cheaply; we did not test this mechanism directly. The same signs appear for the OSQ matched NDCG change ($\rho=+0.54$ for coordinate CV, $-0.59$ for effective rank) and for random slicing alone ($n=21$: $+0.64$, $-0.51$), and statistics of the sliced space predict no better than those of the full space. RotSQ's matched change is not predicted by any of these statistics (all CIs include zero except one marginal recall correlation). Because the cells come from only about six models and are not independent, these correlations are descriptive rather than inferential.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ceiling_vs_concentration.pdf}
+\caption{Slicing-only ceiling against the variance share of the top-10\% coordinates, one point per (model, dataset, slicing method) cell at 50\% dimensions.}
+\label{fig:ceil}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Slicing-only ceiling: exact float32 recall@10 of a 50\% slice vs.\ full-space neighbours, mean over the model's datasets, with isotropy statistics (eff.\ rank $=$ participation ratio$/d$; CV $=$ coefficient of variation of coordinate variances; $\bar{E}$ $=$ $\|\mu\|^2/\mathrm{E}\|x\|^2$). PCA is an uncentred projection onto the top principal directions of the corpus (a learned, not coordinate-wise, slice).}
+\label{tab:ceil}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+model & random & variance & prefix & PCA & eff.\ rank & CV & $\bar E$ \\
+\midrule
+E5-small (A) & 0.58 & 0.58 & 0.57 & 0.75 & 0.31 & 0.16 & 0.80 \\
+nomic (B) & 0.77 & 0.79 & 0.80 & 0.96 & 0.14 & 0.20 & 0.57 \\
+jina-v3 (B) & 0.82 & 0.93 & 0.94 & 0.99 & 0.10 & 0.84 & 0.31 \\
+GTE-base (C) & 0.75 & 0.81 & 0.74 & 0.98 & 0.19 & 0.33 & 0.18 \\
+Arctic (C) & 0.66 & 0.66 & 0.65 & 0.87 & 0.14 & 0.13 & 0.48 \\
+BGE-large (C) & 0.76 & 0.77 & 0.76 & 0.97 & 0.07 & 0.18 & 0.54 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Does it matter which coordinates are kept?}
+Only for some models, and the ceiling already shows which (Table~\ref{tab:ceil}). For jina, whose variance is concentrated in a few coordinates and which was trained so that prefixes are usable, variance and prefix slicing keep far more of the neighbours than random slicing ($0.93$ and $0.94$ against $0.82$). Nomic, also Matryoshka-trained but with flat coordinates, gains a little from prefix ($+0.03$). GTE, which has outlier coordinates but no Matryoshka training, gains from variance ($+0.06$) and not from prefix. For E5, Arctic and BGE no coordinate-wise rule beats random. At matched memory (Table~\ref{tab:method}) this carries over to all four quantizers on jina, where variance or prefix slicing improves the NDCG change by $0.011$--$0.017$ over random slicing (OSQ $-0.010\to+0.004$, SQ $-0.003\to+0.008$, RotSQ $-0.008\to+0.004$/$+0.006$, RaBitQ-style $-0.009\to+0.007$/$+0.008$), and it also turns the recall change positive ($+0.014$ to $+0.056$ for variance or prefix). For E5 no coordinate-wise method improves any quantizer by more than $0.005$ NDCG. Elsewhere the effect of the method is within $0.025$ and mixed in sign. The practical reading is that for models without a known structure the coordinate-wise choice hardly matters, whereas for jina-like models it does.
+
+\begin{table}[t]
+\centering
+\caption{$\Delta$ NDCG@10 at matched memory by quantizer and slicing method, on the same datasets for every cell (FiQA, SciDocs, ArguAna; GTE and Arctic: FiQA, Quora-100k; BGE: FiQA). PCA is the corpus-fitted projection; the other three keep coordinates. $^\dagger$RaBitQ-style.}
+\label{tab:method}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & E5 & nomic & jina & GTE & Arctic & BGE \\
+\midrule
+\multirow{4}{*}{OSQ} & random & $-0.046$ & $-0.010$ & $-0.010$ & $-0.011$ & $-0.016$ & $-0.013$ \\
+ & variance & $-0.046$ & $-0.010$ & $+0.004$ & $-0.004$ & $+0.005$ & $-0.017$ \\
+ & prefix & $-0.052$ & $-0.006$ & $+0.004$ & $-0.006$ & $-0.011$ & $-0.017$ \\
+ & PCA & $-0.016$ & $-0.003$ & $-0.011$ & $-0.003$ & $+0.015$ & $-0.015$ \\
+\midrule
+\multirow{4}{*}{SQ} & random & $+0.006$ & $-0.007$ & $-0.003$ & $-0.014$ & $-0.032$ & $+0.002$ \\
+ & variance & $+0.002$ & $-0.006$ & $+0.008$ & $-0.003$ & $-0.011$ & $+0.001$ \\
+ & prefix & $-0.005$ & $-0.005$ & $+0.008$ & $-0.001$ & $-0.024$ & $-0.008$ \\
+ & PCA & $+0.066$ & $-0.017$ & $-0.011$ & $-0.026$ & $-0.005$ & $-0.040$ \\
+\midrule
+\multirow{4}{*}{RotSQ} & random & $+0.010$ & $+0.003$ & $-0.008$ & $+0.001$ & $-0.001$ & $+0.016$ \\
+ & variance & $+0.015$ & $+0.002$ & $+0.004$ & $+0.006$ & $+0.016$ & $+0.023$ \\
+ & prefix & $+0.007$ & $+0.005$ & $+0.006$ & $+0.006$ & $+0.004$ & $+0.017$ \\
+ & PCA & $+0.071$ & $+0.016$ & $+0.005$ & $+0.016$ & $+0.033$ & $+0.035$ \\
+\midrule
+\multirow{4}{*}{RaBitQ$^\dagger$} & random & $+0.003$ & $+0.001$ & $-0.009$ & $-0.006$ & $-0.014$ & $-0.010$ \\
+ & variance & $-0.000$ & $-0.001$ & $+0.007$ & $+0.000$ & $+0.010$ & $-0.015$ \\
+ & prefix & $-0.002$ & $+0.005$ & $+0.008$ & $-0.001$ & $-0.007$ & $-0.023$ \\
+ & PCA & $+0.066$ & $+0.008$ & $+0.005$ & $+0.008$ & $+0.035$ & $-0.003$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\paragraph{Can a learned projection do better than dropping coordinates?}
+Dropping coordinates ignores the data; PCA instead keeps the $k$ directions that carry the most variance. At $50\%$ of the dimensions this raises the float32 ceiling to $0.75$ for E5 and $0.87$--$0.99$ for the other models, against $0.58$--$0.82$ for random slicing, and it greatly reduces the differences between models (Table~\ref{tab:ceil}). What this buys at matched memory depends on the quantizer (Table~\ref{tab:method}). For the two rotation-based quantizers the NDCG change is positive on nearly every model (RotSQ $+0.005$ to $+0.071$ on all six; RaBitQ-style $+0.005$ to $+0.066$ on five and $-0.003$ on BGE), and full-space recall improves by $+0.05$ to $+0.22$. For the coordinate-wise quantizers it does not: OSQ is unchanged or somewhat better ($-0.016$ for E5, $+0.015$ for Arctic), and SQ's change is negative for five of six models ($-0.005$ to $-0.040$) and worse than with random slicing for four of them (nomic, jina, GTE, BGE). E5 is the exception for SQ ($+0.066$) only because its full-dimension SQ baseline is very weak. A plausible reading, which we did not test directly, is that PCA concentrates the variance in the leading coordinates, which a quantizer that spends equal bits on every coordinate wastes, whereas a random rotation applied after the projection spreads the variance out again.
+
+A relative gain can be inflated by a weak baseline, so Table~\ref{tab:abs} gives absolute values at the larger budget (2 bits per dimension on the full space, or 4 bits on half). Full-dimension OSQ is the best configuration on E5 (recall $0.789$, against $0.733$ for the best PCA configuration). For the other five models the highest recall is obtained with the RaBitQ-style quantizer on the PCA projection ($+0.054$ to $+0.082$ over the best full-dimension configuration); the corresponding NDCG is within $0.006$ of the best full-dimension configuration except on E5 ($-0.018$) and Arctic ($+0.017$). The price is that the projection is fitted offline on the corpus and applied to every query, which costs an extra $d\times k$ matrix-vector product per query and $32dk$ bits of shared state that Table~\ref{tab:abs} does not count.
+
+\begin{table}[t]
+\centering
+\caption{Absolute full-space recall@10 and NDCG@10 at the same memory (2 bits per dimension on the full space, versus 4 bits on a PCA-projected 50\%), mean over the datasets of Table~\ref{tab:method}. $^\dagger$RaBitQ-style.}
+\label{tab:abs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & E5 & nomic & jina & GTE & Arctic & BGE \\
+\midrule
+\multicolumn{8}{l}{\emph{recall@10}} \\
+\multirow{2}{*}{OSQ} & full & 0.789 & 0.873 & 0.871 & 0.885 & 0.818 & 0.852 \\
+ & PCA & 0.716 & 0.870 & 0.886 & 0.893 & 0.805 & 0.822 \\
+\multirow{2}{*}{SQ} & full & 0.424 & 0.759 & 0.796 & 0.771 & 0.751 & 0.699 \\
+ & PCA & 0.700 & 0.855 & 0.889 & 0.883 & 0.821 & 0.807 \\
+\multirow{2}{*}{RotSQ} & full & 0.603 & 0.830 & 0.874 & 0.866 & 0.767 & 0.778 \\
+ & PCA & 0.729 & 0.922 & 0.945 & 0.932 & 0.863 & 0.911 \\
+\multirow{2}{*}{RaBitQ$^\dagger$} & full & 0.546 & 0.818 & 0.875 & 0.866 & 0.813 & 0.795 \\
+ & PCA & 0.733 & 0.927 & 0.957 & 0.947 & 0.872 & 0.925 \\
+\midrule
+\multicolumn{8}{l}{\emph{NDCG@10}} \\
+\multirow{2}{*}{OSQ} & full & 0.354 & 0.351 & 0.407 & 0.720 & 0.653 & 0.495 \\
+ & PCA & 0.335 & 0.349 & 0.414 & 0.726 & 0.683 & 0.487 \\
+\multirow{2}{*}{SQ} & full & 0.255 & 0.337 & 0.383 & 0.710 & 0.653 & 0.478 \\
+ & PCA & 0.329 & 0.344 & 0.407 & 0.716 & 0.681 & 0.493 \\
+\multirow{2}{*}{RotSQ} & full & 0.302 & 0.346 & 0.412 & 0.713 & 0.670 & 0.477 \\
+ & PCA & 0.332 & 0.355 & 0.412 & 0.724 & 0.685 & 0.493 \\
+\multirow{2}{*}{RaBitQ$^\dagger$} & full & 0.301 & 0.339 & 0.401 & 0.716 & 0.647 & 0.495 \\
+ & PCA & 0.336 & 0.352 & 0.413 & 0.726 & 0.687 & 0.499 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ceiling_vs_retention.pdf}
+\caption{Slicing-only ceiling (float32 recall@10 against full-space neighbours) as a function of the dimensions retained, random coordinates (solid) versus PCA (dashed), mean over each model's datasets.}
+\label{fig:retention}
+\end{figure}
+
+\paragraph{Is halving the dimensions too aggressive?}
+Figure~\ref{fig:retention} shows how the ceiling falls as more dimensions are removed. Random slicing keeps $0.84$--$0.94$ of the neighbours at $90\%$ retention and $0.58$--$0.82$ at $50\%$, a roughly linear loss, so there is no point at which the cost suddenly appears. PCA keeps at least $0.98$ at $90\%$ for every model except E5 ($0.90$). The matched pairs of this paper ($2b$ bits on $50\%$ of the dimensions) are therefore at the demanding end of the range. Milder slicing combined with a smaller increase in bits should cost less, but we did not run matched pairs at $70$ or $90\%$, so this remains an expectation rather than a result.
+
+\begin{table}[t]
+\centering
+\caption{Per-dataset matched-memory change with random slicing (recall is full-space recall@10; NDCG is NDCG@10).}
+\label{tab:perds}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{$\Delta$ recall} & \multicolumn{2}{c}{$\Delta$ NDCG} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+model & dataset & OSQ & RotSQ & OSQ & RotSQ \\
+\midrule
+E5-small & ArguAna & $-0.145$ & $-0.010$ & $-0.053$ & $+0.020$ \\
+E5-small & FiQA & $-0.214$ & $-0.022$ & $-0.061$ & $+0.015$ \\
+E5-small & NFCorpus & $-0.206$ & $-0.068$ & $-0.039$ & $-0.014$ \\
+E5-small & Quora-100k & $-0.123$ & $-0.002$ & $-0.009$ & $+0.006$ \\
+E5-small & SciDocs & $-0.199$ & $-0.025$ & $-0.024$ & $-0.005$ \\
+nomic & ArguAna & $-0.050$ & $-0.006$ & $-0.004$ & $-0.005$ \\
+nomic & FiQA & $-0.088$ & $-0.008$ & $-0.018$ & $+0.008$ \\
+nomic & NFCorpus & $-0.127$ & $-0.075$ & $-0.011$ & $-0.005$ \\
+nomic & Quora-100k & $-0.074$ & $-0.044$ & $-0.013$ & $-0.011$ \\
+nomic & SciDocs & $-0.103$ & $-0.051$ & $-0.007$ & $+0.007$ \\
+jina-v3 & ArguAna & $-0.026$ & $-0.003$ & $-0.010$ & $-0.018$ \\
+jina-v3 & FiQA & $-0.084$ & $-0.030$ & $-0.015$ & $-0.003$ \\
+jina-v3 & NFCorpus & $-0.112$ & $-0.093$ & $-0.011$ & $-0.004$ \\
+jina-v3 & Quora-100k & $-0.037$ & $-0.011$ & $-0.005$ & $+0.003$ \\
+jina-v3 & SciDocs & $-0.105$ & $-0.087$ & $-0.006$ & $-0.003$ \\
+GTE-base & DBpedia-100k & $-0.144$ & $-0.137$ & -- & -- \\
+GTE-base & FiQA & $-0.091$ & $-0.067$ & $-0.017$ & $+0.000$ \\
+GTE-base & Quora-100k & $-0.050$ & $-0.038$ & $-0.004$ & $+0.002$ \\
+Arctic & DBpedia-100k & $-0.165$ & $-0.100$ & -- & -- \\
+Arctic & FiQA & $-0.110$ & $+0.003$ & $-0.038$ & $+0.009$ \\
+Arctic & Quora-100k & $-0.036$ & $-0.000$ & $+0.006$ & $-0.010$ \\
+BGE-large & FiQA & $-0.084$ & $+0.014$ & $-0.013$ & $+0.016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Are the pooled numbers representative of each dataset?}
+Not entirely (Table~\ref{tab:perds}). With random slicing the OSQ recall loss is smallest on Quora-100k and ArguAna and largest on NFCorpus, SciDocs, FiQA and DBpedia-100k, so a single pooled number hides differences of up to a factor of four. RotSQ costs less than OSQ in recall on every dataset of the table, but this is not true of NDCG, where the order of the two quantizers changes from dataset to dataset (for example Arctic on Quora-100k favours OSQ, while E5 on ArguAna favours RotSQ). RotSQ's NDCG change ranges from $-0.018$ (jina, ArguAna) to $+0.020$ (E5, ArguAna), so ``neutral'' describes the average and not each dataset.
+
+\paragraph{A geometry sensitivity.}
+Is RotSQ's neutrality a property of the quantizer? To test this we altered the geometry of E5 while keeping corpus and queries aligned (FiQA, Table~\ref{tab:interv}). The result is that ``RotSQ is neutral'' is not a property of the quantizer alone. After removing the dominant mean direction (centring), the top-10 principal directions (ABTT~\cite{allbutthetop}) or whitening, RotSQ's matched full-space recall change moves from $-0.022$ to $-0.194$, $-0.189$ and $-0.284$ and its NDCG change from $+0.015$ to $-0.022$, $-0.047$ and $-0.056$, and the RaBitQ-style quantizer behaves like RotSQ (recall $+0.003\to-0.178,-0.171,-0.273$), while OSQ's recall change barely moves ($-0.214\to-0.180,-0.185,-0.207$). We do not have an explanation beyond the observation that the raw space has mean energy $0.8$.
+
+\begin{table}[t]
+\centering
+\caption{Matched-memory change on E5 (FiQA, random slicing) after geometry interventions that keep the corpus and queries aligned.}
+\label{tab:interv}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{OSQ} & \multicolumn{2}{c}{RotSQ} & \multicolumn{2}{c}{RaBitQ$^\dagger$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+E5 variant & recall & NDCG & recall & NDCG & recall & NDCG \\
+\midrule
+raw & $-0.214$ & $-0.061$ & $-0.022$ & $+0.015$ & $+0.003$ & $+0.006$ \\
+centred & $-0.180$ & $-0.031$ & $-0.194$ & $-0.022$ & $-0.178$ & $-0.028$ \\
+ABTT-10 & $-0.185$ & $-0.031$ & $-0.189$ & $-0.047$ & $-0.171$ & $-0.043$ \\
+whitened & $-0.207$ & $-0.065$ & $-0.284$ & $-0.056$ & $-0.273$ & $-0.058$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Practical Guidance}
+The results translate into a few rules for someone who has to shrink an index; each rule states the evidence behind it.
+\begin{enumerate}
+  \item \emph{Evaluate with a fixed reference.} A metric whose ground truth is recomputed after slicing cannot tell bits from dimensions apart. Use full-space recall or a graded end-task metric (Figure~\ref{fig:flip}).
+  \item \emph{Expect a small NDCG cost but a clear recall cost from random slicing.} Halving the dimensions and doubling the bits costs at most $0.04$ NDCG@10 (typically $0.01$) and is statistically neutral with RotSQ; but it lowers full-space recall in 21 of 24 model--quantizer pairs, by $0.07$--$0.18$ for OSQ. If the index must preserve neighbours rather than relevance (deduplication, clustering, candidate generation for re-ranking), this recall cost is the relevant number.
+  \item \emph{Choose the coordinates from the model.} Prefix or variance for Matryoshka-trained models with concentrated coordinates (jina), variance for models with outlier coordinates (GTE); for the others any rule behaves like random (Table~\ref{tab:ceil}).
+  \item \emph{Check the corpus statistic first.} The variance share of the top-10\% coordinates is a cheap predictor of the slicing-only ceiling ($\rho=+0.77$); embeddings with a low share, such as E5 and Arctic, tend to lose more. It is a rule of thumb, not a guarantee: BGE has a similarly low share and a mid-range ceiling.
+  \item \emph{Prefer a learned projection if its cost is acceptable.} If an offline pass over the corpus and a $d\times k$ projection per query are affordable, PCA with a rotation-based quantizer gave the highest recall at equal memory for five of six models and an NDCG within $0.006$ of the best full-dimension configuration on four of them. On E5, full-dimension OSQ was still best, and PCA does not help coordinate-wise quantizers (OSQ, SQ).
+\end{enumerate}
+
+\section{Limitations}
+(i)~Memory counts only code bits; per-vector corrections and shared state (including the PCA projection matrix) are excluded, so the comparison slightly favours configurations with more side information. (ii)~Search is brute force; graph or IVF indexes add pruning error that we did not study. (iii)~PCA is fitted on the whole corpus and evaluated on the same corpus; we did not study fitting on a sample or drift. (iv)~Class A contains one model, BGE one dataset, and class membership is confounded with Matryoshka training, so the class-level statements are observations about six models, not about model families. (v)~Matched pairs exist only for $50\%$ retention. (vi)~Product quantization and learned codebooks (PQ, OPQ, LeanVec) were not evaluated under this protocol.
+
+\section{Conclusion}
+The question of whether to spend a memory budget on bits or on dimensions cannot be answered with a metric that is recomputed after slicing, because such a metric never sees the cost of slicing. With a fixed reference and graded relevance the answer is more nuanced than ``slicing is a good deal'': random coordinate slicing costs recall for nearly every quantizer, costs little NDCG, and costs least for RotSQ and for embeddings whose variance is concentrated in few coordinates. A learned PCA projection, paired with a rotation-based quantizer, is a stronger alternative than dropping coordinates for five of the six models we tested. Code, data preparation and the audited protocol are in the accompanying repository.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references,short}
+\end{document}
