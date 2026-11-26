@@ -3,7 +3,7 @@
 Code and results for a small empirical study of two ways to shrink dense-retrieval cost at the
 same memory budget: **scalar quantization** (fewer bits per dimension) and **slicing** (fewer
 dimensions). The question is whether keeping half of the dimensions with twice the bits is a good
-trade. The accompanying short paper is in [`paper/short.tex`](paper/short.tex).
+trade. The accompanying short paper is in [`paper/smallstudy_short.pdf`](paper/smallstudy_short.pdf).
 
 ## What the study finds
 
